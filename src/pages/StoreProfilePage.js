@@ -36,15 +36,58 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
 
   // Support both "kalyani-cotton" and "store-kalyani-cotton" and handle formats
   const cleanId = (storeId || '').toLowerCase().trim();
+  const normalizedClean = cleanId.replace(/^store-/, '').replace(/[^a-z0-9]/g, '');
   let store = activeStores.find(
     (s) =>
       (s.id && s.id.toLowerCase() === cleanId) ||
       (s.id && s.id.toLowerCase() === `store-${cleanId}`) ||
       (s.id && s.id.toLowerCase().replace(/^store-/, '') === cleanId.replace(/^store-/, '')) ||
-      (s.handle && s.handle.toLowerCase() === cleanId.replace(/[-_]/g, ''))
+      (s.handle && s.handle.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedClean) ||
+      (s.name && s.name.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedClean)
   );
 
-  // Fallback to Kalyani Cotton if no store matched
+  // If store isn't in /api/stores yet (e.g. seller account created locally or default Kalyani Cotton), match from sellerAccounts
+  const curUserInit = getCurrentUser();
+  if (!store && curUserInit?.sellerAccounts) {
+    const matchedSeller = curUserInit.sellerAccounts.find(
+      (sa) =>
+        (sa.storeId && sa.storeId.toLowerCase() === cleanId) ||
+        (sa.storeId && sa.storeId.toLowerCase().replace(/^store-/, '') === cleanId.replace(/^store-/, '')) ||
+        (sa.storeName && sa.storeName.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedClean)
+    );
+    if (matchedSeller) {
+      store = {
+        id: matchedSeller.storeId || cleanId || 'store-kalyani-cotton',
+        handle: (matchedSeller.handle || 'kalyani_cotton').replace(/^@/, ''),
+        name: matchedSeller.storeName || matchedSeller.name || 'Kalyani Cotton',
+        city: matchedSeller.city || 'Coimbatore',
+        category: matchedSeller.category || 'Sarees',
+        description:
+          matchedSeller.description ||
+          'Pure cotton sarees, breathable handloom weaves, and everyday traditional collections curated directly from weavers.',
+        image:
+          matchedSeller.avatar ||
+          'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80',
+        active: true,
+      };
+    }
+  }
+
+  // Fallback to Kalyani Cotton if requested or if no store matched
+  if (!store && normalizedClean === 'kalyanicotton') {
+    store = {
+      id: 'store-kalyani-cotton',
+      handle: 'kalyani_cotton',
+      name: 'Kalyani Cotton',
+      city: 'Coimbatore',
+      category: 'Sarees',
+      description:
+        'Pure cotton sarees, breathable handloom weaves, and everyday traditional collections curated directly from weavers.',
+      image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80',
+      active: true,
+    };
+  }
+
   if (!store && activeStores.length > 0) {
     store = activeStores.find((s) => s.id === 'store-kalyani-cotton') || activeStores[0];
   }
