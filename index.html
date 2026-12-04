@@ -39,21 +39,28 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./src/styles.css?v=20261204f" />
+  <link rel="stylesheet" href="./src/styles.css?v=20261204g" />
 </head>
 <body class="min-h-screen flex flex-col bg-[#EFEDE6] text-[#141413] antialiased">
-  <!-- 2-Second Opening Page Splash with Shopmates Logo -->
+  <!-- 2-Second Opening Page Splash with Animated Shopmates Logo -->
   <div
     id="app-splash"
     class="fixed inset-0 z-[200] bg-[#EFEDE6] flex flex-col items-center justify-center px-6 transition-opacity duration-300 ease-out"
     aria-label="Shopmates"
   >
     <div class="animate-scale-in flex flex-col items-center">
-      <img
-        src="./assets/shopmates-logo-live.png"
-        alt="Shopmates"
-        class="h-14 sm:h-20 w-auto max-w-[82vw] object-contain"
-      />
+      <svg
+        viewBox="0 0 1024 245"
+        class="h-14 sm:h-20 w-auto max-w-[84vw] overflow-visible"
+        role="img"
+        aria-label="Shopmates"
+      >
+        <image href="./assets/shopmates-logo-base.png" x="0" y="0" width="1024" height="245" />
+        <circle cx="296" cy="133" r="7.5" fill="#B40304" class="shopmates-rec-dot" />
+        <circle cx="513.5" cy="49" r="20.5" fill="#B40304" class="shopmates-head-left" />
+        <circle cx="600.5" cy="46.5" r="20.5" fill="#B40304" class="shopmates-head-right" />
+        <image href="./assets/shopmates-logo-bag.png" x="518" y="121" width="71" height="64" class="shopmates-bag-swing" />
+      </svg>
     </div>
   </div>
   <script>
@@ -74,7 +81,7 @@
 
   <div id="app-footer"></div>
 
-  <script type="module" src="./src/main.js?v=20261204f"></script>
+  <script type="module" src="./src/main.js?v=20261204g"></script>
 
   <script>
     // Ensure fresh code is always loaded immediately without caching

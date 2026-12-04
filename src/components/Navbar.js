@@ -182,7 +182,7 @@ export function renderNavbar(container, currentRoute, navigate) {
           </nav>
         </div>
 
-        <!-- Center: Brand "Shopmates" Logo (Home header uses new logo; other routes use static logo) -->
+        <!-- Center: Brand "Shopmates" Logo (Home header uses animated SVG logo; other routes use static PNG logo) -->
         <div class="absolute inset-0 md:static md:inset-auto flex items-center justify-center pointer-events-none md:pointer-events-auto shrink-0 md:mx-3">
           <a
             href="#/"
@@ -190,11 +190,31 @@ export function renderNavbar(container, currentRoute, navigate) {
             aria-label="Shopmates Home"
             class="pointer-events-auto inline-flex items-center justify-center hover:opacity-90 transition-opacity focus:outline-none"
           >
-            <img
-              src="${currentRoute === '/' ? './assets/shopmates-logo-live.png' : './assets/shopmates-logo.png'}"
-              alt="Shopmates"
-              class="${currentRoute === '/' ? 'h-7 sm:h-8' : 'h-6 sm:h-7'} w-auto object-contain"
-            />
+            ${
+              currentRoute === '/'
+                ? `
+              <svg
+                viewBox="0 0 1024 245"
+                class="h-7 sm:h-8 w-auto overflow-visible"
+                role="img"
+                aria-label="Shopmates"
+                data-animated-shopmates-logo="true"
+              >
+                <image href="./assets/shopmates-logo-base.png" x="0" y="0" width="1024" height="245" />
+                <circle cx="296" cy="133" r="7.5" fill="#B40304" class="shopmates-rec-dot" />
+                <circle cx="513.5" cy="49" r="20.5" fill="#B40304" class="shopmates-head-left" />
+                <circle cx="600.5" cy="46.5" r="20.5" fill="#B40304" class="shopmates-head-right" />
+                <image href="./assets/shopmates-logo-bag.png" x="518" y="121" width="71" height="64" class="shopmates-bag-swing" />
+              </svg>
+            `
+                : `
+              <img
+                src="./assets/shopmates-logo.png"
+                alt="Shopmates"
+                class="h-6 sm:h-7 w-auto object-contain"
+              />
+            `
+            }
           </a>
         </div>
 

@@ -228,3 +228,57 @@ a:focus-visible {
 .animate-scale-in {
   animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Shopmates Animated Logo Keyframes (Opening Splash & Homepage Header) */
+@keyframes shopmatesRecPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes shopmatesBagSwing {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes shopmatesHeadBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  45% {
+    transform: translateY(-7px);
+  }
+}
+
+.shopmates-rec-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shopmatesRecPulse 1.15s ease-in-out infinite;
+}
+
+.shopmates-bag-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 6%;
+  animation: shopmatesBagSwing 1.6s ease-in-out infinite;
+}
+
+.shopmates-head-left {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: shopmatesHeadBounce 1.4s ease-in-out infinite;
+}
+
+.shopmates-head-right {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: shopmatesHeadBounce 1.4s ease-in-out 0.22s infinite;
+}
