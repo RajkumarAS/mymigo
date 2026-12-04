@@ -165,10 +165,65 @@ def get_integration_status() -> Dict[str, Any]:
     }
 
 
+def _seller_to_store_entry(seller_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Convert a seller record into an active store catalog entry."""
+    store_name = str(seller_data.get("storeName") or seller_data.get("name") or "Boutique Store").strip()
+    store_id = str(seller_data.get("storeId") or seller_data.get("store_id") or seller_data.get("id") or "").strip()
+    if not store_id.startswith("store-"):
+        raw_slug = re.sub(r"[^a-z0-9]+", "-", store_name.lower()).strip("-")
+        store_id = f"store-{raw_slug}" if raw_slug else "store-custom"
+
+    rating_val = 4.8
+    try:
+        if seller_data.get("rating") is not None and str(seller_data.get("rating")).strip() != "":
+            rating_val = float(seller_data.get("rating"))
+    except (ValueError, TypeError):
+        rating_val = 4.8
+
+    raw_handle = str(seller_data.get("handle") or store_name.lower().replace(" ", "_")).strip().lstrip("@")
+    return {
+        "id": store_id,
+        "handle": re.sub(r"[^a-z0-9_]+", "", raw_handle.lower()) or "shopmates_store",
+        "name": store_name,
+        "city": str(seller_data.get("city", "")).strip() or "Coimbatore",
+        "category": str(seller_data.get("category", "")).strip() or "Sarees",
+        "description": str(seller_data.get("description", "")).strip() or "Curated boutique collection directly from Indian weavers.",
+        "image": str(seller_data.get("image") or seller_data.get("avatar") or "").strip()
+        or "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80",
+        "videoUrl": str(seller_data.get("videoUrl", "")).strip(),
+        "instagram_url": str(seller_data.get("instagramUrl") or seller_data.get("instagram_url") or "").strip()
+        or "https://www.instagram.com/",
+        "rating": rating_val,
+        "badge": str(seller_data.get("badge", "")).strip() or "Top Rated.",
+        "active": bool(seller_data.get("active", True)),
+    }
+
+
 def load_active_stores() -> List[Dict[str, Any]]:
-    """Fetch active stores from Supabase (if configured) or fallback to data/stores.json."""
+    """Fetch active stores from Supabase (stores + active sellers) or fallback to data/stores.json + sellers."""
+    merged_by_id: Dict[str, Dict[str, Any]] = {}
     supabase_url, supabase_key = get_supabase_credentials()
 
+    # 1. Local data/stores.json baseline (always respects inactive flags)
+    inactive_ids = set()
+    if STORES_FILE.is_file():
+        try:
+            local_stores = json.loads(STORES_FILE.read_text(encoding="utf-8"))
+            if isinstance(local_stores, list):
+                for s in local_stores:
+                    if not isinstance(s, dict):
+                        continue
+                    sid = str(s.get("id", "")).strip()
+                    if not sid:
+                        continue
+                    if s.get("active") is True:
+                        merged_by_id[sid] = s
+                    else:
+                        inactive_ids.add(sid)
+        except Exception:
+            pass
+
+    # 2. Supabase public.stores rows (if configured)
     if supabase_url and supabase_key:
         query_url = (
             f"{supabase_url}/rest/v1/stores"
@@ -187,16 +242,30 @@ def load_active_stores() -> List[Dict[str, Any]]:
             with urllib.request.urlopen(req, timeout=6) as resp:
                 rows = json.loads(resp.read().decode("utf-8"))
                 if isinstance(rows, list):
-                    return [s for s in rows if s.get("active") is True]
+                    for r in rows:
+                        if isinstance(r, dict) and r.get("active") is True and r.get("id"):
+                            sid = str(r["id"]).strip()
+                            inactive_ids.discard(sid)
+                            existing = merged_by_id.get(sid, {})
+                            merged_by_id[sid] = {**existing, **r}
         except Exception:
-            # Fall back cleanly to local store catalog if Supabase is unreachable
             pass
 
-    if not STORES_FILE.is_file():
-        return []
+    # 3. Ensure active sellers (both Supabase public.sellers & local sellers.json) are reflected as searchable stores
+    try:
+        for seller in load_sellers():
+            if not isinstance(seller, dict) or seller.get("active") is False:
+                continue
+            store_entry = _seller_to_store_entry(seller)
+            sid = store_entry["id"]
+            if sid in inactive_ids:
+                continue
+            existing = merged_by_id.get(sid, {})
+            merged_by_id[sid] = {**existing, **store_entry}
+    except Exception:
+        pass
 
-    stores = json.loads(STORES_FILE.read_text(encoding="utf-8"))
-    return [store for store in stores if store.get("active") is True]
+    return [s for s in merged_by_id.values() if s.get("active") is True]
 
 
 def load_homepage_config() -> Dict[str, Any]:
@@ -662,7 +731,7 @@ def save_videos(videos: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def sync_seller_to_stores(seller_data: Dict[str, Any], remove: bool = False) -> None:
-    """Keep data/stores.json synchronized with seller profile additions/edits/deletions."""
+    """Keep data/stores.json and Supabase public.stores synchronized with seller profile additions/edits/deletions."""
     stores: List[Dict[str, Any]] = []
     if STORES_FILE.is_file():
         try:
@@ -672,36 +741,13 @@ def sync_seller_to_stores(seller_data: Dict[str, Any], remove: bool = False) -> 
         except Exception:
             stores = []
 
-    store_id = str(seller_data.get("storeId") or seller_data.get("id") or "").strip()
-    if not store_id.startswith("store-"):
-        raw_slug = re.sub(r"[^a-z0-9]+", "-", str(seller_data.get("storeName", "store")).lower()).strip("-")
-        store_id = f"store-{raw_slug}" if raw_slug else "store-custom"
+    store_entry = _seller_to_store_entry(seller_data)
+    store_id = store_entry["id"]
 
     if remove:
         stores = [s for s in stores if s.get("id") != store_id]
     else:
         found = False
-        rating_val = 4.8
-        try:
-            if seller_data.get("rating") is not None and str(seller_data.get("rating")).strip() != "":
-                rating_val = float(seller_data.get("rating"))
-        except (ValueError, TypeError):
-            rating_val = 4.8
-
-        store_entry = {
-            "id": store_id,
-            "handle": re.sub(r"[^a-z0-9_]+", "", str(seller_data.get("storeName", "")).lower()),
-            "name": str(seller_data.get("storeName", "")).strip(),
-            "city": str(seller_data.get("city", "")).strip(),
-            "category": str(seller_data.get("category", "")).strip(),
-            "description": str(seller_data.get("description", "")).strip(),
-            "image": str(seller_data.get("image", "")).strip(),
-            "videoUrl": str(seller_data.get("videoUrl", "")).strip(),
-            "instagram_url": str(seller_data.get("instagramUrl", "")).strip() or "https://www.instagram.com/",
-            "rating": rating_val,
-            "badge": str(seller_data.get("badge", "")).strip() or "Top Rated.",
-            "active": bool(seller_data.get("active", True)),
-        }
         for idx, s in enumerate(stores):
             if s.get("id") == store_id:
                 stores[idx] = {**s, **store_entry}
@@ -714,6 +760,38 @@ def sync_seller_to_stores(seller_data: Dict[str, Any], remove: bool = False) -> 
     temp_path = STORES_FILE.with_suffix(".tmp")
     temp_path.write_text(json.dumps(stores, indent=2, ensure_ascii=False), encoding="utf-8")
     temp_path.replace(STORES_FILE)
+
+    # Also sync to Supabase public.stores table if configured
+    supabase_url, supabase_key = get_supabase_credentials()
+    if supabase_url and supabase_key and store_id:
+        headers = {
+            "apikey": supabase_key,
+            "Authorization": f"Bearer {supabase_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
+        try:
+            if remove:
+                url = f"{supabase_url}/rest/v1/stores?id=eq.{urllib.parse.quote(store_id)}"
+                req = urllib.request.Request(url, headers=headers, method="DELETE")
+            else:
+                url = f"{supabase_url}/rest/v1/stores?on_conflict=id"
+                headers["Prefer"] = "resolution=merge-duplicates"
+                supa_row = {
+                    "id": store_entry["id"],
+                    "name": store_entry["name"],
+                    "city": store_entry["city"],
+                    "category": store_entry["category"],
+                    "description": store_entry["description"],
+                    "image": store_entry["image"],
+                    "instagram_url": store_entry["instagram_url"],
+                    "active": bool(store_entry.get("active", True)),
+                }
+                req = urllib.request.Request(url, data=json.dumps(supa_row).encode("utf-8"), headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=8):
+                pass
+        except Exception as e:
+            print(f"[Supabase sync store warning] {store_id}: {e}")
 
 
 def generate_booking_id(
@@ -1402,10 +1480,13 @@ class MyMigoRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_json(200, {"ok": True, "sellers": sellers})
                 return
 
-            store_name = str(payload.get("storeName", "New Store")).strip()
+            store_name = str(payload.get("storeName") or payload.get("name") or "New Store").strip()
             raw_slug = re.sub(r"[^a-z0-9]+", "-", store_name.lower()).strip("-")
             store_id = str(payload.get("storeId", "")).strip() or f"store-{raw_slug}"
             seller_id = str(payload.get("id", "")).strip() or f"seller-{raw_slug}"
+            raw_handle = str(payload.get("handle") or f"@{store_name.lower().replace(' ', '_')}").strip()
+            if not raw_handle.startswith("@"):
+                raw_handle = f"@{raw_handle}"
 
             rating_val = 4.8
             try:
@@ -1414,17 +1495,22 @@ class MyMigoRequestHandler(http.server.SimpleHTTPRequestHandler):
             except (ValueError, TypeError):
                 rating_val = 4.8
 
+            image_url = str(payload.get("image") or payload.get("avatar") or "").strip() or "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80"
+
             seller_entry = {
                 "id": seller_id,
                 "storeId": store_id,
+                "name": store_name,
                 "storeName": store_name,
-                "ownerName": str(payload.get("ownerName", "")).strip(),
+                "handle": raw_handle,
+                "ownerName": str(payload.get("ownerName", "")).strip() or store_name,
                 "email": str(payload.get("email", "")).strip(),
                 "phone": str(payload.get("phone", "")).strip(),
-                "city": str(payload.get("city", "Chennai")).strip(),
+                "city": str(payload.get("city", "Coimbatore")).strip() or "Coimbatore",
                 "category": str(payload.get("category", "Sarees")).strip(),
                 "description": str(payload.get("description", "")).strip(),
-                "image": str(payload.get("image", "")).strip() or "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80",
+                "avatar": image_url,
+                "image": image_url,
                 "videoUrl": str(payload.get("videoUrl", "")).strip(),
                 "instagramUrl": str(payload.get("instagramUrl", "")).strip() or "https://www.instagram.com/",
                 "rating": rating_val,

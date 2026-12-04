@@ -428,5 +428,13 @@ class StoreProfileTests(unittest.TestCase):
         self.assertIn('id="modal-store-results"', modal_content)
         self.assertIn('id="page-store-results"', book_content)
 
+        # 4. Verify AuthModal imports saveSeller & clearStoresCache and syncs seller additions
+        auth_path = os.path.join(self.base_dir, 'src', 'components', 'AuthModal.js')
+        with open(auth_path, 'r', encoding='utf-8') as f:
+            auth_content = f.read()
+        self.assertIn('saveSeller', auth_content.split('\n')[5] + auth_content.split('\n')[6])
+        self.assertIn('clearStoresCache', auth_content)
+        self.assertIn('id="setup-seller-city"', auth_content)
+
 if __name__ == '__main__':
     unittest.main()

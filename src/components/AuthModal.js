@@ -3,7 +3,8 @@
 // Instagram-style Bottom Sheet Account Switcher with Click-and-Hold (long press) support,
 // Multi-Account Management per mobile number: Up to 2 Shopper Accounts and Up to 3 Seller Accounts (5 total).
 
-import { saveUser } from '../services/profileService.js';
+import { saveUser, saveSeller } from '../services/profileService.js';
+import { clearStoresCache } from '../services/storeService.js';
 import { escapeHtml } from '../utils/dom.js';
 
 export const AUTH_STORAGE_KEY = 'mymigo_user_auth_v1';
@@ -52,28 +53,32 @@ function normalizeUserAccounts(user) {
     ];
   }
 
-  // Ensure sellerAccounts array exists (up to 3)
-  if (!Array.isArray(user.sellerAccounts) || user.sellerAccounts.length === 0) {
-    user.sellerAccounts = [
-      {
-        id: 'seller-1',
-        storeId: user.sellerAccount?.storeId || 'store-kalyani-cotton',
-        name: user.sellerAccount?.storeName || 'Kalyani Cotton',
-        storeName: user.sellerAccount?.storeName || 'Kalyani Cotton',
-        handle: user.sellerAccount?.handle || '@kalyani_cotton',
-        category: user.sellerAccount?.category || 'Sarees',
-        city: user.sellerAccount?.city || 'Coimbatore',
-        avatar: user.sellerAccount?.avatar || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80',
-        role: 'seller',
-        subtitle: 'Boutique Store • 204K Connections • Sarees',
-        description: user.sellerAccount?.description || 'Pure cotton sarees, breathable handloom weaves, and everyday traditional collections curated directly from weavers.',
-      },
-    ];
+  // Ensure sellerAccounts array is normalized without injecting a fake store for shoppers
+  if (!Array.isArray(user.sellerAccounts)) {
+    user.sellerAccounts = [];
+  }
+  if (user.sellerAccounts.length === 0 && user.sellerAccount && user.sellerAccount.storeName) {
+    user.sellerAccounts.push({
+      id: user.sellerAccount.id || `seller-${Date.now()}`,
+      storeId: user.sellerAccount.storeId || 'store-custom',
+      name: user.sellerAccount.storeName,
+      storeName: user.sellerAccount.storeName,
+      handle: user.sellerAccount.handle || `@${user.sellerAccount.storeName.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+      category: user.sellerAccount.category || 'Sarees',
+      city: user.sellerAccount.city || 'Coimbatore',
+      avatar: user.sellerAccount.avatar || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80',
+      role: 'seller',
+      subtitle: `Boutique Store • ${user.sellerAccount.category || 'Sarees'}`,
+      description: user.sellerAccount.description || 'Curated boutique collection directly from weavers.',
+    });
   }
 
   // Check active account
   if (!user.activeAccountId) {
-    user.activeAccountId = user.activeRole === 'seller' ? user.sellerAccounts[0].id : user.shopperAccounts[0].id;
+    user.activeAccountId =
+      user.activeRole === 'seller' && user.sellerAccounts.length > 0
+        ? user.sellerAccounts[0].id
+        : user.shopperAccounts[0].id;
   }
 
   const activeAccount =
@@ -305,7 +310,7 @@ export function addShopperAccount({ name, city, avatar }) {
 /**
  * Adds a new Seller Account (Limit: 3 per mobile number)
  */
-export function addSellerAccount({ storeName, category, city, avatar, description }) {
+export function addSellerAccount({ storeName, category, city, avatar, description, skipBackendSync = false }) {
   const user = getCurrentUser();
   if (!user) throw new Error('Must be logged in to add account.');
 
@@ -314,14 +319,15 @@ export function addSellerAccount({ storeName, category, city, avatar, descriptio
   }
 
   const cleanStoreName = storeName.trim() || `Store ${user.sellerAccounts.length + 1}`;
-  const storeId = `store-${cleanStoreName.toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
+  const slug = cleanStoreName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom';
+  const storeId = `store-${slug}`;
 
   const newSeller = {
-    id: `seller-${Date.now()}`,
+    id: `seller-${slug}-${Date.now()}`,
     storeId,
     name: cleanStoreName,
     storeName: cleanStoreName,
-    handle: `@${cleanStoreName.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+    handle: `@${cleanStoreName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
     category: category || 'Sarees',
     city: city || 'Coimbatore',
     avatar: avatar || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80',
@@ -344,6 +350,24 @@ export function addSellerAccount({ storeName, category, city, avatar, descriptio
   localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
   localStorage.setItem(`mymigo_seller_mode_${storeId}`, 'true');
   window.dispatchEvent(new CustomEvent('mymigo:auth-changed', { detail: user }));
+
+  if (!skipBackendSync) {
+    saveSeller({
+      id: newSeller.id,
+      storeId: newSeller.storeId,
+      storeName: newSeller.storeName,
+      ownerName: user.name || cleanStoreName,
+      handle: newSeller.handle,
+      category: newSeller.category,
+      city: newSeller.city,
+      description: newSeller.description,
+      image: newSeller.avatar,
+      phone: user.phone || user.mobile || '',
+      email: user.email || '',
+      active: true,
+    }).catch((err) => console.warn('Seller backend sync notice:', err));
+  }
+
   return { user, account: newSeller };
 }
 
@@ -761,18 +785,56 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
     });
 
     // Submit New Seller Form
-    sheetOverlay.querySelector('#new-seller-account-form')?.addEventListener('submit', (e) => {
+    sheetOverlay.querySelector('#new-seller-account-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const submitBtn = sheetOverlay.querySelector('#new-seller-account-form button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving Store...';
+      }
       const storeName = sheetOverlay.querySelector('#new-seller-store-name')?.value.trim();
       const category = sheetOverlay.querySelector('#new-seller-category')?.value;
       const city = sheetOverlay.querySelector('#new-seller-city')?.value;
       try {
-        const { user: updatedUser, account } = addSellerAccount({ storeName, category, city });
-        showToast(`Seller Account "${account.name}" created and active!`);
+        const { user: updatedUser, account } = addSellerAccount({
+          storeName,
+          category,
+          city,
+          skipBackendSync: true,
+        });
+        try {
+          const savedSeller = await saveSeller({
+            id: account.id,
+            storeId: account.storeId,
+            storeName: account.storeName,
+            ownerName: updatedUser.name || account.storeName,
+            handle: account.handle,
+            category: account.category,
+            city: account.city,
+            description: account.description,
+            image: account.avatar,
+            phone: updatedUser.phone || updatedUser.mobile || '',
+            email: updatedUser.email || '',
+            active: true,
+          });
+          if (savedSeller && savedSeller.storeId) {
+            account.storeId = savedSeller.storeId;
+            account.id = savedSeller.id || account.id;
+            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updatedUser));
+          }
+          clearStoresCache();
+        } catch (syncErr) {
+          console.warn('Seller backend save warning:', syncErr);
+        }
+        showToast(`Seller Account "${account.name}" created and saved!`);
         closeSheet();
         if (typeof onStateChange === 'function') onStateChange(updatedUser);
         if (typeof navigate === 'function') navigate(`/store/${encodeURIComponent(account.storeId)}`);
       } catch (err) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create Seller Account';
+        }
         alert(err.message || 'Could not add seller account');
       }
     });
@@ -1330,17 +1392,31 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
               <p class="text-[10px] text-[#78716C] mt-1">This will be your boutique link (e.g. @kalyani_cotton).</p>
             </div>
 
-            <!-- Category -->
-            <div>
-              <label class="block text-xs font-bold text-[#141413] mb-1">Boutique Category *</label>
-              <select id="setup-seller-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none bg-white">
-                <option value="Sarees">Sarees & Handlooms</option>
-                <option value="Kurtis">Kurtis & Ethnic Sets</option>
-                <option value="Jewellery">Jewellery & Temple Silver</option>
-                <option value="Menswear">Menswear & Linen Shirts</option>
-                <option value="Handicrafts">Artisan Crafts & Textiles</option>
-                <option value="Accessories">Fashion & Accessories</option>
-              </select>
+            <!-- Category & City -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#141413] mb-1">Boutique Category *</label>
+                <select id="setup-seller-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none bg-white">
+                  <option value="Sarees">Sarees & Handlooms</option>
+                  <option value="Kurtis">Kurtis & Ethnic Sets</option>
+                  <option value="Jewellery">Jewellery & Temple Silver</option>
+                  <option value="Menswear">Menswear & Linen Shirts</option>
+                  <option value="Handicrafts">Artisan Crafts & Textiles</option>
+                  <option value="Accessories">Fashion & Accessories</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#141413] mb-1" for="setup-seller-city">City *</label>
+                <select id="setup-seller-city" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none bg-white">
+                  <option value="Coimbatore">Coimbatore</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Kochi">Kochi</option>
+                  <option value="Madurai">Madurai</option>
+                  <option value="Salem">Salem</option>
+                </select>
+              </div>
             </div>
 
             <!-- Description -->
@@ -1693,13 +1769,15 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
       const storeName = modalOverlay.querySelector('#setup-seller-name')?.value.trim() || 'New Boutique';
       let storeHandle = modalOverlay.querySelector('#setup-seller-handle')?.value.trim() || storeName.toLowerCase().replace(/[^a-z0-9]/g, '_');
       if (!storeHandle.startsWith('@')) storeHandle = `@${storeHandle}`;
-      const storeId = `store-${storeHandle.replace(/^@/, '').toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
+      const storeSlug = storeHandle.replace(/^@/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom';
+      const storeId = `store-${storeSlug}`;
       const category = modalOverlay.querySelector('#setup-seller-category')?.value || 'Sarees';
+      const city = modalOverlay.querySelector('#setup-seller-city')?.value || 'Coimbatore';
       const desc = modalOverlay.querySelector('#setup-seller-desc')?.value.trim() || 'Curated boutique collection directly from weavers.';
       const avatar = selectedAvatar;
 
       const newSeller = {
-        id: `seller-${Date.now()}`,
+        id: `seller-${storeSlug}-${Date.now()}`,
         storeId,
         name: storeName,
         storeName,
@@ -1707,6 +1785,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         avatar,
         image: avatar,
         category,
+        city,
         description: desc,
         phone: enteredMobile || '9206955756',
         mobile: enteredMobile || '9206955756',
@@ -1719,17 +1798,27 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
       };
 
       // 1. Save to backend database API
+      let savedSeller = null;
       try {
-        await saveSeller({
+        savedSeller = await saveSeller({
+          id: newSeller.id,
+          storeId: newSeller.storeId,
           storeName,
           ownerName: storeName,
+          handle: newSeller.handle,
           category,
+          city,
           description: desc,
           image: avatar,
           phone: newSeller.mobile,
           email: newSeller.email,
           active: true,
         });
+        if (savedSeller && savedSeller.storeId) {
+          newSeller.storeId = savedSeller.storeId;
+          newSeller.id = savedSeller.id || newSeller.id;
+        }
+        clearStoresCache();
       } catch (err) {
         console.warn('Backend database sync notice:', err);
       }

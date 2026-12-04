@@ -1,5 +1,7 @@
 // Profile & Seller Service — User Profiles, Seller Profiles, and Media Uploads
 
+import { clearStoresCache } from './storeService.js';
+
 const USERS_CACHE_KEY = 'mymigo_users_cache_v1';
 const SELLERS_CACHE_KEY = 'mymigo_sellers_cache_v1';
 
@@ -75,6 +77,12 @@ export async function saveSeller(sellerData) {
   });
   if (!res.ok) throw new Error('Failed to save seller profile');
   const data = await res.json();
+  if (Array.isArray(data.sellers)) {
+    try {
+      localStorage.setItem(SELLERS_CACHE_KEY, JSON.stringify(data.sellers));
+    } catch {}
+  }
+  clearStoresCache();
   return data.seller;
 }
 
@@ -86,6 +94,12 @@ export async function deleteSeller(sellerId) {
   });
   if (!res.ok) throw new Error('Failed to delete seller');
   const data = await res.json();
+  if (Array.isArray(data.sellers)) {
+    try {
+      localStorage.setItem(SELLERS_CACHE_KEY, JSON.stringify(data.sellers));
+    } catch {}
+  }
+  clearStoresCache();
   return data.sellers;
 }
 

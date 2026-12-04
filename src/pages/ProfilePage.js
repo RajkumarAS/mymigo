@@ -4,6 +4,7 @@
 import { getProfileData } from '../data/profiles.js';
 import { getCurrentUser, loginUser, switchUserRole, openAccountSwitcherBottomSheet } from '../components/AuthModal.js';
 import { saveUser, saveSeller, uploadMediaFile } from '../services/profileService.js';
+import { clearStoresCache } from '../services/storeService.js';
 import { getLovedStores, toggleLovedStore } from '../services/lovedStoresService.js';
 import { escapeHtml } from '../utils/dom.js';
 
@@ -1090,6 +1091,7 @@ export function renderProfilePage(container, navigate, query) {
 
       try {
         const createdSeller = await saveSeller(sellerPayload);
+        clearStoresCache();
         showProfileToast(`Store "${storeName}" published successfully!`, true);
         closeModal();
 
@@ -1098,15 +1100,24 @@ export function renderProfilePage(container, navigate, query) {
         if (curUser) {
           curUser.hasSellerAccount = true;
           curUser.activeRole = 'seller';
-          curUser.sellerAccount = {
-            storeId: createdSeller?.storeId || 'store-kalyani-cotton',
+          const newSellerAcc = {
+            id: createdSeller?.id || `seller-${Date.now()}`,
+            storeId: createdSeller?.storeId || `store-${storeName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
             storeName,
+            name: storeName,
             handle: `@${storeName.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
             category: sellerPayload.category,
             city: sellerPayload.city,
             avatar: currentCover,
             description: sellerPayload.description,
+            role: 'seller',
           };
+          curUser.sellerAccounts = Array.isArray(curUser.sellerAccounts) ? curUser.sellerAccounts : [];
+          if (!curUser.sellerAccounts.some((s) => s.storeId === newSellerAcc.storeId)) {
+            curUser.sellerAccounts.push(newSellerAcc);
+          }
+          curUser.activeAccountId = newSellerAcc.id;
+          curUser.sellerAccount = newSellerAcc;
           curUser.name = storeName;
           curUser.avatar = currentCover;
           localStorage.setItem('mymigo_user_auth_v1', JSON.stringify(curUser));
