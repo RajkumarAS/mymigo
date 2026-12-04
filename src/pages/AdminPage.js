@@ -565,7 +565,18 @@ export async function renderAdminPage(container, navigate) {
     ]);
     stores = fetchedStores || [];
     if (Array.isArray(fetchedVideos) && fetchedVideos.length > 0) {
-      videosCatalog = fetchedVideos;
+      const metaById = new Map(INSTAGRAM_VIDEOS.map((iv) => [iv.id, iv]));
+      videosCatalog = fetchedVideos.map((v) => {
+        const meta = metaById.get(v.id);
+        return meta
+          ? {
+              ...meta,
+              ...v,
+              title: v.title || meta.title,
+              posterImage: v.posterImage || v.poster || meta.posterImage,
+            }
+          : v;
+      });
     }
     config = fetchedConfig || DEFAULT_HOMEPAGE_CONFIG;
   } catch (err) {
@@ -626,13 +637,22 @@ export async function renderAdminPage(container, navigate) {
     }
   }
 
+  function getVideoDisplayTitle(vid) {
+    if (!vid) return 'Untitled Video';
+    const raw = vid.title || vid.storeName || vid.caption || vid.id || 'Untitled Video';
+    const clean = String(raw).trim();
+    return clean.length > 60 ? `${clean.slice(0, 57)}...` : clean;
+  }
+
   function populateVideoOptions(slotNum, selectedId, searchQuery = '') {
     const select = container.querySelector(`#video-slot-${slotNum}`);
     if (!select) return;
     const q = String(searchQuery || '').trim().toLowerCase();
     const filtered = q
       ? videosCatalog.filter((vid) =>
-          `${vid.id || ''} ${vid.title || ''} ${vid.storeName || ''} ${vid.city || ''}`.toLowerCase().includes(q)
+          `${vid.id || ''} ${vid.title || ''} ${vid.caption || ''} ${vid.storeName || ''} ${vid.city || ''}`
+            .toLowerCase()
+            .includes(q)
         )
       : videosCatalog;
 
@@ -648,7 +668,8 @@ export async function renderAdminPage(container, navigate) {
     filtered.forEach((vid) => {
       const opt = document.createElement('option');
       opt.value = vid.id;
-      opt.textContent = `${vid.title} (${vid.city} • ${vid.id})`;
+      const labelTitle = getVideoDisplayTitle(vid);
+      opt.textContent = `${labelTitle} (${vid.city || 'India'} • ${vid.id})`;
       if (vid.id === selectedId) opt.selected = true;
       select.appendChild(opt);
     });
@@ -780,9 +801,9 @@ export async function renderAdminPage(container, navigate) {
       previewEl.innerHTML = '<p class="text-[11px] text-[#57534E]">No video selected</p>';
       return;
     }
-    const displayTitle = video ? video.title : 'Custom Video';
-    const displayCity = video ? video.city : 'Custom URL';
-    const posterSrc = video?.posterImage || video?.avatar || './assets/hero-mobile.jpg';
+    const displayTitle = video ? getVideoDisplayTitle(video) : 'Custom Video';
+    const displayCity = video ? (video.city || 'India') : 'Custom URL';
+    const posterSrc = video?.posterImage || video?.poster || video?.avatar || './assets/hero-mobile.jpg';
     previewEl.innerHTML = `
       <div class="flex items-center gap-2.5">
         <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(displayTitle)}" class="w-10 h-14 rounded-lg object-cover shrink-0 border border-[#DCD6C9]" />

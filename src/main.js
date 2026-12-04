@@ -1,17 +1,17 @@
 // Shopmates MVP Application Entry & Router
 
-import { renderNavbar } from './components/Navbar.js?v=20261204h';
-import { renderFooter } from './components/Footer.js?v=20261204h';
-import { renderHomePage } from './pages/HomePage.js?v=20261204h';
-import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261204h';
-import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261204h';
-import { renderInstagramPage } from './pages/InstagramPage.js?v=20261204h';
-import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261204h';
-import { renderSearchPage } from './pages/SearchPage.js?v=20261204h';
-import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261204h';
-import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261204h';
-import { renderProfilePage } from './pages/ProfilePage.js?v=20261204h';
-import { renderAdminPage } from './pages/AdminPage.js?v=20261204h';
+import { renderNavbar } from './components/Navbar.js?v=20261204i';
+import { renderFooter } from './components/Footer.js?v=20261204i';
+import { renderHomePage } from './pages/HomePage.js?v=20261204i';
+import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261204i';
+import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261204i';
+import { renderInstagramPage } from './pages/InstagramPage.js?v=20261204i';
+import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261204i';
+import { renderSearchPage } from './pages/SearchPage.js?v=20261204i';
+import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261204i';
+import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261204i';
+import { renderProfilePage } from './pages/ProfilePage.js?v=20261204i';
+import { renderAdminPage } from './pages/AdminPage.js?v=20261204i';
 import { mediaManager } from './utils/mediaManager.js';
 
 function parseHashRoute() {
