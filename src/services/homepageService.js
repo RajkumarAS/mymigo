@@ -166,6 +166,7 @@ function mergeWithDefaults(incoming) {
               badge: base.featuredStores[idx]?.badge || 'Top Rated.',
               rating: base.featuredStores[idx]?.rating ?? 4.8,
               storeUrl: '',
+              image: '',
             };
           }
           return {
@@ -173,6 +174,7 @@ function mergeWithDefaults(incoming) {
             badge: typeof item.badge === 'string' ? item.badge : (base.featuredStores[idx]?.badge || ''),
             rating: item.rating !== undefined && item.rating !== null && item.rating !== '' ? Number(item.rating) : null,
             storeUrl: typeof item.storeUrl === 'string' ? item.storeUrl.trim() : '',
+            image: typeof item.image === 'string' ? item.image.trim() : '',
           };
         })
       : base.featuredStores,

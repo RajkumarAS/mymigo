@@ -98,7 +98,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
 
   const modalContainer = document.createElement('div');
   modalContainer.className =
-    'relative w-full max-w-4xl bg-[#0F0F11] text-[#F4F4F5] rounded-3xl border border-[#27272A] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col';
+    'relative w-full max-w-lg bg-[#0F0F11] text-[#F4F4F5] rounded-3xl border border-[#27272A] shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col';
 
   overlay.appendChild(modalContainer);
   document.body.appendChild(overlay);
@@ -199,130 +199,35 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
           </button>
         </div>
 
-        <!-- Main Booking Widget -->
-        <div id="modal-booking-widget" class="grid grid-cols-1 lg:grid-cols-12 gap-0 border border-[#27272A] rounded-2xl overflow-hidden bg-[#18181B]">
-          
-          <!-- Left Column: Session Info -->
-          <div class="lg:col-span-4 p-5 sm:p-6 bg-[#141416] border-b lg:border-b-0 lg:border-r border-[#27272A] flex flex-col justify-between">
-            <div>
-              <p class="text-[11px] uppercase tracking-wider text-[#A1A1AA] font-semibold">
-                ${matchedStore ? escapeHtml(matchedStore.name) : 'Shopmates'}
-              </p>
-              <h3 class="text-base sm:text-lg font-bold text-white mt-1">
-                Live Shopping Assistance
-              </h3>
-
-              <div class="mt-4 space-y-2.5 text-xs text-[#A1A1AA]">
-                <div class="flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>Requires confirmation</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-3.5 h-3.5 text-[#71717A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>60m session duration</span>
-                </div>
-                <div class="flex items-center gap-2 text-[#E4E4E7]">
-                  <div class="w-4 h-4 rounded bg-[#CD0000] flex items-center justify-center shrink-0">
-                    <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                  </div>
-                  <span>Live in-store video call</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-3.5 h-3.5 text-[#71717A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-                  <span>Asia/Kolkata (IST)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Selected Slot Preview & Step Progress -->
-            <div class="mt-6 pt-4 border-t border-[#27272A]">
-              <div class="grid grid-cols-3 gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-wider text-center">
-                <div class="py-1.5 px-1 rounded-lg ${isStepCalendar ? 'bg-[#CD0000] text-white' : 'bg-[#27272A] text-white'}">1. Date</div>
-                <div class="py-1.5 px-1 rounded-lg ${isStepTiming ? 'bg-[#CD0000] text-white' : isStepDetails ? 'bg-[#27272A] text-white' : 'bg-[#1C1C20] text-[#71717A]'}">2. Time</div>
-                <div class="py-1.5 px-1 rounded-lg ${isStepDetails ? 'bg-[#CD0000] text-white' : 'bg-[#1C1C20] text-[#71717A]'}">3. Details</div>
-              </div>
-
-              <div class="p-3 rounded-xl bg-[#1C1C20] border border-[#27272A]">
-                <p class="text-xs font-semibold text-white">${escapeHtml(selectedDateFull)}</p>
-                ${
-                  isStepCalendar
-                    ? `<p class="mt-1 text-[11px] text-[#A1A1AA]">Step 1: Choose your preferred date</p>`
-                    : `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#CD0000] text-[11px] font-semibold text-white">${escapeHtml(selectedTime)}</span>`
-                }
-              </div>
-
-              ${
-                isStepCalendar
-                  ? `
-                <button
-                  type="button"
-                  id="modal-btn-next-timing"
-                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer"
-                >
-                  Select Timing &rarr;
-                </button>
-              `
-                  : isStepTiming
-                  ? `
-                <button
-                  type="button"
-                  id="modal-btn-confirm-slot"
-                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer"
-                >
-                  Enter Details &rarr;
-                </button>
-                <button
-                  type="button"
-                  id="modal-btn-back-calendar"
-                  class="mt-2 w-full py-2 px-4 rounded-xl text-xs font-semibold bg-[#27272A] text-white hover:bg-[#3F3F46] transition-colors cursor-pointer"
-                >
-                  &larr; Change Date
-                </button>
-              `
-                  : `
-                <button
-                  type="button"
-                  id="modal-btn-back-timing"
-                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#27272A] text-white hover:bg-[#3F3F46] transition-colors cursor-pointer"
-                >
-                  &larr; Change Timing
-                </button>
-                <button
-                  type="button"
-                  id="modal-btn-back-calendar"
-                  class="mt-2 w-full py-2 px-4 rounded-xl text-xs font-semibold bg-[#1C1C20] border border-[#27272A] text-[#D4D4D8] hover:bg-[#27272A] transition-colors cursor-pointer"
-                >
-                  &larr; Change Date
-                </button>
-              `
-              }
-            </div>
+        <!-- Main Booking Widget (Clean Single-Screen Compact Layout) -->
+        <div id="modal-booking-widget" class="border border-[#27272A] rounded-2xl overflow-hidden bg-[#18181B]">
+          <!-- Compact 3-Step Strip -->
+          <div class="grid grid-cols-3 gap-1.5 p-2 bg-[#141416] border-b border-[#27272A] text-[10px] font-bold uppercase tracking-wider text-center">
+            <div class="py-1.5 px-2 rounded-lg ${isStepCalendar ? 'bg-[#CD0000] text-white' : 'bg-[#27272A] text-white'}">1. Date</div>
+            <div class="py-1.5 px-2 rounded-lg ${isStepTiming ? 'bg-[#CD0000] text-white' : isStepDetails ? 'bg-[#27272A] text-white' : 'bg-[#1C1C20] text-[#71717A]'}">2. Time</div>
+            <div class="py-1.5 px-2 rounded-lg ${isStepDetails ? 'bg-[#CD0000] text-white' : 'bg-[#1C1C20] text-[#71717A]'}">3. Details</div>
           </div>
 
-          <!-- Middle / Right Column: Step 1 Calendar | Step 2 Timing | Step 3 Details -->
-          <div class="lg:col-span-8 p-5 sm:p-6">
+          <div class="p-4 sm:p-5">
             ${
               isStepCalendar
                 ? `
-              <div class="max-w-md mx-auto">
-                <div class="flex items-center justify-between mb-4">
-                  <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#CD0000]">Step 1 of 3</span>
-                    <h4 class="text-base font-bold text-white">${MONTH_NAMES[viewMonth]} ${viewYear}</h4>
-                  </div>
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-sm sm:text-base font-bold text-white">${MONTH_NAMES[viewMonth]} ${viewYear}</h4>
                   <div class="flex items-center gap-1">
                     <button
                       type="button"
                       id="modal-cal-prev"
                       ${!canGoPrevMonth ? 'disabled' : ''}
-                      class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] disabled:opacity-30 disabled:cursor-not-allowed"
+                      class="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] disabled:opacity-30 disabled:cursor-not-allowed"
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
                     </button>
                     <button
                       type="button"
                       id="modal-cal-next"
-                      class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A]"
+                      class="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A]"
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
                     </button>
@@ -330,16 +235,16 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                 </div>
 
                 <!-- Days of week -->
-                <div class="grid grid-cols-7 text-center text-[11px] uppercase font-bold text-[#71717A] mb-2">
+                <div class="grid grid-cols-7 text-center text-[10px] uppercase font-bold text-[#71717A] mb-1.5">
                   ${DAY_NAMES_SHORT.map((d) => `<div>${d}</div>`).join('')}
                 </div>
 
                 <!-- Calendar days -->
-                <div class="grid grid-cols-7 gap-1.5 text-sm">
+                <div class="grid grid-cols-7 gap-1 text-xs sm:text-sm">
                   ${Array.from({ length: firstDayIndex })
                     .map((_, i) => {
                       const dayNum = daysInPrevMonth - firstDayIndex + i + 1;
-                      return `<div class="h-10 flex items-center justify-center text-[#52525B] cursor-default">${dayNum}</div>`;
+                      return `<div class="h-9 flex items-center justify-center text-[#52525B] cursor-default">${dayNum}</div>`;
                     })
                     .join('')}
 
@@ -354,14 +259,14 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                         selectedDate.getDate() === dayNum;
 
                       if (isPast) {
-                        return `<div class="h-10 flex items-center justify-center text-[#52525B] cursor-not-allowed">${dayNum}</div>`;
+                        return `<div class="h-9 flex items-center justify-center text-[#52525B] cursor-not-allowed">${dayNum}</div>`;
                       }
 
                       return `
                         <button
                           type="button"
                           data-cal-day="${dayNum}"
-                          class="h-10 rounded-xl flex items-center justify-center font-medium transition-colors cursor-pointer ${
+                          class="h-9 rounded-lg flex items-center justify-center font-medium transition-colors cursor-pointer ${
                             isSelected
                               ? 'bg-[#CD0000] text-white font-bold ring-2 ring-[#CD0000]/30'
                               : 'text-[#E4E4E7] hover:bg-[#27272A]'
@@ -374,14 +279,13 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                     .join('')}
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-[#27272A] flex items-center justify-between gap-3">
-                  <div class="text-xs text-[#A1A1AA]">
-                    Selected: <span class="font-semibold text-white">${escapeHtml(selectedDateFull)}</span>
-                  </div>
+                <div class="mt-4 pt-3 border-t border-[#27272A] flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-[#D4D4D8] truncate">${escapeHtml(selectedDateFull)}</span>
                   <button
                     type="button"
+                    id="modal-btn-next-timing"
                     data-next-timing-btn
-                    class="py-2.5 px-5 rounded-xl text-xs font-bold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer shrink-0"
+                    class="py-2.5 px-4 rounded-xl text-xs font-bold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer shrink-0"
                   >
                     Next: Timing &rarr;
                   </button>
@@ -495,6 +399,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                   </button>
                   <button
                     type="button"
+                    id="modal-btn-confirm-slot"
                     data-next-details-btn
                     class="py-2.5 px-5 rounded-xl text-xs font-bold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer"
                   >
@@ -505,12 +410,15 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
             `
                 : `
               <!-- Step 3: Customer Details Form -->
-              <form id="modal-booking-form" novalidate class="space-y-4">
+              <form id="modal-booking-form" novalidate class="space-y-3.5">
                 <div class="flex items-center justify-between border-b border-[#27272A] pb-2">
-                  <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#CD0000]">Step 3 of 3</span>
-                    <h4 class="text-sm font-bold text-white">Customer Details</h4>
-                  </div>
+                  <button
+                    type="button"
+                    id="modal-btn-back-timing"
+                    class="text-xs text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                  >
+                    &larr; Change Timing
+                  </button>
                   <span class="text-xs text-red-400 font-mono">${escapeHtml(selectedDateIso)} • ${escapeHtml(selectedTime)}</span>
                 </div>
 
@@ -554,15 +462,20 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                     </select>
                   </div>
 
-                  <div>
+                  <div class="relative">
                     <label class="block text-xs font-medium text-[#A1A1AA] mb-1">Store *</label>
                     <input
                       type="search"
                       id="modal-store-search"
                       value="${escapeHtml(storeSearchQuery)}"
-                      placeholder="Search store by name or city..."
+                      placeholder="Search store by ID, name, or city..."
+                      autocomplete="off"
                       class="w-full mb-1.5 px-3 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#CD0000] outline-none"
                     />
+                    <div
+                      id="modal-store-results"
+                      class="hidden mb-1.5 max-h-36 overflow-y-auto rounded-xl bg-[#18181B] border border-[#3F3F46] divide-y divide-[#27272A] shadow-lg"
+                    ></div>
                     <select
                       id="modal-select-store"
                       class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none"
@@ -723,10 +636,11 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
     }
 
     const storeSearchInput = modalContainer.querySelector('#modal-store-search');
+    const storeResultsBox = modalContainer.querySelector('#modal-store-results');
     if (storeSearchInput && storeSelect) {
-      storeSearchInput.addEventListener('input', (e) => {
-        storeSearchQuery = e.target.value;
-        const matches = getFilteredStores(storeSearchQuery);
+      const renderModalStoreSearchResults = (query) => {
+        const trimmed = String(query || '').trim();
+        const matches = getFilteredStores(trimmed);
         if (matches.length === 0) {
           storeSelect.innerHTML = `<option value="">No matching stores found</option>`;
         } else {
@@ -740,6 +654,52 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
             )
             .join('');
         }
+
+        if (!storeResultsBox) return;
+        if (!trimmed) {
+          storeResultsBox.classList.add('hidden');
+          storeResultsBox.innerHTML = '';
+          return;
+        }
+        storeResultsBox.classList.remove('hidden');
+        if (matches.length === 0) {
+          storeResultsBox.innerHTML = `<div class="px-3 py-2 text-[11px] text-[#A1A1AA]">No matching stores for "${escapeHtml(trimmed)}"</div>`;
+          return;
+        }
+        storeResultsBox.innerHTML = matches
+          .slice(0, 6)
+          .map(
+            (s) => `
+          <button
+            type="button"
+            data-modal-store-pick="${escapeHtml(s.id)}"
+            class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 text-xs hover:bg-[#27272A] transition-colors cursor-pointer"
+          >
+            <span class="font-semibold text-white truncate">${escapeHtml(s.name)}</span>
+            <span class="text-[10px] text-[#A1A1AA] shrink-0">${escapeHtml(s.city)} • ${escapeHtml(s.id)}</span>
+          </button>
+        `
+          )
+          .join('');
+        storeResultsBox.querySelectorAll('[data-modal-store-pick]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedStoreId = btn.getAttribute('data-modal-store-pick') || '';
+            storeSelect.value = selectedStoreId;
+            const picked = activeStores.find((st) => st.id === selectedStoreId);
+            if (picked && citySelect && PUBLIC_CONFIG.cities.includes(picked.city)) {
+              selectedCity = picked.city;
+              citySelect.value = picked.city;
+            }
+            storeSearchInput.value = picked ? picked.name : '';
+            storeSearchQuery = storeSearchInput.value;
+            storeResultsBox.classList.add('hidden');
+          });
+        });
+      };
+
+      storeSearchInput.addEventListener('input', (e) => {
+        storeSearchQuery = e.target.value;
+        renderModalStoreSearchResults(storeSearchQuery);
       });
     }
 

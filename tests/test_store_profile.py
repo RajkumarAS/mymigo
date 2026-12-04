@@ -416,9 +416,17 @@ class StoreProfileTests(unittest.TestCase):
         self.assertIn('id="banner-slide2-desktop-img"', admin_content)
         self.assertIn('id="banner-slide2-mobile-img"', admin_content)
         self.assertIn('store-slot-${slotNum}-search', admin_content)
+        self.assertIn('store-slot-${slotNum}-results', admin_content)
         self.assertIn('store-slot-${slotNum}-url', admin_content)
+        self.assertIn('store-slot-${slotNum}-image', admin_content)
         self.assertIn('video-slot-${slotNum}-search', admin_content)
+        self.assertIn('video-slot-${slotNum}-results', admin_content)
         self.assertIn('video-slot-${slotNum}-url', admin_content)
+        self.assertIn('uploadMediaFile', admin_content)
+        self.assertIn('id="admin-sidebar-search"', admin_content)
+        self.assertNotIn('Live in-store video call', modal_content)
+        self.assertIn('id="modal-store-results"', modal_content)
+        self.assertIn('id="page-store-results"', book_content)
 
 if __name__ == '__main__':
     unittest.main()

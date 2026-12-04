@@ -466,8 +466,10 @@ export async function renderHomePage(container, navigate) {
           const storeId = typeof entry === 'string' ? entry : entry.id;
           const store = activeStoresList.find((s) => s.id === storeId);
           if (!store) return null;
+          const customImage = typeof entry === 'object' && entry.image ? String(entry.image).trim() : '';
+          const effectiveStore = customImage ? { ...store, image: customImage } : store;
           return {
-            store,
+            store: effectiveStore,
             badge: typeof entry === 'object' && entry.badge !== undefined ? entry.badge : (store.badge || ''),
             rating: typeof entry === 'object' && entry.rating !== undefined ? entry.rating : store.rating,
             storeUrl: typeof entry === 'object' && entry.storeUrl ? String(entry.storeUrl).trim() : '',

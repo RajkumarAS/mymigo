@@ -1,8 +1,9 @@
-// Admin Page — Manage Home Page Banner, 3 Featured Stores (Order 1, 2, 3), 4 Featured Videos, User Profiles, and Seller Profiles
+// Admin Page — Shopify-Style Dashboard for Home Banner, Featured Stores, Store Finds (Cloudinary Upload + Live Search), Users & Sellers
 
 import { fetchHomepageConfig, saveHomepageConfig, resetHomepageConfig, DEFAULT_HOMEPAGE_CONFIG } from '../services/homepageService.js';
 import { fetchActiveStores } from '../services/storeService.js';
 import { fetchVideos } from '../services/videoService.js';
+import { uploadMediaFile } from '../services/profileService.js';
 import { INSTAGRAM_VIDEOS } from '../data/instagramVideos.js';
 import { renderStoreBadge } from '../components/StoreCard.js';
 import { createAdminUsersTab } from '../components/AdminUsersTab.js';
@@ -11,525 +12,640 @@ import { escapeHtml } from '../utils/dom.js';
 
 export async function renderAdminPage(container, navigate) {
   container.innerHTML = `
-    <div class="animate-fade-up max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 pb-28">
-      <!-- Header -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#DCD6C9]">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#CD0000]/10 text-[#CD0000] mb-2">
-            <span class="w-2 h-2 rounded-full bg-[#CD0000] animate-pulse"></span>
-            Admin Panel
+    <div class="animate-fade-up min-h-[calc(100vh-76px)] bg-[#F1F1F1] text-[#141413] flex flex-col lg:flex-row">
+      <!-- Shopify-Style Dark Left Sidebar -->
+      <aside class="w-full lg:w-64 bg-[#1A1A1A] text-[#E3E3E3] border-b lg:border-b-0 lg:border-r border-[#2E2E2E] shrink-0 flex flex-col">
+        <!-- Brand Header -->
+        <div class="px-4 py-4 flex items-center justify-between border-b border-[#2A2A2A]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-[#CD0000] text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+              S
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-white truncate leading-tight">Shopmates</p>
+              <p class="text-[11px] text-[#9A9A9A] truncate">Admin Console</p>
+            </div>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
-            Shopmates Management
-          </h1>
-          <p class="mt-1 text-sm text-[#57534E]">
-            Edit homepage banner & featured stores, manage registered shoppers, and review seller profiles & media uploads.
-          </p>
+          <span class="px-2 py-0.5 rounded-md bg-[#2A2A2A] text-[10px] font-semibold text-[#D4D4D4]">LIVE</span>
         </div>
 
-        <div class="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            id="admin-view-home-btn"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[#DCD6C9] bg-white text-[#141413] hover:bg-[#EFEDE6] transition-colors shadow-xs cursor-pointer"
-          >
-            <svg class="w-4 h-4 text-[#CD0000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+        <!-- Sidebar Search -->
+        <div class="p-3 border-b border-[#2A2A2A]">
+          <div class="relative">
+            <svg class="w-4 h-4 text-[#8A8A8A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
             </svg>
-            <span>View Home</span>
-          </button>
-          <button
-            type="button"
-            id="admin-top-save-btn"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-sm cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
-              <polyline points="17 21 17 13 7 13 7 21"></polyline>
-              <polyline points="7 3 7 8 15 8"></polyline>
-            </svg>
-            <span>Save Changes</span>
-          </button>
+            <input
+              type="search"
+              id="admin-sidebar-search"
+              placeholder="Search sections..."
+              class="w-full pl-9 pr-10 py-2 rounded-xl bg-[#2A2A2A] border border-[#383838] text-xs text-white placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#CD0000]"
+            />
+            <span class="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-[#1A1A1A] text-[10px] text-[#8A8A8A] font-mono">⌘K</span>
+          </div>
         </div>
-      </div>
 
-      <!-- Navigation Tabs: Home Customizer, User Profiles, Seller Profiles & Media -->
-      <div class="mt-6 flex items-center gap-2 p-1.5 bg-white rounded-2xl border border-[#DCD6C9] max-w-xl shadow-xs overflow-x-auto">
-        <button
-          type="button"
-          id="admin-tab-btn-home"
-          class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#CD0000] text-white shadow-xs cursor-pointer"
-        >
-          <span>🎨 Home Customizer</span>
-        </button>
-        <button
-          type="button"
-          id="admin-tab-btn-users"
-          class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#57534E] hover:text-[#141413] hover:bg-[#EFEDE6] cursor-pointer"
-        >
-          <span>👥 User Profiles</span>
-          <span id="admin-users-badge-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#CD0000]/10 text-[#CD0000]">0</span>
-        </button>
-        <button
-          type="button"
-          id="admin-tab-btn-sellers"
-          class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#57534E] hover:text-[#141413] hover:bg-[#EFEDE6] cursor-pointer"
-        >
-          <span>🏪 Sellers & Media</span>
-          <span id="admin-sellers-badge-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#CD0000]/10 text-[#CD0000]">0</span>
-        </button>
-      </div>
-
-      <!-- Toast Container -->
-      <div id="admin-toast-area" class="fixed top-20 right-4 z-50 pointer-events-none"></div>
-
-      <!-- Loading Placeholder -->
-      <div id="admin-loading" class="py-16 text-center text-sm text-[#57534E]">
-        Loading dashboard configuration...
-      </div>
-
-      <!-- Tab Content 1: Homepage Customizer -->
-      <div id="admin-tab-content-home">
-        <form id="admin-homepage-form" class="hidden mt-8 space-y-10">
-        
-        <!-- SECTION 1: LANDING BANNER -->
-        <section class="bg-white rounded-3xl border border-[#DCD6C9] p-6 sm:p-8 shadow-xs">
-          <div class="flex items-center justify-between pb-4 border-b border-[#E7E3D9]">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Section 1</span>
-              <h2 class="text-xl font-bold text-[#141413]">Landing Page Banner</h2>
-            </div>
-            <span class="text-xs text-[#57534E]">Banner images & hero typography</span>
-          </div>
-
-          <div class="mt-6 space-y-6">
-            <!-- Scrollable 2-Slide Banner Images (Desktop & Mobile) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Slide 1 -->
-              <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Slide 1 Images</span>
-                  <span class="text-[11px] text-[#57534E]">1st Banner Slide</span>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-desktop-img">
-                    Desktop Banner URL (Landscape)
-                  </label>
-                  <input
-                    type="text"
-                    id="banner-desktop-img"
-                    class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-white"
-                    placeholder="./assets/hero-desktop.jpg"
-                  />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-mobile-img">
-                    Mobile Banner URL (Portrait)
-                  </label>
-                  <input
-                    type="text"
-                    id="banner-mobile-img"
-                    class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-white"
-                    placeholder="./assets/hero-mobile.jpg"
-                  />
-                </div>
-              </div>
-
-              <!-- Slide 2 -->
-              <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Slide 2 Images (Scrollable)</span>
-                  <span class="text-[11px] text-[#57534E]">2nd Banner Slide</span>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-slide2-desktop-img">
-                    Desktop Banner URL (Landscape)
-                  </label>
-                  <input
-                    type="text"
-                    id="banner-slide2-desktop-img"
-                    class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-white"
-                    placeholder="./assets/hero-desktop.jpg"
-                  />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-slide2-mobile-img">
-                    Mobile Banner URL (Portrait)
-                  </label>
-                  <input
-                    type="text"
-                    id="banner-slide2-mobile-img"
-                    class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-white"
-                    placeholder="./assets/hero-mobile.jpg"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            <!-- Badge Line 1 -->
-            <div>
-              <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="banner-badge-title">
-                Pill Badge Line 1
-              </label>
-              <input
-                type="text"
-                id="banner-badge-title"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
-                placeholder="Personal Shopping Assistance"
-              />
-            </div>
-
-            <!-- Badge Line 2 -->
-            <div>
-              <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="banner-badge-sub">
-                Pill Badge Line 2
-              </label>
-              <input
-                type="text"
-                id="banner-badge-sub"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
-                placeholder="Across Indian Cities"
-              />
-            </div>
-
-            <!-- Heading Line 1 -->
-            <div>
-              <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="banner-heading-1">
-                Main Heading (Line 1)
-              </label>
-              <input
-                type="text"
-                id="banner-heading-1"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
-                placeholder="Someone is"
-              />
-            </div>
-
-            <!-- Heading Line 2 -->
-            <div>
-              <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="banner-heading-2">
-                Main Heading (Line 2 / Italic)
-              </label>
-              <input
-                type="text"
-                id="banner-heading-2"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
-                placeholder="there."
-              />
-            </div>
-
-            <!-- Subtitle -->
-            <div class="col-span-full">
-              <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="banner-subtitle">
-                Subtitle Text
-              </label>
-              <input
-                type="text"
-                id="banner-subtitle"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
-                placeholder="Shop from anywhere."
-              />
-            </div>
-            </div>
-          </div>
-
-          <!-- Buttons 1 & 2 -->
-          <div class="mt-8 pt-6 border-t border-[#E7E3D9]">
-            <h3 class="text-sm font-bold text-[#141413] mb-4">Hero Call-to-Action Buttons</h3>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Button 1 (Theme Fill) -->
-              <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-bold text-[#CD0000]">Button 1 (Theme Fill)</span>
-                  <label class="inline-flex items-center gap-1.5 text-xs text-[#141413] cursor-pointer">
-                    <input type="checkbox" id="btn1-enabled" class="rounded text-[#CD0000] focus:ring-0" />
-                    <span>Enabled</span>
-                  </label>
-                </div>
-                <div class="space-y-3">
-                  <div>
-                    <label class="block text-[11px] font-medium text-[#57534E] mb-1" for="btn1-text">Button Label</label>
-                    <input
-                      type="text"
-                      id="btn1-text"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                      placeholder="Book a Session"
-                    />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-medium text-[#57534E] mb-1" for="btn1-action">Action / Target</label>
-                    <select
-                      id="btn1-action"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                    >
-                      <option value="book_session">Open Book Session Modal (Popup)</option>
-                      <option value="#/book">Navigate to Book Session Page (#/book)</option>
-                      <option value="#/stores">Navigate to Explore Stores (#/stores)</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Button 2 (Outline Pill) -->
-              <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-bold text-[#141413]">Button 2 (Outline Pill)</span>
-                  <label class="inline-flex items-center gap-1.5 text-xs text-[#141413] cursor-pointer">
-                    <input type="checkbox" id="btn2-enabled" class="rounded text-[#CD0000] focus:ring-0" />
-                    <span>Enabled</span>
-                  </label>
-                </div>
-                <div class="space-y-3">
-                  <div>
-                    <label class="block text-[11px] font-medium text-[#57534E] mb-1" for="btn2-text">Button Label</label>
-                    <input
-                      type="text"
-                      id="btn2-text"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                      placeholder="Explore Stores"
-                    />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-medium text-[#57534E] mb-1" for="btn2-action">Action / Target</label>
-                    <select
-                      id="btn2-action"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                    >
-                      <option value="#/stores">Navigate to Explore Stores (#/stores)</option>
-                      <option value="book_session">Open Book Session Modal (Popup)</option>
-                      <option value="#/book">Navigate to Book Session Page (#/book)</option>
-                      <option value="#/finds">Navigate to Finds (#/finds)</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 2: EXPLORE STORES (ORDER 1, 2, 3) -->
-        <section class="bg-white rounded-3xl border border-[#DCD6C9] p-6 sm:p-8 shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E7E3D9] gap-2">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Section 2</span>
-              <h2 class="text-xl font-bold text-[#141413]">Featured Stores (Order 1, 2, 3)</h2>
-            </div>
-            <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#CD0000]/10 text-[#CD0000]">
-              Slot 1 = 1st, Slot 2 = 2nd, Slot 3 = 3rd
-            </span>
-          </div>
-
-          <p class="mt-3 text-xs sm:text-sm text-[#57534E]">
-            Whichever stores you select below will be rendered on the Homepage in this exact sequence. Each store card has 2 customizable badge options in its top-left corner: <strong>Option 1 (Badge Text)</strong> and <strong>Option 2 (Store Rating with + / &minus; stepper)</strong>. If either is empty it is omitted; if both are empty, the badge is completely invisible. On the bottom-right, the store icon button is placed left to the white <strong>+</strong> button (which triggers the Book Session popup).
-          </p>
-
-          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-            ${[1, 2, 3]
-              .map(
-                (slotNum) => `
-              <!-- Slot ${slotNum} -->
-              <div class="p-5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col space-y-3.5">
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#CD0000] text-white text-xs font-bold">${slotNum}</span>
-                  <span class="text-xs font-bold text-[#CD0000]">Order: ${slotNum === 1 ? '1st' : slotNum === 2 ? '2nd' : '3rd'} Store</span>
-                </div>
-
-                <!-- Search Store by ID or Name -->
-                <div>
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}-search">Search Store (ID or Name)</label>
-                  <input
-                    type="search"
-                    id="store-slot-${slotNum}-search"
-                    class="w-full mb-2 px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                    placeholder="Type store ID or name..."
-                  />
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}">Select Store</label>
-                  <select id="store-slot-${slotNum}" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs bg-white font-medium focus:outline-none focus:border-[#CD0000]"></select>
-                </div>
-
-                <!-- Store URL (Optional override) -->
-                <div class="pt-2 border-t border-[#E7E3D9]">
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}-url">
-                    Store URL (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    id="store-slot-${slotNum}-url"
-                    class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                    placeholder="#/store/... or https://..."
-                  />
-                  <p class="mt-1 text-[11px] text-[#57534E]">Custom route or external store URL</p>
-                </div>
-
-                <!-- Option 1: Badge Text -->
-                <div class="pt-2 border-t border-[#E7E3D9]">
-                  <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}-badge">
-                    Option 1: Badge Text
-                  </label>
-                  <input
-                    type="text"
-                    id="store-slot-${slotNum}-badge"
-                    class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                    placeholder="e.g. Top Rated. or Trending"
-                  />
-                  <p class="mt-1 text-[11px] text-[#57534E]">Leave empty to omit badge text</p>
-                </div>
-
-                <!-- Option 2: Rating with Decimal Stepper -->
-                <div class="pt-2 border-t border-[#E7E3D9]">
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-[#141413]" for="store-slot-${slotNum}-rating">
-                      Option 2: Rating (0.0 &ndash; 5.0)
-                    </label>
-                    <button
-                      type="button"
-                      data-rating-clear="${slotNum}"
-                      class="text-[11px] font-semibold text-[#57534E] hover:text-[#991B1B] underline cursor-pointer"
-                      title="Clear rating (make empty)"
-                    >
-                      Clear Rating
-                    </button>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <button
-                      type="button"
-                      data-rating-dec="${slotNum}"
-                      class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
-                      title="Decrease by 0.1"
-                    >
-                      &minus;
-                    </button>
-                    <input
-                      type="number"
-                      step="0.1"
-                      min="0"
-                      max="5"
-                      id="store-slot-${slotNum}-rating"
-                      class="w-24 text-center px-2 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white font-bold text-[#141413] focus:outline-none focus:border-[#CD0000]"
-                      placeholder="e.g. 4.8"
-                    />
-                    <button
-                      type="button"
-                      data-rating-inc="${slotNum}"
-                      class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
-                      title="Increase by 0.1"
-                    >
-                      +
-                    </button>
-                    <span class="text-[11px] text-[#57534E] ml-1">&plusmn; 0.1 step</span>
-                  </div>
-                  <p class="mt-1 text-[11px] text-[#57534E]">Leave empty to omit rating & star</p>
-                </div>
-
-                <!-- Live Card Preview -->
-                <div id="store-slot-${slotNum}-preview" class="mt-2 pt-3 border-t border-[#E7E3D9] flex-1"></div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </section>
-
-        <!-- SECTION 3: FEATURED VIDEOS (ORDER 1, 2, 3, 4) -->
-        <section class="bg-white rounded-3xl border border-[#DCD6C9] p-6 sm:p-8 shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E7E3D9] gap-2">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Section 3</span>
-              <h2 class="text-xl font-bold text-[#141413]">Featured Videos / Finds (4 Videos)</h2>
-            </div>
-            <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#CD0000]/10 text-[#CD0000]">
-              Slot 1 to 4 Order on Homepage
-            </span>
-          </div>
-
-          <p class="mt-3 text-xs sm:text-sm text-[#57534E]">
-            Select which Instagram Reels appear as the 4 featured video cards on the Home Page and set their order.
-          </p>
-
-          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            ${[1, 2, 3, 4]
-              .map(
-                (slotNum) => `
-              <!-- Video Slot ${slotNum} -->
-              <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#CD0000] text-white text-[11px] font-bold">${slotNum}</span>
-                  <span class="text-[11px] font-bold text-[#CD0000]">${slotNum}${slotNum === 1 ? 'st' : slotNum === 2 ? 'nd' : slotNum === 3 ? 'rd' : 'th'} Video</span>
-                </div>
-                <input
-                  type="search"
-                  id="video-slot-${slotNum}-search"
-                  class="w-full px-2.5 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                  placeholder="Search by title or ID..."
-                />
-                <select id="video-slot-${slotNum}" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"></select>
-                <div>
-                  <label class="block text-[11px] font-semibold text-[#141413] mb-1" for="video-slot-${slotNum}-url">
-                    Video URL (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    id="video-slot-${slotNum}-url"
-                    class="w-full px-2.5 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
-                    placeholder="https://...mp4 video URL"
-                  />
-                </div>
-                <div id="video-slot-${slotNum}-preview" class="mt-2 pt-2 border-t border-[#E7E3D9] flex-1"></div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </section>
-
-        <!-- Save & Reset Action Bar -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#DCD6C9]">
+        <!-- Sidebar Navigation -->
+        <nav class="p-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible flex-1" aria-label="Admin Navigation">
           <button
             type="button"
-            id="admin-reset-btn"
-            class="w-full sm:w-auto px-5 py-3 rounded-full text-xs sm:text-sm font-semibold border border-[#DCD6C9] text-[#57534E] hover:text-[#141413] hover:bg-white transition-colors"
+            id="admin-tab-btn-home"
+            data-home-filter="all"
+            class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#303030] text-white transition-colors whitespace-nowrap cursor-pointer"
           >
-            Reset to Defaults
-          </button>
-
-          <div class="flex items-center gap-3 w-full sm:w-auto">
-            <button
-              type="submit"
-              id="admin-save-btn"
-              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-bold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-md cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <polyline points="20 6 9 17 4 12"></polyline>
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
               </svg>
-              <span>Save & Publish Changes</span>
+              <span>Homepage All</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-home-filter="banner"
+            class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#B5B5B5] hover:text-white hover:bg-[#262626] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Hero Banner (2 Slides)</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-home-filter="stores"
+            class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#B5B5B5] hover:text-white hover:bg-[#262626] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+              <span>Featured Stores</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2A2A2A] text-[#D4D4D4]">3</span>
+          </button>
+
+          <button
+            type="button"
+            data-home-filter="videos"
+            class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#B5B5B5] hover:text-white hover:bg-[#262626] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+              <span>Store Finds (Videos)</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2A2A2A] text-[#D4D4D4]">4</span>
+          </button>
+
+          <div class="hidden lg:block my-2 border-t border-[#2A2A2A]"></div>
+          <p class="hidden lg:block px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#7A7A7A]">Accounts &amp; Stores</p>
+
+          <button
+            type="button"
+            id="admin-tab-btn-users"
+            class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#B5B5B5] hover:text-white hover:bg-[#262626] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 00-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 010 7.75"></path>
+              </svg>
+              <span>Customers</span>
+            </span>
+            <span id="admin-users-badge-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2A2A2A] text-white">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="admin-tab-btn-sellers"
+            class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#B5B5B5] hover:text-white hover:bg-[#262626] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 3h18v4H3z"></path>
+                <path d="M5 7v12a2 2 0 002 2h10a2 2 0 002-2V7"></path>
+              </svg>
+              <span>Sellers &amp; Media</span>
+            </span>
+            <span id="admin-sellers-badge-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2A2A2A] text-white">0</span>
+          </button>
+
+          <div class="hidden lg:block mt-auto pt-4 border-t border-[#2A2A2A]">
+            <button
+              type="button"
+              id="admin-view-home-btn"
+              class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-[#D4D4D4] hover:text-white hover:bg-[#262626] transition-colors cursor-pointer"
+            >
+              <span class="inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#CD0000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Online Storefront</span>
+              </span>
+              <span>&rarr;</span>
             </button>
           </div>
+        </nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="flex-1 min-w-0 flex flex-col">
+        <!-- Sticky Top Action Bar -->
+        <header class="sticky top-0 z-20 bg-white border-b border-[#E3E3E3] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#CD0000]" id="admin-breadcrumb">Storefront / Homepage Customizer</p>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#141413]">
+              Shopmates Management Dashboard
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F4] border border-[#E3E3E3] text-[11px] font-semibold text-[#4A4A4A]">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Cloudinary Upload Ready
+            </span>
+            <button
+              type="button"
+              id="admin-top-save-btn"
+              class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-xs cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Toast Container -->
+        <div id="admin-toast-area" class="fixed top-20 right-4 z-50 pointer-events-none"></div>
+
+        <!-- Workspace Body -->
+        <div class="p-4 sm:p-8 max-w-6xl w-full mx-auto pb-28">
+          <!-- Loading Placeholder -->
+          <div id="admin-loading" class="py-16 text-center text-sm text-[#57534E]">
+            Loading dashboard configuration...
+          </div>
+
+          <!-- Tab Content 1: Homepage Customizer -->
+          <div id="admin-tab-content-home">
+            <!-- Quick Summary Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
+              <div class="bg-white rounded-2xl border border-[#E3E3E3] p-4 shadow-2xs">
+                <p class="text-[11px] font-semibold text-[#616161]">Hero Banner</p>
+                <p class="mt-1 text-xl font-bold text-[#141413]">2 Slides</p>
+                <p class="mt-0.5 text-[11px] text-[#CD0000]">Desktop + Mobile</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E3E3E3] p-4 shadow-2xs">
+                <p class="text-[11px] font-semibold text-[#616161]">Featured Stores</p>
+                <p class="mt-1 text-xl font-bold text-[#141413]" id="kpi-stores-count">3 Slots</p>
+                <p class="mt-0.5 text-[11px] text-[#616161]">Live Search &amp; URL</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E3E3E3] p-4 shadow-2xs">
+                <p class="text-[11px] font-semibold text-[#616161]">Store Finds</p>
+                <p class="mt-1 text-xl font-bold text-[#141413]" id="kpi-videos-count">4 Reels</p>
+                <p class="mt-0.5 text-[11px] text-[#616161]">Video Upload / URL</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E3E3E3] p-4 shadow-2xs">
+                <p class="text-[11px] font-semibold text-[#616161]">Cloud Storage</p>
+                <p class="mt-1 text-xl font-bold text-[#141413]">Cloudinary</p>
+                <p class="mt-0.5 text-[11px] text-emerald-700 font-medium">Images &amp; Videos</p>
+              </div>
+            </div>
+
+            <form id="admin-homepage-form" class="hidden space-y-6">
+              <!-- SECTION 1: LANDING BANNER (2 SLIDES) -->
+              <section id="admin-section-banner" class="bg-white rounded-2xl border border-[#E3E3E3] p-5 sm:p-7 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between pb-4 border-b border-[#EFEFEF] gap-2">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#CD0000]">Section 1</span>
+                    <h2 class="text-lg font-bold text-[#141413]">Landing Page Banner (2 Scrollable Slides)</h2>
+                  </div>
+                  <span class="text-xs text-[#616161]">Paste URL or upload directly to Cloudinary</span>
+                </div>
+
+                <div class="mt-5 space-y-6">
+                  <!-- Slides 1 & 2 Grid -->
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Slide 1 -->
+                    <div class="p-4 rounded-2xl bg-[#F8F8F8] border border-[#E6E6E6] space-y-3.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Slide 1 Media</span>
+                        <span class="text-[11px] text-[#616161]">1st Banner Slide</span>
+                      </div>
+
+                      <!-- Slide 1 Desktop -->
+                      <div>
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-desktop-img">
+                          Desktop Banner (Landscape)
+                        </label>
+                        <div class="flex items-center gap-2">
+                          <input
+                            type="text"
+                            id="banner-desktop-img"
+                            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                            placeholder="./assets/hero-desktop.jpg"
+                          />
+                          <button
+                            type="button"
+                            id="upload-banner-s1-desk-btn"
+                            class="px-3 py-2 rounded-xl bg-[#141413] text-white text-xs font-semibold hover:bg-[#CD0000] transition-colors shrink-0 cursor-pointer"
+                          >
+                            Upload
+                          </button>
+                          <input type="file" id="file-banner-s1-desk" accept="image/*" class="hidden" />
+                        </div>
+                        <img id="preview-banner-s1-desk" alt="Slide 1 Desktop Preview" class="mt-2 h-20 w-full object-cover rounded-xl border border-[#E3E3E3] bg-[#EAEAEA]" />
+                      </div>
+
+                      <!-- Slide 1 Mobile -->
+                      <div>
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-mobile-img">
+                          Mobile Banner (Portrait)
+                        </label>
+                        <div class="flex items-center gap-2">
+                          <input
+                            type="text"
+                            id="banner-mobile-img"
+                            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                            placeholder="./assets/hero-mobile.jpg"
+                          />
+                          <button
+                            type="button"
+                            id="upload-banner-s1-mob-btn"
+                            class="px-3 py-2 rounded-xl bg-[#141413] text-white text-xs font-semibold hover:bg-[#CD0000] transition-colors shrink-0 cursor-pointer"
+                          >
+                            Upload
+                          </button>
+                          <input type="file" id="file-banner-s1-mob" accept="image/*" class="hidden" />
+                        </div>
+                        <img id="preview-banner-s1-mob" alt="Slide 1 Mobile Preview" class="mt-2 h-20 w-24 object-cover rounded-xl border border-[#E3E3E3] bg-[#EAEAEA]" />
+                      </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="p-4 rounded-2xl bg-[#F8F8F8] border border-[#E6E6E6] space-y-3.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Slide 2 Media (Scrollable)</span>
+                        <span class="text-[11px] text-[#616161]">2nd Banner Slide</span>
+                      </div>
+
+                      <!-- Slide 2 Desktop -->
+                      <div>
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-slide2-desktop-img">
+                          Desktop Banner (Landscape)
+                        </label>
+                        <div class="flex items-center gap-2">
+                          <input
+                            type="text"
+                            id="banner-slide2-desktop-img"
+                            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                            placeholder="./assets/hero-desktop.jpg"
+                          />
+                          <button
+                            type="button"
+                            id="upload-banner-s2-desk-btn"
+                            class="px-3 py-2 rounded-xl bg-[#141413] text-white text-xs font-semibold hover:bg-[#CD0000] transition-colors shrink-0 cursor-pointer"
+                          >
+                            Upload
+                          </button>
+                          <input type="file" id="file-banner-s2-desk" accept="image/*" class="hidden" />
+                        </div>
+                        <img id="preview-banner-s2-desk" alt="Slide 2 Desktop Preview" class="mt-2 h-20 w-full object-cover rounded-xl border border-[#E3E3E3] bg-[#EAEAEA]" />
+                      </div>
+
+                      <!-- Slide 2 Mobile -->
+                      <div>
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-slide2-mobile-img">
+                          Mobile Banner (Portrait)
+                        </label>
+                        <div class="flex items-center gap-2">
+                          <input
+                            type="text"
+                            id="banner-slide2-mobile-img"
+                            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                            placeholder="./assets/hero-mobile.jpg"
+                          />
+                          <button
+                            type="button"
+                            id="upload-banner-s2-mob-btn"
+                            class="px-3 py-2 rounded-xl bg-[#141413] text-white text-xs font-semibold hover:bg-[#CD0000] transition-colors shrink-0 cursor-pointer"
+                          >
+                            Upload
+                          </button>
+                          <input type="file" id="file-banner-s2-mob" accept="image/*" class="hidden" />
+                        </div>
+                        <img id="preview-banner-s2-mob" alt="Slide 2 Mobile Preview" class="mt-2 h-20 w-24 object-cover rounded-xl border border-[#E3E3E3] bg-[#EAEAEA]" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Hero Copy Inputs -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#EFEFEF]">
+                    <div>
+                      <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-badge-title">Pill Badge Line 1</label>
+                      <input type="text" id="banner-badge-title" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-[#FAFAFA] focus:outline-none focus:border-[#CD0000]" placeholder="Personal Shopping Assistance" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-badge-sub">Pill Badge Line 2</label>
+                      <input type="text" id="banner-badge-sub" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-[#FAFAFA] focus:outline-none focus:border-[#CD0000]" placeholder="Across Indian Cities" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-heading-1">Main Heading (Line 1)</label>
+                      <input type="text" id="banner-heading-1" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-[#FAFAFA] focus:outline-none focus:border-[#CD0000]" placeholder="Someone is" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-heading-2">Main Heading (Line 2 / Italic)</label>
+                      <input type="text" id="banner-heading-2" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-[#FAFAFA] focus:outline-none focus:border-[#CD0000]" placeholder="there." />
+                    </div>
+                    <div class="col-span-full">
+                      <label class="block text-xs font-semibold text-[#141413] mb-1" for="banner-subtitle">Subtitle Text</label>
+                      <input type="text" id="banner-subtitle" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-[#FAFAFA] focus:outline-none focus:border-[#CD0000]" placeholder="Shop from anywhere." />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Buttons 1 & 2 -->
+                <div class="mt-6 pt-5 border-t border-[#EFEFEF]">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-[#616161] mb-3">Hero Call-to-Action Buttons</h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-[#F8F8F8] border border-[#E6E6E6]">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-[#CD0000]">Button 1 (Primary)</span>
+                        <label class="inline-flex items-center gap-1.5 text-xs text-[#141413] cursor-pointer">
+                          <input type="checkbox" id="btn1-enabled" class="rounded text-[#CD0000] focus:ring-0" />
+                          <span>Enabled</span>
+                        </label>
+                      </div>
+                      <div class="space-y-2.5">
+                        <input type="text" id="btn1-text" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]" placeholder="Book a Session" />
+                        <select id="btn1-action" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
+                          <option value="book_session">Open Book Session Modal (Popup)</option>
+                          <option value="#/book">Navigate to Book Session Page (#/book)</option>
+                          <option value="#/stores">Navigate to Explore Stores (#/stores)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#F8F8F8] border border-[#E6E6E6]">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-[#141413]">Button 2 (Outline Pill)</span>
+                        <label class="inline-flex items-center gap-1.5 text-xs text-[#141413] cursor-pointer">
+                          <input type="checkbox" id="btn2-enabled" class="rounded text-[#CD0000] focus:ring-0" />
+                          <span>Enabled</span>
+                        </label>
+                      </div>
+                      <div class="space-y-2.5">
+                        <input type="text" id="btn2-text" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]" placeholder="Explore Stores" />
+                        <select id="btn2-action" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
+                          <option value="#/stores">Navigate to Explore Stores (#/stores)</option>
+                          <option value="book_session">Open Book Session Modal (Popup)</option>
+                          <option value="#/book">Navigate to Book Session Page (#/book)</option>
+                          <option value="#/finds">Navigate to Finds (#/finds)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- SECTION 2: FEATURED STORES (ORDER 1, 2, 3) -->
+              <section id="admin-section-stores" class="bg-white rounded-2xl border border-[#E3E3E3] p-5 sm:p-7 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between pb-4 border-b border-[#EFEFEF] gap-2">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#CD0000]">Section 2</span>
+                    <h2 class="text-lg font-bold text-[#141413]">Featured Stores (Order 1, 2, 3)</h2>
+                  </div>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#CD0000]/10 text-[#CD0000]">
+                    Type ID or Name for Instant Results
+                  </span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+                  ${[1, 2, 3]
+                    .map(
+                      (slotNum) => `
+                    <div class="p-4 rounded-2xl bg-[#F8F8F8] border border-[#E6E6E6] flex flex-col space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#CD0000] text-white text-xs font-bold">${slotNum}</span>
+                        <span class="text-xs font-bold text-[#141413]">Slot ${slotNum}</span>
+                      </div>
+
+                      <!-- Live Store Search (shows instant matching list as you type) -->
+                      <div class="relative">
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}-search">Search Store (ID or Name)</label>
+                        <input
+                          type="search"
+                          id="store-slot-${slotNum}-search"
+                          autocomplete="off"
+                          class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                          placeholder="Type store ID or name..."
+                        />
+                        <div
+                          id="store-slot-${slotNum}-results"
+                          class="hidden mt-1.5 max-h-44 overflow-y-auto rounded-xl border border-[#D4D4D4] bg-white divide-y divide-[#EFEFEF] shadow-md"
+                        ></div>
+                        <label class="block text-[11px] font-medium text-[#616161] mt-2 mb-1" for="store-slot-${slotNum}">Selected Store</label>
+                        <select id="store-slot-${slotNum}" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white font-medium focus:outline-none focus:border-[#CD0000]"></select>
+                      </div>
+
+                      <!-- Store URL -->
+                      <div class="pt-2 border-t border-[#E6E6E6]">
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}-url">Store URL (Optional)</label>
+                        <input
+                          type="text"
+                          id="store-slot-${slotNum}-url"
+                          class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                          placeholder="#/store/... or https://..."
+                        />
+                      </div>
+
+                      <!-- Custom Card Image URL + Cloudinary Upload -->
+                      <div class="pt-2 border-t border-[#E6E6E6]">
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}-image">
+                          Card Image (URL or Cloudinary Upload)
+                        </label>
+                        <div class="flex items-center gap-1.5">
+                          <input
+                            type="text"
+                            id="store-slot-${slotNum}-image"
+                            class="flex-1 min-w-0 px-2.5 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                            placeholder="Optional custom image URL"
+                          />
+                          <button
+                            type="button"
+                            id="upload-store-slot-${slotNum}-img-btn"
+                            class="px-2.5 py-2 rounded-xl bg-[#141413] text-white text-[11px] font-semibold hover:bg-[#CD0000] transition-colors shrink-0 cursor-pointer"
+                          >
+                            Upload
+                          </button>
+                          <input type="file" id="file-store-slot-${slotNum}-img" accept="image/*" class="hidden" />
+                        </div>
+                      </div>
+
+                      <!-- Badge Text -->
+                      <div class="pt-2 border-t border-[#E6E6E6]">
+                        <label class="block text-xs font-semibold text-[#141413] mb-1" for="store-slot-${slotNum}-badge">Badge Text</label>
+                        <input
+                          type="text"
+                          id="store-slot-${slotNum}-badge"
+                          class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                          placeholder="e.g. Top Rated. or Trending"
+                        />
+                      </div>
+
+                      <!-- Rating Stepper -->
+                      <div class="pt-2 border-t border-[#E6E6E6]">
+                        <div class="flex items-center justify-between mb-1">
+                          <label class="block text-xs font-semibold text-[#141413]" for="store-slot-${slotNum}-rating">Rating (0.0–5.0)</label>
+                          <button type="button" data-rating-clear="${slotNum}" class="text-[11px] font-semibold text-[#616161] hover:text-[#CD0000] underline cursor-pointer">Clear</button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          <button type="button" data-rating-dec="${slotNum}" class="w-8 h-8 rounded-lg bg-white border border-[#D4D4D4] font-bold text-sm hover:bg-[#F1F1F1] cursor-pointer">&minus;</button>
+                          <input type="number" step="0.1" min="0" max="5" id="store-slot-${slotNum}-rating" class="w-20 text-center px-2 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white font-bold focus:outline-none focus:border-[#CD0000]" placeholder="4.8" />
+                          <button type="button" data-rating-inc="${slotNum}" class="w-8 h-8 rounded-lg bg-white border border-[#D4D4D4] font-bold text-sm hover:bg-[#F1F1F1] cursor-pointer">+</button>
+                        </div>
+                      </div>
+
+                      <!-- Live Card Preview -->
+                      <div id="store-slot-${slotNum}-preview" class="mt-2 pt-3 border-t border-[#E6E6E6] flex-1"></div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </section>
+
+              <!-- SECTION 3: STORE FINDS / FEATURED VIDEOS (4 SLOTS) -->
+              <section id="admin-section-videos" class="bg-white rounded-2xl border border-[#E3E3E3] p-5 sm:p-7 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between pb-4 border-b border-[#EFEFEF] gap-2">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#CD0000]">Section 3</span>
+                    <h2 class="text-lg font-bold text-[#141413]">Store Finds / Featured Videos (4 Slots)</h2>
+                  </div>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#CD0000]/10 text-[#CD0000]">
+                    Search by Title/ID or Upload Video to Cloudinary
+                  </span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  ${[1, 2, 3, 4]
+                    .map(
+                      (slotNum) => `
+                    <div class="p-4 rounded-2xl bg-[#F8F8F8] border border-[#E6E6E6] flex flex-col space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#CD0000] text-white text-xs font-bold">${slotNum}</span>
+                        <span class="text-[11px] font-bold text-[#141413]">${slotNum}${slotNum === 1 ? 'st' : slotNum === 2 ? 'nd' : slotNum === 3 ? 'rd' : 'th'} Video</span>
+                      </div>
+
+                      <!-- Instant Search by Title / ID -->
+                      <div class="relative">
+                        <input
+                          type="search"
+                          id="video-slot-${slotNum}-search"
+                          autocomplete="off"
+                          class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                          placeholder="Search by title or ID..."
+                        />
+                        <div
+                          id="video-slot-${slotNum}-results"
+                          class="hidden mt-1.5 max-h-40 overflow-y-auto rounded-xl border border-[#D4D4D4] bg-white divide-y divide-[#EFEFEF] shadow-md"
+                        ></div>
+                      </div>
+
+                      <select id="video-slot-${slotNum}" class="w-full px-2.5 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"></select>
+
+                      <!-- Video URL + Cloudinary Upload -->
+                      <div>
+                        <label class="block text-[11px] font-semibold text-[#141413] mb-1" for="video-slot-${slotNum}-url">
+                          Video URL or Upload Video
+                        </label>
+                        <div class="flex items-center gap-1.5">
+                          <input
+                            type="text"
+                            id="video-slot-${slotNum}-url"
+                            class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
+                            placeholder="https://...mp4 URL"
+                          />
+                          <button
+                            type="button"
+                            id="upload-video-slot-${slotNum}-btn"
+                            class="px-2.5 py-1.5 rounded-xl bg-[#141413] text-white text-[11px] font-semibold hover:bg-[#CD0000] transition-colors shrink-0 cursor-pointer"
+                          >
+                            Upload
+                          </button>
+                          <input type="file" id="file-video-slot-${slotNum}" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" />
+                        </div>
+                      </div>
+
+                      <div id="video-slot-${slotNum}-preview" class="mt-2 pt-2 border-t border-[#E6E6E6] flex-1"></div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </section>
+
+              <!-- Save & Reset Action Bar -->
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4">
+                <button
+                  type="button"
+                  id="admin-reset-btn"
+                  class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#D4D4D4] bg-white text-[#616161] hover:text-[#141413] hover:bg-[#F8F8F8] transition-colors cursor-pointer"
+                >
+                  Reset to Defaults
+                </button>
+
+                <button
+                  type="submit"
+                  id="admin-save-btn"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm font-bold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-sm cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Save &amp; Publish Changes</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab Content 2: User Profiles -->
+          <div id="admin-tab-content-users" class="hidden"></div>
+
+          <!-- Tab Content 3: Seller Profiles & Media -->
+          <div id="admin-tab-content-sellers" class="hidden"></div>
         </div>
-
-        </form>
       </div>
-
-      <!-- Tab Content 2: User Profiles -->
-      <div id="admin-tab-content-users" class="hidden mt-8"></div>
-
-      <!-- Tab Content 3: Seller Profiles & Media -->
-      <div id="admin-tab-content-sellers" class="hidden mt-8"></div>
     </div>
   `;
 
   const loadingEl = container.querySelector('#admin-loading');
   const formEl = container.querySelector('#admin-homepage-form');
   const toastArea = container.querySelector('#admin-toast-area');
+  const breadcrumbEl = container.querySelector('#admin-breadcrumb');
 
   function showToast(message, type = 'success') {
     if (!toastArea) return;
     const toast = document.createElement('div');
     toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${
-      type === 'success' ? 'bg-[#CD0000] text-white' : 'bg-[#991B1B] text-white'
+      type === 'success' ? 'bg-[#141413] text-white' : 'bg-[#CD0000] text-white'
     }`;
     toast.innerHTML = `
       <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -552,7 +668,6 @@ export async function renderAdminPage(container, navigate) {
     }, 4000);
   }
 
-  // Load stores, videos & config
   let stores = [];
   let videosCatalog = INSTAGRAM_VIDEOS;
   let config = {};
@@ -579,14 +694,19 @@ export async function renderAdminPage(container, navigate) {
       });
     }
     config = fetchedConfig || DEFAULT_HOMEPAGE_CONFIG;
-  } catch (err) {
+  } catch {
     config = DEFAULT_HOMEPAGE_CONFIG;
   }
 
   if (loadingEl) loadingEl.classList.add('hidden');
   if (formEl) formEl.classList.remove('hidden');
 
-  // Populate Banner Fields
+  const kpiStoresEl = container.querySelector('#kpi-stores-count');
+  const kpiVideosEl = container.querySelector('#kpi-videos-count');
+  if (kpiStoresEl) kpiStoresEl.textContent = `${stores.length} Active`;
+  if (kpiVideosEl) kpiVideosEl.textContent = `${videosCatalog.length} Reels`;
+
+  // Banner Inputs & Previews
   const desktopImgInput = container.querySelector('#banner-desktop-img');
   const mobileImgInput = container.querySelector('#banner-mobile-img');
   const slide2DesktopImgInput = container.querySelector('#banner-slide2-desktop-img');
@@ -605,15 +725,84 @@ export async function renderAdminPage(container, navigate) {
   const btn2TextInput = container.querySelector('#btn2-text');
   const btn2ActionInput = container.querySelector('#btn2-action');
 
+  function syncBannerImagePreviews() {
+    const pairs = [
+      ['#banner-desktop-img', '#preview-banner-s1-desk'],
+      ['#banner-mobile-img', '#preview-banner-s1-mob'],
+      ['#banner-slide2-desktop-img', '#preview-banner-s2-desk'],
+      ['#banner-slide2-mobile-img', '#preview-banner-s2-mob'],
+    ];
+    pairs.forEach(([inputSel, imgSel]) => {
+      const inp = container.querySelector(inputSel);
+      const img = container.querySelector(imgSel);
+      if (inp && img) {
+        img.src = inp.value.trim() || './assets/hero-desktop.jpg';
+      }
+    });
+  }
+
+  // Reusable Cloudinary Upload Binder (uses /api/upload via uploadMediaFile)
+  function wireCloudinaryUpload(btnSel, fileInputSel, targetInputSel, mediaLabel, onDone) {
+    const btn = container.querySelector(btnSel);
+    const fileInput = container.querySelector(fileInputSel);
+    const targetInput = container.querySelector(targetInputSel);
+    if (!btn || !fileInput || !targetInput) return;
+
+    btn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Uploading...';
+      try {
+        const res = await uploadMediaFile(file);
+        if (res && res.url) {
+          targetInput.value = res.url;
+          if (typeof onDone === 'function') onDone(res);
+          const providerLabel = res.storage === 'cloudinary' ? 'Cloudinary' : (res.storage || 'server');
+          showToast(`${mediaLabel} uploaded to ${providerLabel}!`, 'success');
+        } else {
+          showToast(`Failed to upload ${mediaLabel}.`, 'error');
+        }
+      } catch (err) {
+        showToast(err?.message || `Error uploading ${mediaLabel}.`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+        fileInput.value = '';
+      }
+    });
+  }
+
+  wireCloudinaryUpload('#upload-banner-s1-desk-btn', '#file-banner-s1-desk', '#banner-desktop-img', 'Slide 1 Desktop image', syncBannerImagePreviews);
+  wireCloudinaryUpload('#upload-banner-s1-mob-btn', '#file-banner-s1-mob', '#banner-mobile-img', 'Slide 1 Mobile image', syncBannerImagePreviews);
+  wireCloudinaryUpload('#upload-banner-s2-desk-btn', '#file-banner-s2-desk', '#banner-slide2-desktop-img', 'Slide 2 Desktop image', syncBannerImagePreviews);
+  wireCloudinaryUpload('#upload-banner-s2-mob-btn', '#file-banner-s2-mob', '#banner-slide2-mobile-img', 'Slide 2 Mobile image', syncBannerImagePreviews);
+
+  ['#banner-desktop-img', '#banner-mobile-img', '#banner-slide2-desktop-img', '#banner-slide2-mobile-img'].forEach((sel) => {
+    container.querySelector(sel)?.addEventListener('input', syncBannerImagePreviews);
+  });
+
+  function getVideoDisplayTitle(vid) {
+    if (!vid) return 'Untitled Video';
+    const raw = vid.title || vid.storeName || vid.caption || vid.id || 'Untitled Video';
+    const clean = String(raw).trim();
+    return clean.length > 60 ? `${clean.slice(0, 57)}...` : clean;
+  }
+
+  function filterStoresByQuery(queryText = '') {
+    const q = String(queryText || '').trim().toLowerCase();
+    if (!q) return stores;
+    return stores.filter((st) =>
+      `${st.id || ''} ${st.name || ''} ${st.city || ''} ${st.category || ''}`.toLowerCase().includes(q)
+    );
+  }
+
   function populateStoreOptions(slotNum, selectedId, searchQuery = '') {
     const select = container.querySelector(`#store-slot-${slotNum}`);
     if (!select) return;
-    const q = String(searchQuery || '').trim().toLowerCase();
-    const filtered = q
-      ? stores.filter((st) =>
-          `${st.id || ''} ${st.name || ''} ${st.city || ''} ${st.category || ''}`.toLowerCase().includes(q)
-        )
-      : stores;
+    const filtered = filterStoresByQuery(searchQuery);
 
     select.innerHTML = '';
     if (filtered.length === 0) {
@@ -637,24 +826,75 @@ export async function renderAdminPage(container, navigate) {
     }
   }
 
-  function getVideoDisplayTitle(vid) {
-    if (!vid) return 'Untitled Video';
-    const raw = vid.title || vid.storeName || vid.caption || vid.id || 'Untitled Video';
-    const clean = String(raw).trim();
-    return clean.length > 60 ? `${clean.slice(0, 57)}...` : clean;
+  function renderStoreSearchDropdown(slotNum, queryText) {
+    const resultsBox = container.querySelector(`#store-slot-${slotNum}-results`);
+    const select = container.querySelector(`#store-slot-${slotNum}`);
+    const searchInput = container.querySelector(`#store-slot-${slotNum}-search`);
+    if (!resultsBox || !select) return;
+
+    const trimmed = String(queryText || '').trim();
+    if (!trimmed) {
+      resultsBox.classList.add('hidden');
+      resultsBox.innerHTML = '';
+      return;
+    }
+
+    const matches = filterStoresByQuery(trimmed);
+    resultsBox.classList.remove('hidden');
+
+    if (matches.length === 0) {
+      resultsBox.innerHTML = `<div class="px-3 py-2 text-[11px] text-[#616161]">No store matches "${escapeHtml(trimmed)}"</div>`;
+      return;
+    }
+
+    resultsBox.innerHTML = matches
+      .slice(0, 6)
+      .map(
+        (st) => `
+      <button
+        type="button"
+        data-pick-store="${escapeHtml(st.id)}"
+        class="w-full px-3 py-2 text-left flex items-center gap-2.5 hover:bg-[#F4F4F4] transition-colors cursor-pointer"
+      >
+        <img src="${escapeHtml(st.image)}" alt="${escapeHtml(st.name)}" class="w-8 h-8 rounded-lg object-cover shrink-0 border border-[#E3E3E3]" />
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-bold text-[#141413] truncate">${escapeHtml(st.name)}</p>
+          <p class="text-[10px] text-[#616161] truncate">${escapeHtml(st.id)} &bull; ${escapeHtml(st.city)}</p>
+        </div>
+      </button>
+    `
+      )
+      .join('');
+
+    resultsBox.querySelectorAll('[data-pick-store]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pickedId = btn.getAttribute('data-pick-store') || '';
+        populateStoreOptions(slotNum, pickedId, '');
+        select.value = pickedId;
+        const picked = stores.find((s) => s.id === pickedId);
+        if (searchInput && picked) {
+          searchInput.value = picked.name;
+        }
+        resultsBox.classList.add('hidden');
+        updateStorePreview(slotNum);
+      });
+    });
+  }
+
+  function filterVideosByQuery(queryText = '') {
+    const q = String(queryText || '').trim().toLowerCase();
+    if (!q) return videosCatalog;
+    return videosCatalog.filter((vid) =>
+      `${vid.id || ''} ${vid.title || ''} ${vid.caption || ''} ${vid.storeName || ''} ${vid.city || ''}`
+        .toLowerCase()
+        .includes(q)
+    );
   }
 
   function populateVideoOptions(slotNum, selectedId, searchQuery = '') {
     const select = container.querySelector(`#video-slot-${slotNum}`);
     if (!select) return;
-    const q = String(searchQuery || '').trim().toLowerCase();
-    const filtered = q
-      ? videosCatalog.filter((vid) =>
-          `${vid.id || ''} ${vid.title || ''} ${vid.caption || ''} ${vid.storeName || ''} ${vid.city || ''}`
-            .toLowerCase()
-            .includes(q)
-        )
-      : videosCatalog;
+    const filtered = filterVideosByQuery(searchQuery);
 
     select.innerHTML = '';
     if (filtered.length === 0) {
@@ -668,8 +908,7 @@ export async function renderAdminPage(container, navigate) {
     filtered.forEach((vid) => {
       const opt = document.createElement('option');
       opt.value = vid.id;
-      const labelTitle = getVideoDisplayTitle(vid);
-      opt.textContent = `${labelTitle} (${vid.city || 'India'} • ${vid.id})`;
+      opt.textContent = `${getVideoDisplayTitle(vid)} (${vid.city || 'India'} • ${vid.id})`;
       if (vid.id === selectedId) opt.selected = true;
       select.appendChild(opt);
     });
@@ -677,6 +916,62 @@ export async function renderAdminPage(container, navigate) {
     if (!select.value && select.options.length > 0) {
       select.selectedIndex = 0;
     }
+  }
+
+  function renderVideoSearchDropdown(slotNum, queryText) {
+    const resultsBox = container.querySelector(`#video-slot-${slotNum}-results`);
+    const select = container.querySelector(`#video-slot-${slotNum}`);
+    const searchInput = container.querySelector(`#video-slot-${slotNum}-search`);
+    if (!resultsBox || !select) return;
+
+    const trimmed = String(queryText || '').trim();
+    if (!trimmed) {
+      resultsBox.classList.add('hidden');
+      resultsBox.innerHTML = '';
+      return;
+    }
+
+    const matches = filterVideosByQuery(trimmed);
+    resultsBox.classList.remove('hidden');
+
+    if (matches.length === 0) {
+      resultsBox.innerHTML = `<div class="px-3 py-2 text-[11px] text-[#616161]">No video matches "${escapeHtml(trimmed)}"</div>`;
+      return;
+    }
+
+    resultsBox.innerHTML = matches
+      .slice(0, 6)
+      .map((vid) => {
+        const posterSrc = vid.posterImage || vid.poster || vid.avatar || './assets/hero-mobile.jpg';
+        return `
+        <button
+          type="button"
+          data-pick-video="${escapeHtml(vid.id)}"
+          class="w-full px-3 py-2 text-left flex items-center gap-2.5 hover:bg-[#F4F4F4] transition-colors cursor-pointer"
+        >
+          <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(getVideoDisplayTitle(vid))}" class="w-8 h-10 rounded object-cover shrink-0 border border-[#E3E3E3]" />
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-bold text-[#141413] truncate">${escapeHtml(getVideoDisplayTitle(vid))}</p>
+            <p class="text-[10px] text-[#616161] truncate">${escapeHtml(vid.id)} &bull; ${escapeHtml(vid.city || 'India')}</p>
+          </div>
+        </button>
+      `;
+      })
+      .join('');
+
+    resultsBox.querySelectorAll('[data-pick-video]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pickedId = btn.getAttribute('data-pick-video') || '';
+        populateVideoOptions(slotNum, pickedId, '');
+        select.value = pickedId;
+        const picked = videosCatalog.find((v) => v.id === pickedId);
+        if (searchInput && picked) {
+          searchInput.value = getVideoDisplayTitle(picked);
+        }
+        resultsBox.classList.add('hidden');
+        updateVideoPreview(slotNum);
+      });
+    });
   }
 
   function populateForm(data) {
@@ -687,6 +982,8 @@ export async function renderAdminPage(container, navigate) {
     if (mobileImgInput) mobileImgInput.value = s1.imageMobile || b.imageMobile || './assets/hero-mobile.jpg';
     if (slide2DesktopImgInput) slide2DesktopImgInput.value = s2.imageDesktop || b.imageDesktop || './assets/hero-desktop.jpg';
     if (slide2MobileImgInput) slide2MobileImgInput.value = s2.imageMobile || b.imageMobile || './assets/hero-mobile.jpg';
+    syncBannerImagePreviews();
+
     if (badgeTitleInput) badgeTitleInput.value = b.badgeTitle || 'Personal Shopping Assistance';
     if (badgeSubInput) badgeSubInput.value = b.badgeSubtitle || 'Across Indian Cities';
     if (heading1Input) heading1Input.value = b.headingLine1 || 'Someone is';
@@ -703,7 +1000,6 @@ export async function renderAdminPage(container, navigate) {
     if (btn2TextInput) btn2TextInput.value = b2.text || 'Explore Stores';
     if (btn2ActionInput) btn2ActionInput.value = b2.link || '#/stores';
 
-    // Populate 3 Stores Selectors, Search, Store URL, Badges, and Ratings
     const chosenStores = Array.isArray(data.featuredStores) && data.featuredStores.length === 3
       ? data.featuredStores
       : DEFAULT_HOMEPAGE_CONFIG.featuredStores;
@@ -712,16 +1008,19 @@ export async function renderAdminPage(container, navigate) {
       const slotData = chosenStores[idx] || {};
       const slotStoreId = typeof slotData === 'object' ? slotData.id : slotData;
       const slotStoreUrl = typeof slotData === 'object' && typeof slotData.storeUrl === 'string' ? slotData.storeUrl : '';
+      const slotStoreImg = typeof slotData === 'object' && typeof slotData.image === 'string' ? slotData.image : '';
       const slotBadge = typeof slotData === 'object' && slotData.badge !== undefined ? slotData.badge : '';
       const slotRating = typeof slotData === 'object' && slotData.rating !== undefined && slotData.rating !== null ? slotData.rating : '';
 
       const searchInput = container.querySelector(`#store-slot-${slotNum}-search`);
       const urlInput = container.querySelector(`#store-slot-${slotNum}-url`);
+      const imgInput = container.querySelector(`#store-slot-${slotNum}-image`);
       const badgeInput = container.querySelector(`#store-slot-${slotNum}-badge`);
       const ratingInput = container.querySelector(`#store-slot-${slotNum}-rating`);
 
       if (searchInput) searchInput.value = '';
       if (urlInput) urlInput.value = slotStoreUrl;
+      if (imgInput) imgInput.value = slotStoreImg;
       if (badgeInput) badgeInput.value = slotBadge;
       if (ratingInput) ratingInput.value = slotRating !== '' ? Number(slotRating).toFixed(1) : '';
 
@@ -729,7 +1028,6 @@ export async function renderAdminPage(container, navigate) {
       updateStorePreview(slotNum);
     });
 
-    // Populate 4 Videos Selectors, Search, and Video URL
     const chosenVideos = Array.isArray(data.featuredVideos) && data.featuredVideos.length === 4
       ? data.featuredVideos
       : DEFAULT_HOMEPAGE_CONFIG.featuredVideos;
@@ -753,6 +1051,7 @@ export async function renderAdminPage(container, navigate) {
   function updateStorePreview(slotNum) {
     const select = container.querySelector(`#store-slot-${slotNum}`);
     const urlInput = container.querySelector(`#store-slot-${slotNum}-url`);
+    const imgInput = container.querySelector(`#store-slot-${slotNum}-image`);
     const badgeInput = container.querySelector(`#store-slot-${slotNum}-badge`);
     const ratingInput = container.querySelector(`#store-slot-${slotNum}-rating`);
     const previewEl = container.querySelector(`#store-slot-${slotNum}-preview`);
@@ -760,11 +1059,13 @@ export async function renderAdminPage(container, navigate) {
 
     const store = stores.find((s) => s.id === select.value);
     if (!store) {
-      previewEl.innerHTML = '<p class="text-[11px] text-[#57534E]">No store selected</p>';
+      previewEl.innerHTML = '<p class="text-[11px] text-[#616161]">No store selected</p>';
       return;
     }
 
     const customUrl = urlInput?.value.trim() || '';
+    const customImg = imgInput?.value.trim() || '';
+    const displayImg = customImg || store.image;
     const badgeVal = badgeInput?.value.trim() || '';
     const rawRating = ratingInput?.value.trim() || '';
     const ratingVal = rawRating !== '' && !isNaN(parseFloat(rawRating)) ? parseFloat(rawRating) : null;
@@ -772,19 +1073,18 @@ export async function renderAdminPage(container, navigate) {
 
     previewEl.innerHTML = `
       <div class="flex items-center gap-3">
-        <img src="${escapeHtml(store.image)}" alt="${escapeHtml(store.name)}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#DCD6C9]" />
+        <img src="${escapeHtml(displayImg)}" alt="${escapeHtml(store.name)}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#D4D4D4]" />
         <div class="min-w-0 flex-1">
           <p class="text-xs font-bold text-[#141413] truncate">${escapeHtml(store.name)}</p>
-          <p class="text-[11px] text-[#57534E]">${escapeHtml(store.city)} &bull; ${escapeHtml(store.category)}</p>
+          <p class="text-[11px] text-[#616161]">${escapeHtml(store.city)} &bull; ${escapeHtml(store.category)}</p>
           ${customUrl ? `<p class="text-[10px] text-[#CD0000] truncate mt-0.5">URL: ${escapeHtml(customUrl)}</p>` : ''}
         </div>
       </div>
-      <div class="mt-3 pt-2.5 border-t border-[#E7E3D9]">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#57534E] mb-1.5">Top-Left Badge Preview:</div>
+      <div class="mt-2.5 pt-2 border-t border-[#E6E6E6]">
         ${
           badgeHtml
-            ? `<div class="p-2 rounded-xl bg-[#141413] inline-flex items-center">${badgeHtml}</div>`
-            : '<div class="px-2.5 py-1.5 rounded-lg bg-white border border-dashed border-[#DCD6C9] text-[11px] text-[#57534E] italic">Badge invisible (both text & rating empty)</div>'
+            ? `<div class="p-1.5 rounded-lg bg-[#141413] inline-flex items-center">${badgeHtml}</div>`
+            : '<div class="px-2 py-1 rounded-lg bg-white border border-dashed border-[#D4D4D4] text-[10px] text-[#616161] italic">Badge hidden (empty)</div>'
         }
       </div>
     `;
@@ -798,7 +1098,7 @@ export async function renderAdminPage(container, navigate) {
     const video = videosCatalog.find((v) => v.id === select.value);
     const customUrl = urlInput?.value.trim() || '';
     if (!video && !customUrl) {
-      previewEl.innerHTML = '<p class="text-[11px] text-[#57534E]">No video selected</p>';
+      previewEl.innerHTML = '<p class="text-[11px] text-[#616161]">No video selected</p>';
       return;
     }
     const displayTitle = video ? getVideoDisplayTitle(video) : 'Custom Video';
@@ -806,36 +1106,47 @@ export async function renderAdminPage(container, navigate) {
     const posterSrc = video?.posterImage || video?.poster || video?.avatar || './assets/hero-mobile.jpg';
     previewEl.innerHTML = `
       <div class="flex items-center gap-2.5">
-        <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(displayTitle)}" class="w-10 h-14 rounded-lg object-cover shrink-0 border border-[#DCD6C9]" />
+        <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(displayTitle)}" class="w-10 h-14 rounded-lg object-cover shrink-0 border border-[#D4D4D4]" />
         <div class="min-w-0 flex-1">
           <p class="text-[11px] font-bold text-[#141413] line-clamp-2 leading-tight">${escapeHtml(displayTitle)}</p>
           <p class="text-[10px] text-[#CD0000] mt-0.5">${escapeHtml(displayCity)}</p>
-          ${customUrl ? `<p class="text-[10px] text-[#57534E] truncate mt-0.5">${escapeHtml(customUrl)}</p>` : ''}
+          ${customUrl ? `<p class="text-[10px] text-[#616161] truncate mt-0.5">${escapeHtml(customUrl)}</p>` : ''}
         </div>
       </div>
     `;
   }
 
-  // Wire input / search / change listeners for store slots
+  // Wire Store slot search, uploads & previews
   [1, 2, 3].forEach((slotNum) => {
     const searchInput = container.querySelector(`#store-slot-${slotNum}-search`);
     const select = container.querySelector(`#store-slot-${slotNum}`);
     const urlInput = container.querySelector(`#store-slot-${slotNum}-url`);
+    const imgInput = container.querySelector(`#store-slot-${slotNum}-image`);
     const badgeInput = container.querySelector(`#store-slot-${slotNum}-badge`);
     const ratingInput = container.querySelector(`#store-slot-${slotNum}-rating`);
+
+    wireCloudinaryUpload(
+      `#upload-store-slot-${slotNum}-img-btn`,
+      `#file-store-slot-${slotNum}-img`,
+      `#store-slot-${slotNum}-image`,
+      `Store Slot ${slotNum} image`,
+      () => updateStorePreview(slotNum)
+    );
 
     searchInput?.addEventListener('input', (e) => {
       const currentVal = select?.value || '';
       populateStoreOptions(slotNum, currentVal, e.target.value);
+      renderStoreSearchDropdown(slotNum, e.target.value);
       updateStorePreview(slotNum);
     });
     select?.addEventListener('change', () => updateStorePreview(slotNum));
     urlInput?.addEventListener('input', () => updateStorePreview(slotNum));
+    imgInput?.addEventListener('input', () => updateStorePreview(slotNum));
     badgeInput?.addEventListener('input', () => updateStorePreview(slotNum));
     ratingInput?.addEventListener('input', () => updateStorePreview(slotNum));
   });
 
-  // Stepper handlers for ratings (+0.1 / -0.1 / Clear)
+  // Rating Stepper handlers
   container.querySelectorAll('[data-rating-inc]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const slot = btn.getAttribute('data-rating-inc');
@@ -870,14 +1181,24 @@ export async function renderAdminPage(container, navigate) {
     });
   });
 
+  // Wire Video slot search, Cloudinary uploads & previews
   [1, 2, 3, 4].forEach((slotNum) => {
     const searchInput = container.querySelector(`#video-slot-${slotNum}-search`);
     const select = container.querySelector(`#video-slot-${slotNum}`);
     const urlInput = container.querySelector(`#video-slot-${slotNum}-url`);
 
+    wireCloudinaryUpload(
+      `#upload-video-slot-${slotNum}-btn`,
+      `#file-video-slot-${slotNum}`,
+      `#video-slot-${slotNum}-url`,
+      `Video Slot ${slotNum}`,
+      () => updateVideoPreview(slotNum)
+    );
+
     searchInput?.addEventListener('input', (e) => {
       const currentVal = select?.value || '';
       populateVideoOptions(slotNum, currentVal, e.target.value);
+      renderVideoSearchDropdown(slotNum, e.target.value);
       updateVideoPreview(slotNum);
     });
     select?.addEventListener('change', () => updateVideoPreview(slotNum));
@@ -886,7 +1207,6 @@ export async function renderAdminPage(container, navigate) {
 
   populateForm(config);
 
-  // Collect form state
   function buildPayloadFromForm() {
     const s1Desktop = desktopImgInput?.value.trim() || './assets/hero-desktop.jpg';
     const s1Mobile = mobileImgInput?.value.trim() || './assets/hero-mobile.jpg';
@@ -922,12 +1242,13 @@ export async function renderAdminPage(container, navigate) {
       featuredStores: [1, 2, 3].map((slotNum) => {
         const id = container.querySelector(`#store-slot-${slotNum}`)?.value || 'store-kalyani-cotton';
         const storeUrl = container.querySelector(`#store-slot-${slotNum}-url`)?.value.trim() || '';
+        const image = container.querySelector(`#store-slot-${slotNum}-image`)?.value.trim() || '';
         const badge = container.querySelector(`#store-slot-${slotNum}-badge`)?.value.trim() || '';
         const rawRating = container.querySelector(`#store-slot-${slotNum}-rating`)?.value.trim() || '';
         const rating = rawRating !== '' && !isNaN(parseFloat(rawRating))
           ? parseFloat(parseFloat(rawRating).toFixed(1))
           : null;
-        return { id, badge, rating, storeUrl };
+        return { id, badge, rating, storeUrl, image };
       }),
       featuredVideos: [1, 2, 3, 4].map((slotNum) => {
         const id = container.querySelector(`#video-slot-${slotNum}`)?.value || `video-0${slotNum}`;
@@ -963,13 +1284,13 @@ export async function renderAdminPage(container, navigate) {
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
-          <span>Save & Publish Changes</span>
+          <span>Save &amp; Publish Changes</span>
         `;
       }
       if (topSaveBtn) {
         topSaveBtn.disabled = false;
         topSaveBtn.innerHTML = `
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
             <polyline points="17 21 17 13 7 13 7 21"></polyline>
             <polyline points="7 3 7 8 15 8"></polyline>
@@ -1002,8 +1323,8 @@ export async function renderAdminPage(container, navigate) {
     navigate('/');
   });
 
-  // Initialize Users and Sellers tabs
-  const tabHomeBtn = container.querySelector('#admin-tab-btn-home');
+  // Sidebar & Tab Navigation (Shopify Style)
+  const homeFilterBtns = Array.from(container.querySelectorAll('[data-home-filter]'));
   const tabUsersBtn = container.querySelector('#admin-tab-btn-users');
   const tabSellersBtn = container.querySelector('#admin-tab-btn-sellers');
 
@@ -1011,9 +1332,14 @@ export async function renderAdminPage(container, navigate) {
   const contentUsers = container.querySelector('#admin-tab-content-users');
   const contentSellers = container.querySelector('#admin-tab-content-sellers');
 
+  const sectionBanner = container.querySelector('#admin-section-banner');
+  const sectionStores = container.querySelector('#admin-section-stores');
+  const sectionVideos = container.querySelector('#admin-section-videos');
+
   const usersBadge = container.querySelector('#admin-users-badge-count');
   const sellersBadge = container.querySelector('#admin-sellers-badge-count');
   const topSaveBtn = container.querySelector('#admin-top-save-btn');
+  const sidebarSearchInput = container.querySelector('#admin-sidebar-search');
 
   const usersTabInstance = createAdminUsersTab(contentUsers, showToast, (count) => {
     if (usersBadge) usersBadge.textContent = String(count);
@@ -1023,39 +1349,88 @@ export async function renderAdminPage(container, navigate) {
     if (sellersBadge) sellersBadge.textContent = String(count);
   });
 
-  function switchTab(targetTab) {
-    const tabButtons = [
-      { id: 'home', btn: tabHomeBtn, content: contentHome },
-      { id: 'users', btn: tabUsersBtn, content: contentUsers },
-      { id: 'sellers', btn: tabSellersBtn, content: contentSellers },
-    ];
-
-    tabButtons.forEach(({ id, btn, content }) => {
-      const isActive = id === targetTab;
-      if (isActive) {
-        content?.classList.remove('hidden');
-        btn?.classList.remove('text-[#57534E]', 'hover:text-[#141413]', 'hover:bg-[#EFEDE6]');
-        btn?.classList.add('bg-[#CD0000]', 'text-white', 'shadow-xs', 'font-bold');
+  function setSidebarActive(activeEl) {
+    [...homeFilterBtns, tabUsersBtn, tabSellersBtn].forEach((el) => {
+      if (!el) return;
+      if (el === activeEl) {
+        el.classList.remove('text-[#B5B5B5]', 'hover:text-white', 'hover:bg-[#262626]');
+        el.classList.add('bg-[#303030]', 'text-white', 'font-semibold');
       } else {
-        content?.classList.add('hidden');
-        btn?.classList.remove('bg-[#CD0000]', 'text-white', 'shadow-xs', 'font-bold');
-        btn?.classList.add('text-[#57534E]', 'hover:text-[#141413]', 'hover:bg-[#EFEDE6]');
+        el.classList.remove('bg-[#303030]', 'text-white', 'font-semibold');
+        el.classList.add('text-[#B5B5B5]', 'hover:text-white', 'hover:bg-[#262626]');
       }
     });
-
-    if (topSaveBtn) {
-      if (targetTab === 'home') {
-        topSaveBtn.classList.remove('hidden');
-      } else {
-        topSaveBtn.classList.add('hidden');
-      }
-    }
-
-    if (targetTab === 'users') usersTabInstance.reload();
-    if (targetTab === 'sellers') sellersTabInstance.reload();
   }
 
-  tabHomeBtn?.addEventListener('click', () => switchTab('home'));
+  function applyHomeSectionFilter(filterName, clickedBtn) {
+    contentHome?.classList.remove('hidden');
+    contentUsers?.classList.add('hidden');
+    contentSellers?.classList.add('hidden');
+    topSaveBtn?.classList.remove('hidden');
+
+    if (filterName === 'banner') {
+      sectionBanner?.classList.remove('hidden');
+      sectionStores?.classList.add('hidden');
+      sectionVideos?.classList.add('hidden');
+      if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Hero Banner (2 Slides)';
+    } else if (filterName === 'stores') {
+      sectionBanner?.classList.add('hidden');
+      sectionStores?.classList.remove('hidden');
+      sectionVideos?.classList.add('hidden');
+      if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Featured Stores';
+    } else if (filterName === 'videos') {
+      sectionBanner?.classList.add('hidden');
+      sectionStores?.classList.add('hidden');
+      sectionVideos?.classList.remove('hidden');
+      if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Store Finds Videos';
+    } else {
+      sectionBanner?.classList.remove('hidden');
+      sectionStores?.classList.remove('hidden');
+      sectionVideos?.classList.remove('hidden');
+      if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Homepage All';
+    }
+
+    setSidebarActive(clickedBtn || homeFilterBtns[0]);
+  }
+
+  function switchTab(targetTab) {
+    if (targetTab === 'home') {
+      applyHomeSectionFilter('all', homeFilterBtns[0]);
+      return;
+    }
+    contentHome?.classList.add('hidden');
+    topSaveBtn?.classList.add('hidden');
+    if (targetTab === 'users') {
+      contentUsers?.classList.remove('hidden');
+      contentSellers?.classList.add('hidden');
+      setSidebarActive(tabUsersBtn);
+      if (breadcrumbEl) breadcrumbEl.textContent = 'Accounts / Registered Customers';
+      usersTabInstance.reload();
+    } else if (targetTab === 'sellers') {
+      contentUsers?.classList.add('hidden');
+      contentSellers?.classList.remove('hidden');
+      setSidebarActive(tabSellersBtn);
+      if (breadcrumbEl) breadcrumbEl.textContent = 'Accounts / Sellers & Media';
+      sellersTabInstance.reload();
+    }
+  }
+
+  homeFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyHomeSectionFilter(btn.getAttribute('data-home-filter') || 'all', btn);
+    });
+  });
+
   tabUsersBtn?.addEventListener('click', () => switchTab('users'));
   tabSellersBtn?.addEventListener('click', () => switchTab('sellers'));
+
+  // Sidebar quick filter
+  sidebarSearchInput?.addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    const navItems = [...homeFilterBtns, tabUsersBtn, tabSellersBtn].filter(Boolean);
+    navItems.forEach((item) => {
+      const label = (item.textContent || '').toLowerCase();
+      item.style.display = (!q || label.includes(q)) ? '' : 'none';
+    });
+  });
 }
