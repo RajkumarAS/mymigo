@@ -39,21 +39,42 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./src/styles.css?v=20261204e" />
+  <link rel="stylesheet" href="./src/styles.css?v=20261204f" />
 </head>
 <body class="min-h-screen flex flex-col bg-[#EFEDE6] text-[#141413] antialiased">
+  <!-- 2-Second Opening Page Splash with Shopmates Logo -->
+  <div
+    id="app-splash"
+    class="fixed inset-0 z-[200] bg-[#EFEDE6] flex flex-col items-center justify-center px-6 transition-opacity duration-300 ease-out"
+    aria-label="Shopmates"
+  >
+    <div class="animate-scale-in flex flex-col items-center">
+      <img
+        src="./assets/shopmates-logo-live.png"
+        alt="Shopmates"
+        class="h-14 sm:h-20 w-auto max-w-[82vw] object-contain"
+      />
+    </div>
+  </div>
+  <script>
+    window.__shopmatesSplashStart = Date.now();
+    // Safety fallback to ensure splash overlay always clears
+    setTimeout(function () {
+      var s = document.getElementById('app-splash');
+      if (s && !s.classList.contains('opacity-0')) {
+        s.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 350);
+      }
+    }, 4500);
+  </script>
+
   <div id="app-navbar"></div>
 
-  <main id="app-main" class="flex-1">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-24 text-center">
-      <img src="./assets/shopmates-logo.png" alt="Shopmates" class="h-8 sm:h-9 mx-auto object-contain animate-pulse" />
-      <p class="mt-4 text-sm font-medium text-[#57534E]">Loading Shopmates...</p>
-    </div>
-  </main>
+  <main id="app-main" class="flex-1"></main>
 
   <div id="app-footer"></div>
 
-  <script type="module" src="./src/main.js?v=20261204e"></script>
+  <script type="module" src="./src/main.js?v=20261204f"></script>
 
   <script>
     // Ensure fresh code is always loaded immediately without caching

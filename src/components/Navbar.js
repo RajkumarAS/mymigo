@@ -182,7 +182,7 @@ export function renderNavbar(container, currentRoute, navigate) {
           </nav>
         </div>
 
-        <!-- Center: Brand "Shopmates" Logo (Centered on mobile, clean inline on desktop to prevent nav overlap) -->
+        <!-- Center: Brand "Shopmates" Logo (Home header uses new logo; other routes use static logo) -->
         <div class="absolute inset-0 md:static md:inset-auto flex items-center justify-center pointer-events-none md:pointer-events-auto shrink-0 md:mx-3">
           <a
             href="#/"
@@ -191,9 +191,9 @@ export function renderNavbar(container, currentRoute, navigate) {
             class="pointer-events-auto inline-flex items-center justify-center hover:opacity-90 transition-opacity focus:outline-none"
           >
             <img
-              src="./assets/shopmates-logo.png"
+              src="${currentRoute === '/' ? './assets/shopmates-logo-live.png' : './assets/shopmates-logo.png'}"
               alt="Shopmates"
-              class="h-6 sm:h-7 w-auto object-contain"
+              class="${currentRoute === '/' ? 'h-7 sm:h-8' : 'h-6 sm:h-7'} w-auto object-contain"
             />
           </a>
         </div>
