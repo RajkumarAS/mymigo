@@ -4,6 +4,16 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
   banner: {
     imageDesktop: './assets/hero-desktop.jpg',
     imageMobile: './assets/hero-mobile.jpg',
+    slides: [
+      {
+        imageDesktop: './assets/hero-desktop.jpg',
+        imageMobile: './assets/hero-mobile.jpg',
+      },
+      {
+        imageDesktop: './assets/hero-desktop.jpg',
+        imageMobile: './assets/hero-mobile.jpg',
+      },
+    ],
     badgeTitle: 'Personal Shopping Assistance',
     badgeSubtitle: 'Across Indian Cities',
     headingLine1: 'Someone is',
@@ -23,15 +33,15 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
     },
   },
   featuredStores: [
-    { id: 'store-silkwalk-studio', badge: 'Top Rated.', rating: 4.8 },
-    { id: 'store-kalyani-cotton', badge: 'Top Rated.', rating: 4.9 },
-    { id: 'store-urban-tops', badge: 'Trending', rating: 4.7 },
+    { id: 'store-silkwalk-studio', badge: 'Top Rated.', rating: 4.8, storeUrl: '' },
+    { id: 'store-kalyani-cotton', badge: 'Top Rated.', rating: 4.9, storeUrl: '' },
+    { id: 'store-urban-tops', badge: 'Trending', rating: 4.7, storeUrl: '' },
   ],
   featuredVideos: [
-    'video-01',
-    'video-02',
-    'video-03',
-    'video-04',
+    { id: 'video-01', videoUrl: '' },
+    { id: 'video-02', videoUrl: '' },
+    { id: 'video-03', videoUrl: '' },
+    { id: 'video-04', videoUrl: '' },
   ],
 };
 
@@ -112,10 +122,33 @@ function mergeWithDefaults(incoming) {
   const base = structuredClone(DEFAULT_HOMEPAGE_CONFIG);
   if (!incoming || typeof incoming !== 'object') return base;
 
+  const slide1Desktop =
+    incoming.banner?.slides?.[0]?.imageDesktop ||
+    incoming.banner?.imageDesktop ||
+    base.banner.slides[0].imageDesktop;
+  const slide1Mobile =
+    incoming.banner?.slides?.[0]?.imageMobile ||
+    incoming.banner?.imageMobile ||
+    base.banner.slides[0].imageMobile;
+  const slide2Desktop =
+    incoming.banner?.slides?.[1]?.imageDesktop ||
+    incoming.banner?.slide2ImageDesktop ||
+    slide1Desktop;
+  const slide2Mobile =
+    incoming.banner?.slides?.[1]?.imageMobile ||
+    incoming.banner?.slide2ImageMobile ||
+    slide1Mobile;
+
   return {
     banner: {
       ...base.banner,
       ...(incoming.banner || {}),
+      imageDesktop: slide1Desktop,
+      imageMobile: slide1Mobile,
+      slides: [
+        { imageDesktop: slide1Desktop, imageMobile: slide1Mobile },
+        { imageDesktop: slide2Desktop, imageMobile: slide2Mobile },
+      ],
       button1: {
         ...base.banner.button1,
         ...(incoming.banner?.button1 || {}),
@@ -132,17 +165,31 @@ function mergeWithDefaults(incoming) {
               id: item,
               badge: base.featuredStores[idx]?.badge || 'Top Rated.',
               rating: base.featuredStores[idx]?.rating ?? 4.8,
+              storeUrl: '',
             };
           }
           return {
             id: item.id || base.featuredStores[idx]?.id || 'store-kalyani-cotton',
             badge: typeof item.badge === 'string' ? item.badge : (base.featuredStores[idx]?.badge || ''),
             rating: item.rating !== undefined && item.rating !== null && item.rating !== '' ? Number(item.rating) : null,
+            storeUrl: typeof item.storeUrl === 'string' ? item.storeUrl.trim() : '',
           };
         })
       : base.featuredStores,
     featuredVideos: Array.isArray(incoming.featuredVideos) && incoming.featuredVideos.length === 4
-      ? incoming.featuredVideos
+      ? incoming.featuredVideos.map((item, idx) => {
+          const fallbackId = base.featuredVideos[idx]?.id || `video-0${idx + 1}`;
+          if (typeof item === 'string') {
+            return { id: item, videoUrl: '' };
+          }
+          if (item && typeof item === 'object') {
+            return {
+              id: item.id || fallbackId,
+              videoUrl: typeof item.videoUrl === 'string' ? item.videoUrl.trim() : '',
+            };
+          }
+          return { id: fallbackId, videoUrl: '' };
+        })
       : base.featuredVideos,
   };
 }

@@ -2,6 +2,16 @@
   "banner": {
     "imageDesktop": "./assets/hero-desktop.jpg",
     "imageMobile": "./assets/hero-mobile.jpg",
+    "slides": [
+      {
+        "imageDesktop": "./assets/hero-desktop.jpg",
+        "imageMobile": "./assets/hero-mobile.jpg"
+      },
+      {
+        "imageDesktop": "./assets/hero-desktop.jpg",
+        "imageMobile": "./assets/hero-mobile.jpg"
+      }
+    ],
     "badgeTitle": "Personal Shopping Assistance",
     "badgeSubtitle": "Across Indian Cities",
     "headingLine1": "Someone is",
@@ -24,23 +34,38 @@
     {
       "id": "store-silkwalk-studio",
       "badge": "",
-      "rating": 4.8
+      "rating": 4.8,
+      "storeUrl": ""
     },
     {
       "id": "store-kalyani-cotton",
       "badge": "",
-      "rating": 4.9
+      "rating": 4.9,
+      "storeUrl": ""
     },
     {
       "id": "store-urban-tops",
       "badge": "Trending",
-      "rating": 4.7
+      "rating": 4.7,
+      "storeUrl": ""
     }
   ],
   "featuredVideos": [
-    "video-01",
-    "video-02",
-    "video-03",
-    "video-04"
+    {
+      "id": "video-01",
+      "videoUrl": ""
+    },
+    {
+      "id": "video-02",
+      "videoUrl": ""
+    },
+    {
+      "id": "video-03",
+      "videoUrl": ""
+    },
+    {
+      "id": "video-04",
+      "videoUrl": ""
+    }
   ]
 }

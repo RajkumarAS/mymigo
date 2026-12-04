@@ -370,5 +370,55 @@ class StoreProfileTests(unittest.TestCase):
             loved_content = f.read()
         self.assertIn('DEFAULT_LOVED_STORES = []', loved_content)
 
+    def test_splash_booking_steps_and_admin_homepage_extensions(self):
+        # 1. Blurred 5-sec first-visit splash
+        index_path = os.path.join(self.base_dir, 'index.html')
+        with open(index_path, 'r', encoding='utf-8') as f:
+            index_content = f.read()
+        self.assertIn('backdrop-blur-xl', index_content)
+        self.assertIn('shopmates_splash_seen_v1', index_content)
+        self.assertIn('sessionStorage', index_content)
+
+        main_path = os.path.join(self.base_dir, 'src', 'main.js')
+        with open(main_path, 'r', encoding='utf-8') as f:
+            main_content = f.read()
+        self.assertIn('5000 - elapsed', main_content)
+
+        # 2. 3-Step booking flow + store search in BookingModal.js and BookSessionPage.js
+        modal_path = os.path.join(self.base_dir, 'src', 'components', 'BookingModal.js')
+        with open(modal_path, 'r', encoding='utf-8') as f:
+            modal_content = f.read()
+        self.assertIn("currentStep = 'calendar'", modal_content)
+        self.assertIn("currentStep = 'timing'", modal_content)
+        self.assertIn("currentStep = 'details'", modal_content)
+        self.assertIn('id="modal-store-search"', modal_content)
+
+        book_page_path = os.path.join(self.base_dir, 'src', 'pages', 'BookSessionPage.js')
+        with open(book_page_path, 'r', encoding='utf-8') as f:
+            book_content = f.read()
+        self.assertIn('id="view-calendar-step"', book_content)
+        self.assertIn('id="view-timing-step"', book_content)
+        self.assertIn('id="view-details-step"', book_content)
+        self.assertIn('id="page-store-search"', book_content)
+
+        # 3. 2-slide hero banner + store/video search & URL fields in HomePage, AdminPage & homepageService
+        home_path = os.path.join(self.base_dir, 'src', 'pages', 'HomePage.js')
+        with open(home_path, 'r', encoding='utf-8') as f:
+            home_content = f.read()
+        self.assertIn('id="hero-banner-track"', home_content)
+        self.assertIn('data-hero-dot', home_content)
+        self.assertIn('storeUrl', home_content)
+        self.assertIn('customVideoUrl', home_content)
+
+        admin_path = os.path.join(self.base_dir, 'src', 'pages', 'AdminPage.js')
+        with open(admin_path, 'r', encoding='utf-8') as f:
+            admin_content = f.read()
+        self.assertIn('id="banner-slide2-desktop-img"', admin_content)
+        self.assertIn('id="banner-slide2-mobile-img"', admin_content)
+        self.assertIn('store-slot-${slotNum}-search', admin_content)
+        self.assertIn('store-slot-${slotNum}-url', admin_content)
+        self.assertIn('video-slot-${slotNum}-search', admin_content)
+        self.assertIn('video-slot-${slotNum}-url', admin_content)
+
 if __name__ == '__main__':
     unittest.main()

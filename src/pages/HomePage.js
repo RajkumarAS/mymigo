@@ -23,25 +23,50 @@ export async function renderHomePage(container, navigate) {
   const banner = config.banner || DEFAULT_HOMEPAGE_CONFIG.banner;
   const btn1 = banner.button1 || DEFAULT_HOMEPAGE_CONFIG.banner.button1;
   const btn2 = banner.button2 || DEFAULT_HOMEPAGE_CONFIG.banner.button2;
+  const slides =
+    Array.isArray(banner.slides) && banner.slides.length >= 2
+      ? banner.slides.slice(0, 2)
+      : [
+          {
+            imageDesktop: banner.imageDesktop || './assets/hero-desktop.jpg',
+            imageMobile: banner.imageMobile || './assets/hero-mobile.jpg',
+          },
+          {
+            imageDesktop: banner.slide2ImageDesktop || banner.imageDesktop || './assets/hero-desktop.jpg',
+            imageMobile: banner.slide2ImageMobile || banner.imageMobile || './assets/hero-mobile.jpg',
+          },
+        ];
 
   container.innerHTML = `
     <div class="animate-fade-up">
-      <!-- 1. Hero Section (Full-bleed edge-to-edge without radius or outer padding) -->
+      <!-- 1. Hero Section (Full-bleed 2-Slide Scrollable Carousel without radius or outer padding) -->
       <section class="w-full p-0 m-0">
-        <div class="relative w-full rounded-none overflow-hidden min-h-[640px] sm:min-h-[700px] flex items-end bg-[#141413]">
-          <!-- Responsive Hero Banner: Dynamic Mobile & Desktop Images -->
-          <picture class="absolute inset-0 w-full h-full">
-            <source media="(max-width: 639px)" srcset="${escapeHtml(banner.imageMobile || './assets/hero-mobile.jpg')}" />
-            <img
-              src="${escapeHtml(banner.imageDesktop || './assets/hero-desktop.jpg')}"
-              alt="Personal live shopping assistance inside boutique"
-              class="w-full h-full object-cover hero-bg-motion opacity-95 object-center"
-            />
-          </picture>
+        <div class="relative w-full rounded-none overflow-hidden min-h-[640px] sm:min-h-[700px] flex items-end bg-[#141413] group">
+          <!-- Scrollable 2-Slide Hero Track (Mobile & Desktop Images per slide) -->
+          <div
+            id="hero-banner-track"
+            class="absolute inset-0 flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label="Hero banner slides"
+          >
+            ${slides
+              .map(
+                (slide, idx) => `
+              <picture class="min-w-full w-full h-full shrink-0 snap-center relative block">
+                <source media="(max-width: 639px)" srcset="${escapeHtml(slide.imageMobile || './assets/hero-mobile.jpg')}" />
+                <img
+                  src="${escapeHtml(slide.imageDesktop || './assets/hero-desktop.jpg')}"
+                  alt="Personal live shopping assistance slide ${idx + 1}"
+                  class="w-full h-full object-cover hero-bg-motion opacity-95 object-center select-none"
+                />
+              </picture>
+            `
+              )
+              .join('')}
+          </div>
 
           <!-- Top-Right Pill Badge -->
-          <div class="absolute top-4 right-4 sm:top-7 sm:right-7 z-20">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white shadow-lg text-left">
+          <div class="absolute top-4 right-4 sm:top-7 sm:right-7 z-20 pointer-events-none">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white shadow-lg text-left pointer-events-auto">
               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0 fill-current" viewBox="0 0 24 24">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
               </svg>
@@ -52,11 +77,45 @@ export async function renderHomePage(container, navigate) {
             </div>
           </div>
 
+          <!-- Slide Prev / Next Arrows (Desktop & Tablet) -->
+          <button
+            type="button"
+            id="hero-slide-prev"
+            aria-label="Previous banner slide"
+            class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white items-center justify-center hover:bg-[#CD0000] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button
+            type="button"
+            id="hero-slide-next"
+            aria-label="Next banner slide"
+            class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white items-center justify-center hover:bg-[#CD0000] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <!-- Slide Dots Indicator -->
+          <div class="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 flex items-center gap-2 pointer-events-auto">
+            ${slides
+              .map(
+                (_, idx) => `
+              <button
+                type="button"
+                data-hero-dot="${idx}"
+                aria-label="Go to slide ${idx + 1}"
+                class="h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-6 bg-[#CD0000]' : 'w-2 bg-white/60 hover:bg-white'}"
+              ></button>
+            `
+              )
+              .join('')}
+          </div>
+
           <!-- Bottom Gradient Overlay -->
           <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-40% to-transparent pointer-events-none"></div>
 
           <!-- Bottom Text & CTA Buttons -->
-          <div class="relative z-10 w-full max-w-6xl mx-auto px-5 py-8 sm:px-8 sm:py-12 md:py-14">
+          <div class="relative z-10 w-full max-w-6xl mx-auto px-5 py-8 sm:px-8 sm:py-12 md:py-14 pointer-events-none">
             
             <h1 class="text-5xl sm:text-6xl md:text-7xl font-serif text-white tracking-tight leading-[0.98]">
               ${escapeHtml(banner.headingLine1 || 'Someone is')}<br />
@@ -70,7 +129,7 @@ export async function renderHomePage(container, navigate) {
               </p>
             </div>
 
-            <div class="mt-6 sm:mt-8 flex flex-row items-center gap-2.5 sm:gap-3.5 max-w-md">
+            <div class="mt-6 sm:mt-8 flex flex-row items-center gap-2.5 sm:gap-3.5 max-w-md pointer-events-auto">
               ${
                 btn1.enabled !== false
                   ? `
@@ -265,6 +324,51 @@ export async function renderHomePage(container, navigate) {
     });
   });
 
+  // Hero 2-Slide Carousel Controls
+  const heroTrack = container.querySelector('#hero-banner-track');
+  const heroDots = Array.from(container.querySelectorAll('[data-hero-dot]'));
+  const heroPrevBtn = container.querySelector('#hero-slide-prev');
+  const heroNextBtn = container.querySelector('#hero-slide-next');
+  let activeSlideIdx = 0;
+
+  const updateHeroDots = (idx) => {
+    activeSlideIdx = idx;
+    heroDots.forEach((dot, dIdx) => {
+      dot.className = `h-2 rounded-full transition-all cursor-pointer ${
+        dIdx === idx ? 'w-6 bg-[#CD0000]' : 'w-2 bg-white/60 hover:bg-white'
+      }`;
+    });
+  };
+
+  const goToHeroSlide = (idx) => {
+    if (!heroTrack) return;
+    const bounded = Math.max(0, Math.min(slides.length - 1, idx));
+    heroTrack.scrollTo({ left: bounded * heroTrack.clientWidth, behavior: 'smooth' });
+    updateHeroDots(bounded);
+  };
+
+  heroDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      goToHeroSlide(parseInt(dot.getAttribute('data-hero-dot'), 10) || 0);
+    });
+  });
+
+  heroPrevBtn?.addEventListener('click', () => {
+    goToHeroSlide((activeSlideIdx - 1 + slides.length) % slides.length);
+  });
+
+  heroNextBtn?.addEventListener('click', () => {
+    goToHeroSlide((activeSlideIdx + 1) % slides.length);
+  });
+
+  heroTrack?.addEventListener('scroll', () => {
+    if (!heroTrack.clientWidth) return;
+    const idx = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+    if (idx !== activeSlideIdx && idx >= 0 && idx < slides.length) {
+      updateHeroDots(idx);
+    }
+  });
+
   // Hero Button 1 Action
   const heroBtn1 = container.querySelector('#hero-btn-1');
   if (heroBtn1) {
@@ -303,15 +407,21 @@ export async function renderHomePage(container, navigate) {
       if (fetched && fetched.length > 0) allVideos = fetched;
     } catch {}
 
-    const configuredVideoIds = Array.isArray(config.featuredVideos) && config.featuredVideos.length === 4
+    const configuredVideos = Array.isArray(config.featuredVideos) && config.featuredVideos.length === 4
       ? config.featuredVideos
       : DEFAULT_HOMEPAGE_CONFIG.featuredVideos;
 
-    let orderedVideos = configuredVideoIds
-      .map((id) => allVideos.find((v) => v.id === id))
+    let orderedVideos = configuredVideos
+      .map((entry, idx) => {
+        const vidId = typeof entry === 'string' ? entry : (entry?.id || '');
+        const customVideoUrl = typeof entry === 'object' && entry?.videoUrl ? String(entry.videoUrl).trim() : '';
+        const found = allVideos.find((v) => v.id === vidId) || allVideos[idx] || allVideos[0];
+        if (!found) return null;
+        return customVideoUrl ? { ...found, videoUrl: customVideoUrl } : found;
+      })
       .filter(Boolean);
 
-    // Fallback if any missing or IDs don't match
+    // Fallback if any missing
     if (orderedVideos.length < 4) {
       allVideos.forEach((v) => {
         if (!orderedVideos.some((ov) => ov.id === v.id) && orderedVideos.length < 4) {
@@ -360,6 +470,7 @@ export async function renderHomePage(container, navigate) {
             store,
             badge: typeof entry === 'object' && entry.badge !== undefined ? entry.badge : (store.badge || ''),
             rating: typeof entry === 'object' && entry.rating !== undefined ? entry.rating : store.rating,
+            storeUrl: typeof entry === 'object' && entry.storeUrl ? String(entry.storeUrl).trim() : '',
           };
         })
         .filter(Boolean);
@@ -368,7 +479,7 @@ export async function renderHomePage(container, navigate) {
       if (displayedStores.length < 3) {
         activeStoresList.forEach((st) => {
           if (!displayedStores.some((d) => d.store.id === st.id) && displayedStores.length < 3) {
-            displayedStores.push({ store: st, badge: st.badge || '', rating: st.rating });
+            displayedStores.push({ store: st, badge: st.badge || '', rating: st.rating, storeUrl: '' });
           }
         });
       }
@@ -389,6 +500,7 @@ export async function renderHomePage(container, navigate) {
         store: st,
         badge: st.badge || '',
         rating: st.rating,
+        storeUrl: '',
       }));
     }
 
@@ -398,7 +510,7 @@ export async function renderHomePage(container, navigate) {
       return;
     }
 
-    displayedStores.forEach(({ store, badge, rating }) => {
+    displayedStores.forEach(({ store, badge, rating, storeUrl }) => {
       storesGrid.appendChild(
         createFeaturedStoreCard(
           store,
@@ -407,6 +519,14 @@ export async function renderHomePage(container, navigate) {
             openBookingModal(selected);
           },
           (selected) => {
+            if (storeUrl) {
+              if (/^https?:\/\//i.test(storeUrl)) {
+                window.open(storeUrl, '_blank', 'noopener,noreferrer');
+                return;
+              }
+              navigate(storeUrl.replace(/^#/, ''));
+              return;
+            }
             navigate(`/store/${encodeURIComponent(selected.id)}`);
           },
           { isCarousel: true, badge, rating }

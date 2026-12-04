@@ -39,13 +39,14 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./src/styles.css?v=20261204g" />
+  <link rel="stylesheet" href="./src/styles.css?v=20261204h" />
 </head>
 <body class="min-h-screen flex flex-col bg-[#EFEDE6] text-[#141413] antialiased">
-  <!-- 2-Second Opening Page Splash with Animated Shopmates Logo -->
+  <!-- 5-Second First-Visit Blurred Splash with Animated Shopmates Logo -->
   <div
     id="app-splash"
-    class="fixed inset-0 z-[200] bg-[#EFEDE6] flex flex-col items-center justify-center px-6 transition-opacity duration-300 ease-out"
+    class="fixed inset-0 z-[200] bg-[#EFEDE6]/55 backdrop-blur-xl flex flex-col items-center justify-center px-6 transition-opacity duration-500 ease-out"
+    style="background-color: rgba(239, 237, 230, 0.55); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);"
     aria-label="Shopmates"
   >
     <div class="animate-scale-in flex flex-col items-center">
@@ -64,15 +65,37 @@
     </div>
   </div>
   <script>
-    window.__shopmatesSplashStart = Date.now();
-    // Safety fallback to ensure splash overlay always clears
-    setTimeout(function () {
-      var s = document.getElementById('app-splash');
-      if (s && !s.classList.contains('opacity-0')) {
-        s.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 350);
+    (function () {
+      var splashEl = document.getElementById('app-splash');
+      var splashKey = 'shopmates_splash_seen_v1';
+      var hasSeenSplash = false;
+      try {
+        hasSeenSplash = Boolean(window.sessionStorage && window.sessionStorage.getItem(splashKey));
+      } catch (e) {}
+
+      if (hasSeenSplash) {
+        if (splashEl && splashEl.parentNode) {
+          splashEl.parentNode.removeChild(splashEl);
+        }
+        return;
       }
-    }, 4500);
+
+      try {
+        if (window.sessionStorage) {
+          window.sessionStorage.setItem(splashKey, '1');
+        }
+      } catch (e) {}
+
+      window.__shopmatesSplashStart = Date.now();
+      // Safety fallback to ensure splash overlay always clears after 5s hold
+      setTimeout(function () {
+        var s = document.getElementById('app-splash');
+        if (s && !s.classList.contains('opacity-0')) {
+          s.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 550);
+        }
+      }, 7500);
+    })();
   </script>
 
   <div id="app-navbar"></div>
@@ -81,7 +104,7 @@
 
   <div id="app-footer"></div>
 
-  <script type="module" src="./src/main.js?v=20261204g"></script>
+  <script type="module" src="./src/main.js?v=20261204h"></script>
 
   <script>
     // Ensure fresh code is always loaded immediately without caching

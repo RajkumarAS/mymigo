@@ -206,6 +206,16 @@ def load_homepage_config() -> Dict[str, Any]:
             "banner": {
                 "imageDesktop": "./assets/hero-desktop.jpg",
                 "imageMobile": "./assets/hero-mobile.jpg",
+                "slides": [
+                    {
+                        "imageDesktop": "./assets/hero-desktop.jpg",
+                        "imageMobile": "./assets/hero-mobile.jpg",
+                    },
+                    {
+                        "imageDesktop": "./assets/hero-desktop.jpg",
+                        "imageMobile": "./assets/hero-mobile.jpg",
+                    },
+                ],
                 "badgeTitle": "Personal Shopping Assistance",
                 "badgeSubtitle": "Across Indian Cities",
                 "headingLine1": "Someone is",

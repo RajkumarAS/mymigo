@@ -1,17 +1,17 @@
 // Shopmates MVP Application Entry & Router
 
-import { renderNavbar } from './components/Navbar.js?v=20261204g';
-import { renderFooter } from './components/Footer.js?v=20261204g';
-import { renderHomePage } from './pages/HomePage.js?v=20261204g';
-import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261204g';
-import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261204g';
-import { renderInstagramPage } from './pages/InstagramPage.js?v=20261204g';
-import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261204g';
-import { renderSearchPage } from './pages/SearchPage.js?v=20261204g';
-import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261204g';
-import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261204g';
-import { renderProfilePage } from './pages/ProfilePage.js?v=20261204g';
-import { renderAdminPage } from './pages/AdminPage.js?v=20261204g';
+import { renderNavbar } from './components/Navbar.js?v=20261204h';
+import { renderFooter } from './components/Footer.js?v=20261204h';
+import { renderHomePage } from './pages/HomePage.js?v=20261204h';
+import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261204h';
+import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261204h';
+import { renderInstagramPage } from './pages/InstagramPage.js?v=20261204h';
+import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261204h';
+import { renderSearchPage } from './pages/SearchPage.js?v=20261204h';
+import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261204h';
+import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261204h';
+import { renderProfilePage } from './pages/ProfilePage.js?v=20261204h';
+import { renderAdminPage } from './pages/AdminPage.js?v=20261204h';
 import { mediaManager } from './utils/mediaManager.js';
 
 function parseHashRoute() {
@@ -103,10 +103,10 @@ function initApp() {
     const splashEl = document.getElementById('app-splash');
     if (splashEl) {
       const elapsed = Date.now() - (window.__shopmatesSplashStart || Date.now());
-      const remaining = Math.max(0, 2000 - elapsed);
+      const remaining = Math.max(0, 5000 - elapsed);
       setTimeout(() => {
         splashEl.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => splashEl.remove(), 350);
+        setTimeout(() => splashEl.remove(), 550);
       }, remaining);
     }
   });

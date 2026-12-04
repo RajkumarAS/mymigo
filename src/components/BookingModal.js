@@ -75,10 +75,21 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
   let timeMode = 'preset'; // 'preset' | 'custom'
   let customStart = '11:00 AM';
   let customEnd = '03:00 PM';
-  let currentStep = 'calendar'; // 'calendar' | 'details'
+  let currentStep = 'calendar'; // 'calendar' | 'timing' | 'details'
+  let storeSearchQuery = '';
+  let selectedCity = initialCity;
+  let selectedStoreId = preselectedStoreId || (activeStores[0]?.id || '');
 
   // Selected apparel tags
   const selectedTags = new Set();
+
+  const getFilteredStores = (queryText = '') => {
+    const q = String(queryText || '').trim().toLowerCase();
+    if (!q) return activeStores;
+    return activeStores.filter((s) =>
+      `${s.name || ''} ${s.city || ''} ${s.category || ''} ${s.id || ''}`.toLowerCase().includes(q)
+    );
+  };
 
   const overlay = document.createElement('div');
   overlay.id = 'booking-modal-overlay';
@@ -112,9 +123,12 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
 
   const renderModalContent = () => {
     const isStepCalendar = currentStep === 'calendar';
+    const isStepTiming = currentStep === 'timing';
+    const isStepDetails = currentStep === 'details';
     const selectedDateIso = formatDateIso(selectedDate);
     const selectedDateOrdinal = formatDateOrdinal(selectedDate);
     const selectedDateFull = formatDateFull(selectedDate);
+    const filteredStores = getFilteredStores(storeSearchQuery);
 
     const firstDayIndex = new Date(viewYear, viewMonth, 1).getDay();
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -129,7 +143,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
       <div class="px-5 py-3.5 border-b border-[#27272A] flex items-center justify-between bg-[#141416]/90 backdrop-blur-md shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-7 h-7 rounded-lg bg-[#CD0000] text-white flex items-center justify-center text-xs font-bold shrink-0">
-            M
+            S
           </span>
           <div class="min-w-0">
             <h2 class="text-sm sm:text-base font-bold text-white truncate">
@@ -220,13 +234,21 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
               </div>
             </div>
 
-            <!-- Selected Slot Preview & Toggle Step -->
+            <!-- Selected Slot Preview & Step Progress -->
             <div class="mt-6 pt-4 border-t border-[#27272A]">
+              <div class="grid grid-cols-3 gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-wider text-center">
+                <div class="py-1.5 px-1 rounded-lg ${isStepCalendar ? 'bg-[#CD0000] text-white' : 'bg-[#27272A] text-white'}">1. Date</div>
+                <div class="py-1.5 px-1 rounded-lg ${isStepTiming ? 'bg-[#CD0000] text-white' : isStepDetails ? 'bg-[#27272A] text-white' : 'bg-[#1C1C20] text-[#71717A]'}">2. Time</div>
+                <div class="py-1.5 px-1 rounded-lg ${isStepDetails ? 'bg-[#CD0000] text-white' : 'bg-[#1C1C20] text-[#71717A]'}">3. Details</div>
+              </div>
+
               <div class="p-3 rounded-xl bg-[#1C1C20] border border-[#27272A]">
                 <p class="text-xs font-semibold text-white">${escapeHtml(selectedDateFull)}</p>
-                <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#CD0000] text-[11px] font-semibold text-white">
-                  ${escapeHtml(selectedTime)}
-                </span>
+                ${
+                  isStepCalendar
+                    ? `<p class="mt-1 text-[11px] text-[#A1A1AA]">Step 1: Choose your preferred date</p>`
+                    : `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#CD0000] text-[11px] font-semibold text-white">${escapeHtml(selectedTime)}</span>`
+                }
               </div>
 
               ${
@@ -234,201 +256,261 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                   ? `
                 <button
                   type="button"
+                  id="modal-btn-next-timing"
+                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer"
+                >
+                  Select Timing &rarr;
+                </button>
+              `
+                  : isStepTiming
+                  ? `
+                <button
+                  type="button"
                   id="modal-btn-confirm-slot"
-                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
+                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer"
                 >
                   Enter Details &rarr;
+                </button>
+                <button
+                  type="button"
+                  id="modal-btn-back-calendar"
+                  class="mt-2 w-full py-2 px-4 rounded-xl text-xs font-semibold bg-[#27272A] text-white hover:bg-[#3F3F46] transition-colors cursor-pointer"
+                >
+                  &larr; Change Date
                 </button>
               `
                   : `
                 <button
                   type="button"
-                  id="modal-btn-back-calendar"
-                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#27272A] text-white hover:bg-[#3F3F46] transition-colors"
+                  id="modal-btn-back-timing"
+                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#27272A] text-white hover:bg-[#3F3F46] transition-colors cursor-pointer"
                 >
-                  &larr; Change Date / Time
+                  &larr; Change Timing
+                </button>
+                <button
+                  type="button"
+                  id="modal-btn-back-calendar"
+                  class="mt-2 w-full py-2 px-4 rounded-xl text-xs font-semibold bg-[#1C1C20] border border-[#27272A] text-[#D4D4D8] hover:bg-[#27272A] transition-colors cursor-pointer"
+                >
+                  &larr; Change Date
                 </button>
               `
               }
             </div>
           </div>
 
-          <!-- Middle / Right Column: Calendar or Details Form -->
+          <!-- Middle / Right Column: Step 1 Calendar | Step 2 Timing | Step 3 Details -->
           <div class="lg:col-span-8 p-5 sm:p-6">
             ${
               isStepCalendar
                 ? `
-              <div class="grid grid-cols-1 md:grid-cols-7 gap-5">
-                <!-- Monthly Calendar Grid -->
-                <div class="md:col-span-4">
-                  <div class="flex items-center justify-between mb-4">
-                    <h4 class="text-sm font-bold text-white">${MONTH_NAMES[viewMonth]} ${viewYear}</h4>
-                    <div class="flex items-center gap-1">
-                      <button
-                        type="button"
-                        id="modal-cal-prev"
-                        ${!canGoPrevMonth ? 'disabled' : ''}
-                        class="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] disabled:opacity-30 disabled:cursor-not-allowed"
-                      >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
-                      </button>
-                      <button
-                        type="button"
-                        id="modal-cal-next"
-                        class="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A]"
-                      >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-                      </button>
-                    </div>
+              <div class="max-w-md mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#CD0000]">Step 1 of 3</span>
+                    <h4 class="text-base font-bold text-white">${MONTH_NAMES[viewMonth]} ${viewYear}</h4>
                   </div>
-
-                  <!-- Days of week -->
-                  <div class="grid grid-cols-7 text-center text-[10px] uppercase font-bold text-[#71717A] mb-2">
-                    ${DAY_NAMES_SHORT.map((d) => `<div>${d}</div>`).join('')}
-                  </div>
-
-                  <!-- Calendar days -->
-                  <div class="grid grid-cols-7 gap-1 text-xs">
-                    ${Array.from({ length: firstDayIndex })
-                      .map((_, i) => {
-                        const dayNum = daysInPrevMonth - firstDayIndex + i + 1;
-                        return `<div class="h-8 flex items-center justify-center text-[#52525B] cursor-default">${dayNum}</div>`;
-                      })
-                      .join('')}
-
-                    ${Array.from({ length: daysInMonth })
-                      .map((_, i) => {
-                        const dayNum = i + 1;
-                        const thisDate = new Date(viewYear, viewMonth, dayNum);
-                        const isPast = thisDate < today;
-                        const isSelected =
-                          selectedDate.getFullYear() === viewYear &&
-                          selectedDate.getMonth() === viewMonth &&
-                          selectedDate.getDate() === dayNum;
-
-                        if (isPast) {
-                          return `<div class="h-8 flex items-center justify-center text-[#52525B] cursor-not-allowed">${dayNum}</div>`;
-                        }
-
-                        return `
-                          <button
-                            type="button"
-                            data-cal-day="${dayNum}"
-                            class="h-8 rounded-lg flex items-center justify-center font-medium transition-colors ${
-                              isSelected
-                                ? 'bg-[#CD0000] text-white font-bold ring-2 ring-[#CD0000]/30'
-                                : 'text-[#E4E4E7] hover:bg-[#27272A]'
-                            }"
-                          >
-                            ${dayNum}
-                          </button>
-                        `;
-                      })
-                      .join('')}
+                  <div class="flex items-center gap-1">
+                    <button
+                      type="button"
+                      id="modal-cal-prev"
+                      ${!canGoPrevMonth ? 'disabled' : ''}
+                      class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] disabled:opacity-30 disabled:cursor-not-allowed"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button
+                      type="button"
+                      id="modal-cal-next"
+                      class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A]"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
                   </div>
                 </div>
 
-                <!-- Time Slot Column -->
-                <div class="md:col-span-3 border-t md:border-t-0 md:border-l border-[#27272A] pt-4 md:pt-0 md:pl-4 flex flex-col">
-                  <div class="flex items-center justify-between mb-2">
-                    <p class="text-xs font-bold text-white truncate">
-                      ${selectedDateOrdinal}
-                    </p>
-                    <span class="text-[10px] font-semibold text-red-400">12H</span>
-                  </div>
+                <!-- Days of week -->
+                <div class="grid grid-cols-7 text-center text-[11px] uppercase font-bold text-[#71717A] mb-2">
+                  ${DAY_NAMES_SHORT.map((d) => `<div>${d}</div>`).join('')}
+                </div>
 
-                  <!-- Preset Slots vs Custom Time Toggle -->
-                  <div class="grid grid-cols-2 p-1 rounded-xl bg-[#27272A] border border-[#3F3F46] mb-3 text-[11px] font-semibold">
-                    <button
-                      type="button"
-                      id="modal-mode-preset"
-                      class="py-1 px-2 rounded-lg text-center transition-all cursor-pointer ${
-                        timeMode === 'preset'
-                          ? 'bg-[#CD0000] text-white shadow-xs'
-                          : 'text-[#A1A1AA] hover:text-white'
-                      }"
-                    >
-                      Preset Slots
-                    </button>
-                    <button
-                      type="button"
-                      id="modal-mode-custom"
-                      class="py-1 px-2 rounded-lg text-center transition-all cursor-pointer ${
-                        timeMode === 'custom'
-                          ? 'bg-[#CD0000] text-white shadow-xs'
-                          : 'text-[#A1A1AA] hover:text-white'
-                      }"
-                    >
-                      Custom Time
-                    </button>
-                  </div>
+                <!-- Calendar days -->
+                <div class="grid grid-cols-7 gap-1.5 text-sm">
+                  ${Array.from({ length: firstDayIndex })
+                    .map((_, i) => {
+                      const dayNum = daysInPrevMonth - firstDayIndex + i + 1;
+                      return `<div class="h-10 flex items-center justify-center text-[#52525B] cursor-default">${dayNum}</div>`;
+                    })
+                    .join('')}
 
-                  ${
-                    timeMode === 'preset'
-                      ? `
-                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
-                      ${PUBLIC_CONFIG.timeSlots
-                        .map(
-                          (slot) => `
+                  ${Array.from({ length: daysInMonth })
+                    .map((_, i) => {
+                      const dayNum = i + 1;
+                      const thisDate = new Date(viewYear, viewMonth, dayNum);
+                      const isPast = thisDate < today;
+                      const isSelected =
+                        selectedDate.getFullYear() === viewYear &&
+                        selectedDate.getMonth() === viewMonth &&
+                        selectedDate.getDate() === dayNum;
+
+                      if (isPast) {
+                        return `<div class="h-10 flex items-center justify-center text-[#52525B] cursor-not-allowed">${dayNum}</div>`;
+                      }
+
+                      return `
                         <button
                           type="button"
-                          data-time-slot="${escapeHtml(slot)}"
-                          class="w-full py-2 px-3 rounded-lg text-xs font-semibold text-left transition-colors border cursor-pointer ${
-                            selectedTime === slot
-                              ? 'bg-[#CD0000] text-white border-[#CD0000]'
-                              : 'bg-[#27272A]/50 text-[#D4D4D8] border-[#27272A] hover:bg-[#27272A]'
+                          data-cal-day="${dayNum}"
+                          class="h-10 rounded-xl flex items-center justify-center font-medium transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#CD0000] text-white font-bold ring-2 ring-[#CD0000]/30'
+                              : 'text-[#E4E4E7] hover:bg-[#27272A]'
                           }"
                         >
-                          ${escapeHtml(slot)}
+                          ${dayNum}
                         </button>
-                      `
-                        )
-                        .join('')}
-                    </div>
-                  `
-                      : `
-                    <!-- Custom Time Range: Start Session & End Session -->
-                    <div class="space-y-2.5 p-3 rounded-xl bg-[#27272A]/70 border border-[#3F3F46]">
-                      <div>
-                        <label for="modal-custom-start" class="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1">
-                          Start Session
-                        </label>
-                        <select
-                          id="modal-custom-start"
-                          class="w-full px-2.5 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
-                        >
-                          ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customStart === t ? 'selected' : ''}>${t}</option>`).join('')}
-                        </select>
-                      </div>
+                      `;
+                    })
+                    .join('')}
+                </div>
 
-                      <div>
-                        <label for="modal-custom-end" class="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1">
-                          End Session
-                        </label>
-                        <select
-                          id="modal-custom-end"
-                          class="w-full px-2.5 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
-                        >
-                          ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customEnd === t ? 'selected' : ''}>${t}</option>`).join('')}
-                        </select>
-                      </div>
+                <div class="mt-6 pt-4 border-t border-[#27272A] flex items-center justify-between gap-3">
+                  <div class="text-xs text-[#A1A1AA]">
+                    Selected: <span class="font-semibold text-white">${escapeHtml(selectedDateFull)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-next-timing-btn
+                    class="py-2.5 px-5 rounded-xl text-xs font-bold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer shrink-0"
+                  >
+                    Next: Timing &rarr;
+                  </button>
+                </div>
+              </div>
+            `
+                : isStepTiming
+                ? `
+              <!-- Step 2: Timing Only -->
+              <div class="max-w-md mx-auto flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#CD0000]">Step 2 of 3</span>
+                    <h4 class="text-base font-bold text-white">Choose Session Timing • ${escapeHtml(selectedDateOrdinal)}</h4>
+                  </div>
+                  <span class="text-xs font-semibold text-red-400">12H</span>
+                </div>
 
-                      <div class="pt-1.5 border-t border-[#3F3F46]/60">
-                        <p class="text-[11px] text-[#A1A1AA]">
-                          Selected: <strong class="text-red-400 font-bold">${escapeHtml(selectedTime)}</strong>
-                        </p>
-                      </div>
+                <!-- Preset Slots vs Custom Time Toggle -->
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-[#27272A] border border-[#3F3F46] mb-4 text-xs font-semibold">
+                  <button
+                    type="button"
+                    id="modal-mode-preset"
+                    class="py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer ${
+                      timeMode === 'preset'
+                        ? 'bg-[#CD0000] text-white shadow-xs'
+                        : 'text-[#A1A1AA] hover:text-white'
+                    }"
+                  >
+                    Preset Slots
+                  </button>
+                  <button
+                    type="button"
+                    id="modal-mode-custom"
+                    class="py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer ${
+                      timeMode === 'custom'
+                        ? 'bg-[#CD0000] text-white shadow-xs'
+                        : 'text-[#A1A1AA] hover:text-white'
+                    }"
+                  >
+                    Custom Time
+                  </button>
+                </div>
+
+                ${
+                  timeMode === 'preset'
+                    ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1">
+                    ${PUBLIC_CONFIG.timeSlots
+                      .map(
+                        (slot) => `
+                      <button
+                        type="button"
+                        data-time-slot="${escapeHtml(slot)}"
+                        class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-left transition-colors border cursor-pointer ${
+                          selectedTime === slot
+                            ? 'bg-[#CD0000] text-white border-[#CD0000]'
+                            : 'bg-[#27272A]/60 text-[#D4D4D8] border-[#27272A] hover:bg-[#27272A]'
+                        }"
+                      >
+                        ${escapeHtml(slot)}
+                      </button>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                `
+                    : `
+                  <!-- Custom Time Range: Start Session & End Session -->
+                  <div class="space-y-3 p-4 rounded-xl bg-[#27272A]/70 border border-[#3F3F46]">
+                    <div>
+                      <label for="modal-custom-start" class="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1">
+                        Start Session
+                      </label>
+                      <select
+                        id="modal-custom-start"
+                        class="w-full px-3 py-2 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
+                      >
+                        ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customStart === t ? 'selected' : ''}>${t}</option>`).join('')}
+                      </select>
                     </div>
-                  `
-                  }
+
+                    <div>
+                      <label for="modal-custom-end" class="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1">
+                        End Session
+                      </label>
+                      <select
+                        id="modal-custom-end"
+                        class="w-full px-3 py-2 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
+                      >
+                        ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customEnd === t ? 'selected' : ''}>${t}</option>`).join('')}
+                      </select>
+                    </div>
+
+                    <div class="pt-2 border-t border-[#3F3F46]/60">
+                      <p class="text-xs text-[#A1A1AA]">
+                        Selected: <strong class="text-red-400 font-bold">${escapeHtml(selectedTime)}</strong>
+                      </p>
+                    </div>
+                  </div>
+                `
+                }
+
+                <div class="mt-6 pt-4 border-t border-[#27272A] flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    data-back-calendar-btn
+                    class="py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#27272A] text-white hover:bg-[#3F3F46] transition-colors cursor-pointer"
+                  >
+                    &larr; Calendar
+                  </button>
+                  <button
+                    type="button"
+                    data-next-details-btn
+                    class="py-2.5 px-5 rounded-xl text-xs font-bold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer"
+                  >
+                    Next: Enter Details &rarr;
+                  </button>
                 </div>
               </div>
             `
                 : `
-              <!-- Step 2: Customer Details Form -->
+              <!-- Step 3: Customer Details Form -->
               <form id="modal-booking-form" novalidate class="space-y-4">
                 <div class="flex items-center justify-between border-b border-[#27272A] pb-2">
-                  <h4 class="text-sm font-bold text-white">Customer Details</h4>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#CD0000]">Step 3 of 3</span>
+                    <h4 class="text-sm font-bold text-white">Customer Details</h4>
+                  </div>
                   <span class="text-xs text-red-400 font-mono">${escapeHtml(selectedDateIso)} • ${escapeHtml(selectedTime)}</span>
                 </div>
 
@@ -466,7 +548,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                       ${PUBLIC_CONFIG.cities
                         .map(
                           (c) =>
-                            `<option value="${escapeHtml(c)}" ${c === initialCity ? 'selected' : ''}>${escapeHtml(c)}</option>`
+                            `<option value="${escapeHtml(c)}" ${c === selectedCity ? 'selected' : ''}>${escapeHtml(c)}</option>`
                         )
                         .join('')}
                     </select>
@@ -474,16 +556,27 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
 
                   <div>
                     <label class="block text-xs font-medium text-[#A1A1AA] mb-1">Store *</label>
+                    <input
+                      type="search"
+                      id="modal-store-search"
+                      value="${escapeHtml(storeSearchQuery)}"
+                      placeholder="Search store by name or city..."
+                      class="w-full mb-1.5 px-3 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#CD0000] outline-none"
+                    />
                     <select
                       id="modal-select-store"
                       class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none"
                     >
-                      ${activeStores
-                        .map(
-                          (s) =>
-                            `<option value="${escapeHtml(s.id)}" ${s.id === preselectedStoreId ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.city)})</option>`
-                        )
-                        .join('')}
+                      ${
+                        filteredStores.length > 0
+                          ? filteredStores
+                              .map(
+                                (s) =>
+                                  `<option value="${escapeHtml(s.id)}" ${s.id === selectedStoreId ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.city)})</option>`
+                              )
+                              .join('')
+                          : `<option value="">No matching stores found</option>`
+                      }
                     </select>
                   </div>
                 </div>
@@ -583,8 +676,26 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
     modalContainer.querySelector('#modal-close-btn')?.addEventListener('click', closeModal);
     modalContainer.querySelector('#modal-done-btn')?.addEventListener('click', closeModal);
 
+    modalContainer.querySelector('#modal-btn-next-timing')?.addEventListener('click', () => {
+      currentStep = 'timing';
+      renderModalContent();
+    });
+    modalContainer.querySelector('[data-next-timing-btn]')?.addEventListener('click', () => {
+      currentStep = 'timing';
+      renderModalContent();
+    });
+
     modalContainer.querySelector('#modal-btn-confirm-slot')?.addEventListener('click', () => {
       currentStep = 'details';
+      renderModalContent();
+    });
+    modalContainer.querySelector('[data-next-details-btn]')?.addEventListener('click', () => {
+      currentStep = 'details';
+      renderModalContent();
+    });
+
+    modalContainer.querySelector('#modal-btn-back-timing')?.addEventListener('click', () => {
+      currentStep = 'timing';
       renderModalContent();
     });
 
@@ -592,6 +703,45 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
       currentStep = 'calendar';
       renderModalContent();
     });
+    modalContainer.querySelector('[data-back-calendar-btn]')?.addEventListener('click', () => {
+      currentStep = 'calendar';
+      renderModalContent();
+    });
+
+    const citySelect = modalContainer.querySelector('#modal-select-city');
+    if (citySelect) {
+      citySelect.addEventListener('change', (e) => {
+        selectedCity = e.target.value;
+      });
+    }
+
+    const storeSelect = modalContainer.querySelector('#modal-select-store');
+    if (storeSelect) {
+      storeSelect.addEventListener('change', (e) => {
+        selectedStoreId = e.target.value;
+      });
+    }
+
+    const storeSearchInput = modalContainer.querySelector('#modal-store-search');
+    if (storeSearchInput && storeSelect) {
+      storeSearchInput.addEventListener('input', (e) => {
+        storeSearchQuery = e.target.value;
+        const matches = getFilteredStores(storeSearchQuery);
+        if (matches.length === 0) {
+          storeSelect.innerHTML = `<option value="">No matching stores found</option>`;
+        } else {
+          if (!matches.some((s) => s.id === selectedStoreId)) {
+            selectedStoreId = matches[0].id;
+          }
+          storeSelect.innerHTML = matches
+            .map(
+              (s) =>
+                `<option value="${escapeHtml(s.id)}" ${s.id === selectedStoreId ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.city)})</option>`
+            )
+            .join('');
+        }
+      });
+    }
 
     // Calendar Navigation
     modalContainer.querySelector('#modal-cal-prev')?.addEventListener('click', () => {
@@ -658,16 +808,17 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
       });
     });
 
-    // Category chips
+    // Category chips (toggle in place to keep typed form values intact)
     modalContainer.querySelectorAll('[data-chip]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const chip = btn.getAttribute('data-chip');
         if (selectedTags.has(chip)) {
           selectedTags.delete(chip);
+          btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors border bg-[#27272A] text-[#D4D4D8] border-[#3F3F46] hover:bg-[#3F3F46]';
         } else {
           selectedTags.add(chip);
+          btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors border bg-[#CD0000] text-white border-[#CD0000]';
         }
-        renderModalContent();
       });
     });
 

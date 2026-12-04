@@ -52,11 +52,14 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
   let customStart = '11:00 AM';
   let customEnd = '03:00 PM';
 
-  // Step state: 'calendar' | 'details'
+  // Step state: 'calendar' | 'timing' | 'details'
   let currentStep = 'calendar';
+  let storeSearchQuery = '';
 
   const render = () => {
     const isStepCalendar = currentStep === 'calendar';
+    const isStepTiming = currentStep === 'timing';
+    const isStepDetails = currentStep === 'details';
     const selectedDateIso = formatDateIso(selectedDate);
     const selectedDateOrdinal = formatDateOrdinal(selectedDate);
     const selectedDateFull = formatDateFull(selectedDate);
@@ -140,16 +143,16 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
         <!-- Main Cal.com / InBooked Style Card -->
         <div id="booking-widget-card" class="mt-8 rounded-[28px] bg-[#121214] border border-[#27272A] text-white shadow-2xl overflow-hidden transition-all">
           
-          <!-- STEP 1: Cal.com Calendar & Time Slots View -->
+          <!-- STEP 1: Calendar Only View -->
           <div id="view-calendar-step" class="${isStepCalendar ? 'block' : 'hidden'}">
             <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#27272A]">
               
-              <!-- 1. Left Column: Session Details (No Google Meet, Strictly Shopping Assistance) -->
+              <!-- Left Column: Session Details -->
               <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-[#27272A] text-white flex items-center justify-center text-sm font-bold border border-[#3F3F46]">
-                      ${matchedStore ? escapeHtml(matchedStore.name.slice(0, 1)) : 'M'}
+                      ${matchedStore ? escapeHtml(matchedStore.name.slice(0, 1)) : 'S'}
                     </div>
                     <div>
                       <p class="text-xs uppercase tracking-wider text-[#A1A1AA] font-medium">
@@ -179,7 +182,6 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                       <span>60m session</span>
                     </div>
 
-                    <!-- Shopping Assistance Option (NOT Google Meet) -->
                     <div class="flex items-center gap-2.5 text-[#E4E4E7]">
                       <div class="w-5 h-5 rounded-md bg-[#CD0000] flex items-center justify-center shrink-0">
                         <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -189,7 +191,6 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                       <span>Shopping Assistance (Live In-Store)</span>
                     </div>
 
-                    <!-- Timezone -->
                     <div class="flex items-center gap-2.5">
                       <svg class="w-4 h-4 text-[#71717A] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10"></circle>
@@ -201,20 +202,24 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                   </div>
                 </div>
 
-                <!-- Selected Session Preview -->
+                <!-- Step 1 Summary -->
                 <div class="mt-8 pt-6 border-t border-[#27272A]/80">
-                  <p class="text-xs uppercase tracking-wider text-[#71717A] font-semibold mb-2">Selected Time</p>
+                  <div class="grid grid-cols-3 gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-wider text-center">
+                    <div class="py-1.5 rounded-lg bg-[#CD0000] text-white">1. Date</div>
+                    <div class="py-1.5 rounded-lg bg-[#18181B] text-[#71717A]">2. Time</div>
+                    <div class="py-1.5 rounded-lg bg-[#18181B] text-[#71717A]">3. Details</div>
+                  </div>
+                  <p class="text-xs uppercase tracking-wider text-[#71717A] font-semibold mb-2">Selected Date</p>
                   <div class="p-3.5 rounded-2xl bg-[#18181B] border border-[#27272A]">
                     <p class="text-sm font-semibold text-white">${escapeHtml(selectedDateFull)}</p>
-                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-md bg-[#CD0000] text-xs font-semibold text-white">${escapeHtml(selectedTime)}</span>
                   </div>
 
                   <button
                     type="button"
-                    id="btn-goto-details-left"
-                    class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-lg shadow-black/25"
+                    id="btn-goto-timing-left"
+                    class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-lg shadow-black/25 cursor-pointer"
                   >
-                    <span>Confirm &amp; Enter Details</span>
+                    <span>Next: Select Timing</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -222,165 +227,200 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                 </div>
               </div>
 
-              <!-- 2. Middle Column: Calendar Month View -->
-              <div class="lg:col-span-5 p-6 sm:p-8">
-                <!-- Month Header & Navigation -->
-                <div class="flex items-center justify-between mb-6">
-                  <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">
-                    ${MONTH_NAMES[viewMonth]} ${viewYear}
-                  </h3>
-                  <div class="flex items-center gap-1">
-                    <button
-                      type="button"
-                      id="cal-prev-month"
-                      aria-label="Previous month"
-                      ${!canGoPrevMonth ? 'disabled' : ''}
-                      class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      id="cal-next-month"
-                      aria-label="Next month"
-                      class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] transition-colors"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
+              <!-- Right Main Column: Calendar Month View Only -->
+              <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#CD0000] mb-1">Step 1 of 3 • Pick a Date</p>
+                  <!-- Month Header & Navigation -->
+                  <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">
+                      ${MONTH_NAMES[viewMonth]} ${viewYear}
+                    </h3>
+                    <div class="flex items-center gap-1">
+                      <button
+                        type="button"
+                        id="cal-prev-month"
+                        aria-label="Previous month"
+                        ${!canGoPrevMonth ? 'disabled' : ''}
+                        class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        id="cal-next-month"
+                        aria-label="Next month"
+                        class="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#27272A] transition-colors"
+                      >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Weekday Headers -->
+                  <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold tracking-wider uppercase text-[#71717A] mb-2">
+                    ${DAY_NAMES_SHORT.map((day) => `<div>${day}</div>`).join('')}
+                  </div>
+
+                  <!-- Calendar Days Grid -->
+                  <div class="grid grid-cols-7 gap-1.5 text-center">
+                    ${(() => {
+                      let cells = '';
+                      for (let i = 0; i < firstDayIndex; i++) {
+                        const prevDay = daysInPrevMonth - firstDayIndex + i + 1;
+                        cells += `<div class="h-11 sm:h-12 flex items-center justify-center text-xs text-[#3F3F46] select-none">${prevDay}</div>`;
+                      }
+
+                      for (let day = 1; day <= daysInMonth; day++) {
+                        const cellDate = new Date(viewYear, viewMonth, day);
+                        cellDate.setHours(0, 0, 0, 0);
+                        const isPast = cellDate < today;
+                        const isSelected = cellDate.getTime() === selectedDate.getTime();
+                        const isCurrentDay = cellDate.getTime() === today.getTime();
+
+                        if (isPast) {
+                          cells += `
+                            <div class="h-11 sm:h-12 flex items-center justify-center text-xs text-[#3F3F46] select-none cursor-not-allowed">
+                              ${day}
+                            </div>
+                          `;
+                        } else {
+                          cells += `
+                            <button
+                              type="button"
+                              data-cal-day="${day}"
+                              class="h-11 sm:h-12 rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm font-medium transition-all relative cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#CD0000] text-white font-bold shadow-lg shadow-black/30 ring-2 ring-[#CD0000]'
+                                  : 'text-[#E4E4E7] hover:bg-[#27272A] hover:text-white'
+                              }"
+                            >
+                              <span>${day}</span>
+                              ${
+                                !isSelected
+                                  ? `<span class="w-1 h-1 rounded-full ${isCurrentDay ? 'bg-[#EFEDE6]' : 'bg-[#52525B]'} mt-0.5"></span>`
+                                  : '<span class="w-1 h-1 rounded-full bg-white mt-0.5"></span>'
+                              }
+                            </button>
+                          `;
+                        }
+                      }
+                      return cells;
+                    })()}
                   </div>
                 </div>
 
-                <!-- Weekday Headers -->
-                <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold tracking-wider uppercase text-[#71717A] mb-2">
-                  ${DAY_NAMES_SHORT.map((day) => `<div>${day}</div>`).join('')}
-                </div>
-
-                <!-- Calendar Days Grid -->
-                <div class="grid grid-cols-7 gap-1 text-center">
-                  ${(() => {
-                    let cells = '';
-                    // Previous month padded days
-                    for (let i = 0; i < firstDayIndex; i++) {
-                      const prevDay = daysInPrevMonth - firstDayIndex + i + 1;
-                      cells += `<div class="h-10 sm:h-11 flex items-center justify-center text-xs text-[#3F3F46] select-none">${prevDay}</div>`;
-                    }
-
-                    // Current month days
-                    for (let day = 1; day <= daysInMonth; day++) {
-                      const cellDate = new Date(viewYear, viewMonth, day);
-                      cellDate.setHours(0, 0, 0, 0);
-                      const isPast = cellDate < today;
-                      const isSelected = cellDate.getTime() === selectedDate.getTime();
-                      const isCurrentDay = cellDate.getTime() === today.getTime();
-
-                      if (isPast) {
-                        cells += `
-                          <div class="h-10 sm:h-11 flex items-center justify-center text-xs text-[#3F3F46] select-none cursor-not-allowed">
-                            ${day}
-                          </div>
-                        `;
-                      } else {
-                        cells += `
-                          <button
-                            type="button"
-                            data-cal-day="${day}"
-                            class="h-10 sm:h-11 rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm font-medium transition-all relative ${
-                              isSelected
-                                ? 'bg-[#CD0000] text-white font-bold shadow-lg shadow-black/30 ring-2 ring-[#CD0000]'
-                                : 'text-[#E4E4E7] hover:bg-[#27272A] hover:text-white'
-                            }"
-                          >
-                            <span>${day}</span>
-                            ${
-                              !isSelected
-                                ? `<span class="w-1 h-1 rounded-full ${isCurrentDay ? 'bg-[#EFEDE6]' : 'bg-[#52525B]'} mt-0.5"></span>`
-                                : '<span class="w-1 h-1 rounded-full bg-white mt-0.5"></span>'
-                            }
-                          </button>
-                        `;
-                      }
-                    }
-                    return cells;
-                  })()}
+                <div class="mt-6 pt-5 border-t border-[#27272A] flex items-center justify-between gap-4">
+                  <div class="text-xs sm:text-sm text-[#A1A1AA]">
+                    Date: <span class="font-semibold text-white">${escapeHtml(selectedDateFull)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-goto-timing-right"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-lg cursor-pointer shrink-0"
+                  >
+                    <span>Next: Timing</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </button>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <!-- 3. Right Column: 12H Time Slots List & Custom Time Range -->
-              <div class="lg:col-span-3 p-6 sm:p-8 flex flex-col">
-                <div class="flex items-center justify-between mb-3">
-                  <h3 class="text-sm sm:text-base font-bold text-white tracking-tight">
-                    ${escapeHtml(selectedDateOrdinal)}
-                  </h3>
-                  <!-- 12H Format Indicator -->
-                  <span class="px-2.5 py-0.5 rounded-md bg-[#18181B] border border-[#27272A] text-[11px] font-semibold text-[#A1A1AA]">
-                    12h format
-                  </span>
+          <!-- STEP 2: Timing Selection View -->
+          <div id="view-timing-step" class="${isStepTiming ? 'block' : 'hidden'} p-6 sm:p-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#27272A]">
+              <div>
+                <button
+                  type="button"
+                  id="btn-back-to-calendar-from-timing"
+                  class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                  <span>Change Date</span>
+                </button>
+                <p class="mt-2 text-xs font-bold uppercase tracking-wider text-[#CD0000]">Step 2 of 3 • Pick Session Timing</p>
+                <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  Choose Timing for ${escapeHtml(selectedDateOrdinal)}
+                </h2>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-[#18181B] border border-[#27272A] text-xs font-semibold text-[#A1A1AA]">
+                  12h format • IST
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 max-w-2xl">
+              <!-- Mode Switcher Tabs: Preset Slots vs Custom Time Range -->
+              <div class="grid grid-cols-2 p-1 rounded-xl bg-[#18181B] border border-[#27272A] mb-5 text-xs sm:text-sm font-semibold">
+                <button
+                  type="button"
+                  id="page-mode-preset"
+                  class="py-2 px-3 rounded-lg text-center transition-all cursor-pointer ${
+                    timeMode === 'preset'
+                      ? 'bg-[#CD0000] text-white shadow-xs'
+                      : 'text-[#A1A1AA] hover:text-white'
+                  }"
+                >
+                  Preset Slots
+                </button>
+                <button
+                  type="button"
+                  id="page-mode-custom"
+                  class="py-2 px-3 rounded-lg text-center transition-all cursor-pointer ${
+                    timeMode === 'custom'
+                      ? 'bg-[#CD0000] text-white shadow-xs'
+                      : 'text-[#A1A1AA] hover:text-white'
+                  }"
+                >
+                  Custom Time
+                </button>
+              </div>
+
+              ${
+                timeMode === 'preset'
+                  ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-1">
+                  ${PUBLIC_CONFIG.timeSlots
+                    .map((slot) => {
+                      const isSlotSelected = selectedTime === slot;
+                      return `
+                      <button
+                        type="button"
+                        data-slot-btn="${escapeHtml(slot)}"
+                        class="w-full py-3 px-4 rounded-xl border text-xs sm:text-sm text-center font-medium transition-all cursor-pointer ${
+                          isSlotSelected
+                            ? 'border-[#CD0000] bg-[#CD0000] text-white font-semibold ring-2 ring-[#CD0000]'
+                            : 'border-[#27272A] bg-[#18181B] text-[#D4D4D8] hover:border-[#CD0000] hover:bg-[#202025] hover:text-white'
+                        }"
+                      >
+                        ${escapeHtml(slot)}
+                      </button>
+                    `;
+                    })
+                    .join('')}
                 </div>
-
-                <!-- Mode Switcher Tabs: Preset Slots vs Custom Time Range -->
-                <div class="grid grid-cols-2 p-1 rounded-xl bg-[#18181B] border border-[#27272A] mb-3 text-xs font-semibold">
-                  <button
-                    type="button"
-                    id="page-mode-preset"
-                    class="py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer ${
-                      timeMode === 'preset'
-                        ? 'bg-[#CD0000] text-white shadow-xs'
-                        : 'text-[#A1A1AA] hover:text-white'
-                    }"
-                  >
-                    Preset Slots
-                  </button>
-                  <button
-                    type="button"
-                    id="page-mode-custom"
-                    class="py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer ${
-                      timeMode === 'custom'
-                        ? 'bg-[#CD0000] text-white shadow-xs'
-                        : 'text-[#A1A1AA] hover:text-white'
-                    }"
-                  >
-                    Custom Time
-                  </button>
-                </div>
-
-                ${
-                  timeMode === 'preset'
-                    ? `
-                  <div class="cal-slot-scroll max-h-[340px] overflow-y-auto space-y-2 pr-1 flex-1">
-                    ${PUBLIC_CONFIG.timeSlots
-                      .map((slot) => {
-                        const isSlotSelected = selectedTime === slot;
-                        return `
-                        <button
-                          type="button"
-                          data-slot-btn="${escapeHtml(slot)}"
-                          class="w-full py-2.5 px-3 rounded-xl border text-xs sm:text-sm text-center font-medium transition-all cursor-pointer ${
-                            isSlotSelected
-                              ? 'border-[#CD0000] bg-[#CD0000] text-white font-semibold ring-2 ring-[#CD0000]'
-                              : 'border-[#27272A] bg-[#18181B] text-[#D4D4D8] hover:border-[#CD0000] hover:bg-[#202025] hover:text-white'
-                          }"
-                        >
-                          ${escapeHtml(slot)}
-                        </button>
-                      `;
-                      })
-                      .join('')}
-                  </div>
-                `
-                    : `
-                  <!-- Custom Time (Start Session & End Session) -->
-                  <div class="space-y-3.5 p-4 rounded-2xl bg-[#18181B] border border-[#27272A] flex-1">
+              `
+                  : `
+                <div class="space-y-4 p-5 rounded-2xl bg-[#18181B] border border-[#27272A]">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label for="page-custom-start" class="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
                         Start Session
                       </label>
                       <select
                         id="page-custom-start"
-                        class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
+                        class="w-full px-3 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs sm:text-sm text-white focus:border-[#CD0000] outline-none cursor-pointer"
                       >
                         ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customStart === t ? 'selected' : ''}>${t}</option>`).join('')}
                       </select>
@@ -392,51 +432,69 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                       </label>
                       <select
                         id="page-custom-end"
-                        class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
+                        class="w-full px-3 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs sm:text-sm text-white focus:border-[#CD0000] outline-none cursor-pointer"
                       >
                         ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customEnd === t ? 'selected' : ''}>${t}</option>`).join('')}
                       </select>
                     </div>
-
-                    <div class="p-3 rounded-xl bg-[#CD0000]/20 border border-[#CD0000]/40 text-xs text-[#A7F3D0]">
-                      <p class="font-medium">Selected Session:</p>
-                      <p class="text-sm font-bold text-white mt-0.5">${escapeHtml(selectedTime)}</p>
-                    </div>
                   </div>
-                `
-                }
 
+                  <div class="p-3.5 rounded-xl bg-[#CD0000]/20 border border-[#CD0000]/40 text-xs text-red-200">
+                    <p class="font-medium">Selected Session:</p>
+                    <p class="text-sm font-bold text-white mt-0.5">${escapeHtml(selectedTime)}</p>
+                  </div>
+                </div>
+              `
+              }
+
+              <div class="mt-8 pt-6 border-t border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-3">
+                <button
+                  type="button"
+                  id="btn-timing-back-cal"
+                  class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold border border-[#27272A] text-[#A1A1AA] hover:text-white hover:bg-[#18181B] transition-colors cursor-pointer"
+                >
+                  &larr; Back to Calendar
+                </button>
                 <button
                   type="button"
                   id="btn-goto-details-right"
-                  class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-lg shadow-black/25"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-lg shadow-black/25 cursor-pointer"
                 >
-                  <span>Next: Your Details</span>
+                  <span>Next: Enter Details</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
               </div>
-
             </div>
           </div>
 
-          <!-- STEP 2: Customer Details Form View (Slides into the Card) -->
-          <div id="view-details-step" class="${!isStepCalendar ? 'block' : 'hidden'} p-6 sm:p-10">
+          <!-- STEP 3: Customer Details Form View -->
+          <div id="view-details-step" class="${isStepDetails ? 'block' : 'hidden'} p-6 sm:p-10">
             <!-- Back & Summary Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#27272A]">
               <div>
-                <button
-                  type="button"
-                  id="btn-back-to-calendar"
-                  class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                  </svg>
-                  <span>Change Date &amp; Time</span>
-                </button>
-                <h2 class="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-white">
+                <div class="flex items-center gap-4">
+                  <button
+                    type="button"
+                    id="btn-back-to-timing"
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Change Timing</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-back-to-calendar"
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#71717A] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <span>Change Date</span>
+                  </button>
+                </div>
+                <p class="mt-2 text-xs font-bold uppercase tracking-wider text-[#CD0000]">Step 3 of 3</p>
+                <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-white">
                   Enter Your Details
                 </h2>
               </div>
@@ -520,11 +578,18 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                   </select>
                 </div>
 
-                <!-- Store (Dropdown) -->
+                <!-- Store (Search + Dropdown) -->
                 <div>
                   <label for="store" class="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
                     Store <span class="text-[#CD0000]">*</span>
                   </label>
+                  <input
+                    id="page-store-search"
+                    type="search"
+                    value="${escapeHtml(storeSearchQuery)}"
+                    placeholder="Search store by name, category, or city..."
+                    class="w-full mb-2 px-3.5 py-2 rounded-xl border border-[#27272A] bg-[#0F0F11] text-xs sm:text-sm text-white placeholder:text-[#52525B] focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000] outline-none"
+                  />
                   <select
                     id="store"
                     name="store"
@@ -661,6 +726,16 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
       });
     });
 
+    // Step navigation: Go to Timing
+    const goToTiming = () => {
+      currentStep = 'timing';
+      render();
+      window.scrollTo({ top: container.offsetTop - 20, behavior: 'smooth' });
+    };
+
+    container.querySelector('#btn-goto-timing-left')?.addEventListener('click', goToTiming);
+    container.querySelector('#btn-goto-timing-right')?.addEventListener('click', goToTiming);
+
     // Step navigation: Go to Details
     const goToDetails = () => {
       currentStep = 'details';
@@ -668,8 +743,10 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
       window.scrollTo({ top: container.offsetTop - 20, behavior: 'smooth' });
     };
 
-    container.querySelector('#btn-goto-details-left')?.addEventListener('click', goToDetails);
     container.querySelector('#btn-goto-details-right')?.addEventListener('click', goToDetails);
+
+    // Step navigation: Back to Timing
+    container.querySelector('#btn-back-to-timing')?.addEventListener('click', goToTiming);
 
     // Step navigation: Back to Calendar
     const backToCalendar = () => {
@@ -677,30 +754,47 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
       render();
     };
 
+    container.querySelector('#btn-back-to-calendar-from-timing')?.addEventListener('click', backToCalendar);
+    container.querySelector('#btn-timing-back-cal')?.addEventListener('click', backToCalendar);
     container.querySelector('#btn-back-to-calendar')?.addEventListener('click', backToCalendar);
-    container.querySelector('#btn-cancel-to-calendar')?.addEventListener('click', backToCalendar);
+    container.querySelector('#btn-cancel-to-calendar')?.addEventListener('click', goToTiming);
 
     // Form elements & store population
     const form = container.querySelector('#booking-form');
     const citySelect = container.querySelector('#city');
+    const storeSearchInput = container.querySelector('#page-store-search');
     const storeSelect = container.querySelector('#store');
     const errorBanner = container.querySelector('#booking-error-banner');
     const errorTitle = container.querySelector('#booking-error-title');
     const errorMsg = container.querySelector('#booking-error-message');
     const submitBtn = container.querySelector('#submit-booking-btn');
 
-    const populateStoresDropdown = (cityFilter, selectedStoreNameOrId = '') => {
+    const populateStoresDropdown = (cityFilter, selectedStoreNameOrId = '', searchQuery = '') => {
       if (!storeSelect) return;
-      const storesToShow = cityFilter
+      const q = String(searchQuery || '').trim().toLowerCase();
+      let storesToShow = cityFilter
         ? activeStores.filter((s) => s.city === cityFilter)
         : activeStores;
 
+      if (q) {
+        const cityMatches = storesToShow.filter((s) =>
+          `${s.name || ''} ${s.city || ''} ${s.category || ''} ${s.id || ''}`.toLowerCase().includes(q)
+        );
+        storesToShow = cityMatches.length > 0
+          ? cityMatches
+          : activeStores.filter((s) =>
+              `${s.name || ''} ${s.city || ''} ${s.category || ''} ${s.id || ''}`.toLowerCase().includes(q)
+            );
+      }
+
       storeSelect.innerHTML = '<option value="">Select a store</option>';
 
-      if (storesToShow.length === 0 && cityFilter) {
+      if (storesToShow.length === 0) {
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = `No active stores listed in ${cityFilter} yet`;
+        opt.textContent = q
+          ? `No stores match "${searchQuery.trim()}"`
+          : `No active stores listed in ${cityFilter} yet`;
         opt.disabled = true;
         storeSelect.appendChild(opt);
         return;
@@ -709,7 +803,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
       storesToShow.forEach((store) => {
         const opt = document.createElement('option');
         opt.value = store.name;
-        opt.textContent = cityFilter ? store.name : `${store.name} (${store.city})`;
+        opt.textContent = (cityFilter && !q) ? store.name : `${store.name} (${store.city})`;
         if (
           selectedStoreNameOrId &&
           (store.id === selectedStoreNameOrId || store.name === selectedStoreNameOrId)
@@ -721,9 +815,16 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
     };
 
     if (citySelect) {
-      populateStoresDropdown(citySelect.value || initialCity, matchedStore ? matchedStore.id : '');
+      populateStoresDropdown(citySelect.value || initialCity, matchedStore ? matchedStore.id : '', storeSearchQuery);
       citySelect.addEventListener('change', () => {
-        populateStoresDropdown(citySelect.value);
+        populateStoresDropdown(citySelect.value, '', storeSearchQuery);
+      });
+    }
+
+    if (storeSearchInput) {
+      storeSearchInput.addEventListener('input', (e) => {
+        storeSearchQuery = e.target.value;
+        populateStoresDropdown(citySelect ? citySelect.value : '', storeSelect ? storeSelect.value : '', storeSearchQuery);
       });
     }
 
