@@ -182,8 +182,8 @@ export function renderNavbar(container, currentRoute, navigate) {
           </nav>
         </div>
 
-        <!-- Center: Centered Brand "Shopmates" Logo -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <!-- Center: Brand "Shopmates" Logo (Centered on mobile, clean inline on desktop to prevent nav overlap) -->
+        <div class="absolute inset-0 md:static md:inset-auto flex items-center justify-center pointer-events-none md:pointer-events-auto shrink-0 md:mx-3">
           <a
             href="#/"
             data-nav="/"
@@ -191,24 +191,25 @@ export function renderNavbar(container, currentRoute, navigate) {
             class="pointer-events-auto inline-flex items-center justify-center hover:opacity-90 transition-opacity focus:outline-none"
           >
             <img
-              src="./assets/shopmates-logo.jpg"
+              src="./assets/shopmates-logo.png"
               alt="Shopmates"
-              class="h-7 sm:h-8 w-auto object-contain mix-blend-multiply"
+              class="h-6 sm:h-7 w-auto object-contain"
             />
           </a>
         </div>
 
         <!-- Right Side: Infinity Notification Icon, User Pill / Login, Book Session -->
         <div class="flex items-center gap-3 sm:gap-4 relative z-10">
-          <nav aria-label="Desktop Nav Right" class="hidden md:flex items-center gap-6">
+          <nav aria-label="Desktop Nav Right" class="hidden md:flex items-center gap-5">
             <a
               href="#/connect"
               data-nav="/connect"
-              class="text-sm font-medium transition-colors duration-150 ${
+              title="Shopmates Connect"
+              class="text-sm font-medium transition-colors duration-150 whitespace-nowrap ${
                 currentRoute === '/connect' ? 'text-[#CD0000] font-bold' : 'text-[#57534E] hover:text-[#CD0000]'
               }"
             >
-              Shopmates Connect
+              Connect
             </a>
             <a
               href="#/finds"

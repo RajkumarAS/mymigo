@@ -848,7 +848,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         </button>
 
         <div class="pr-8">
-          <img src="./assets/shopmates-logo.jpg" alt="Shopmates" class="h-7 w-auto object-contain mix-blend-multiply mb-2.5" />
+          <img src="./assets/shopmates-logo.png" alt="Shopmates" class="h-6 w-auto object-contain mb-2.5" />
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#CD0000]/10 text-[#CD0000] mb-2">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>

@@ -13,9 +13,9 @@ export function renderFooter(container, navigate) {
           <div class="md:col-span-5 space-y-4">
             <div class="flex items-center">
               <img
-                src="./assets/shopmates-logo.jpg"
+                src="./assets/shopmates-logo.png"
                 alt="Shopmates"
-                class="h-8 sm:h-9 w-auto object-contain mix-blend-multiply"
+                class="h-7 sm:h-8 w-auto object-contain"
               />
             </div>
             <p class="text-sm text-[#57534E] leading-relaxed max-w-sm">
