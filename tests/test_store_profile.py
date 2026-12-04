@@ -228,51 +228,37 @@ class StoreProfileTests(unittest.TestCase):
         self.assertIn('data-store-love-btn', card_content)
         self.assertIn('toggleLovedStore', card_content)
 
-    def test_affiliated_items_and_removed_seller_mode_button(self):
-        # 1. Verify seller mode toggle button was removed from StoreProfilePage header
+    def test_simple_shopper_profile_and_removed_affiliates(self):
+        # 1. Verify seller mode toggle button and affiliate buttons were removed from StoreProfilePage
         store_profile_path = os.path.join(self.base_dir, 'src', 'pages', 'StoreProfilePage.js')
         with open(store_profile_path, 'r', encoding='utf-8') as f:
             store_content = f.read()
         self.assertNotIn('toggle-seller-mode-btn', store_content, "Seller mode toggle button must be removed")
+        self.assertNotIn('data-affiliate-product-btn', store_content, "Affiliate link button must be removed from product items")
+        self.assertIn('store-upload-reel-btn', store_content, "Seller store Videos tab must allow uploading videos")
+        self.assertIn('store-create-poster-btn', store_content, "Seller store Photos tab must allow creating posters")
+        self.assertIn('isSellerMode', store_content, "Upload actions must be restricted to Seller mode")
 
-        # 2. Verify affiliate link icon button is present on product items with dark linked state
-        self.assertIn('data-affiliate-product-btn', store_content, "Product items must have affiliate link button")
-        self.assertIn('toggleAffiliatedItem', store_content)
-        self.assertIn('isItemAffiliated', store_content)
-        self.assertIn('Linked to Affiliate', store_content, "Must show 'Linked to Affiliate' text")
-        self.assertIn('bg-[#002624]', store_content, "Must apply dark styling when item is affiliated")
-
-        # 3. Verify affiliatedItemsService.js exists with proper methods
-        service_path = os.path.join(self.base_dir, 'src', 'services', 'affiliatedItemsService.js')
-        self.assertTrue(os.path.exists(service_path), "affiliatedItemsService.js must exist")
-        with open(service_path, 'r', encoding='utf-8') as f:
-            service_content = f.read()
-        self.assertIn('getAffiliatedItems', service_content)
-        self.assertIn('isItemAffiliated', service_content)
-        self.assertIn('toggleAffiliatedItem', service_content)
-        self.assertIn('mymigo_affiliated_items_v1', service_content)
-        self.assertIn('Linked to Affiliate 🔗', service_content)
-
-        # 4. Verify ProfilePage integrates affiliated items with Unlink button & aligned header
+        # 2. Verify ProfilePage keeps shopper profile simple (no affiliated items, no reels/image upload tabs)
         profile_path = os.path.join(self.base_dir, 'src', 'pages', 'ProfilePage.js')
         with open(profile_path, 'r', encoding='utf-8') as f:
             profile_content = f.read()
-        self.assertIn('getAffiliatedItems', profile_content)
-        self.assertIn('data-remove-affiliated-item', profile_content)
-        self.assertIn('Unlink', profile_content, "Must have Unlink button in affiliated items")
+        self.assertNotIn('affiliated-items-card-btn', profile_content, "Affiliated Items must be removed from Shopper profile")
+        self.assertNotIn('data-remove-affiliated-item', profile_content, "Affiliated Items section must be removed")
+        self.assertNotIn('profile-post-reel-btn', profile_content, "Shoppers cannot post reels from profile")
+        self.assertNotIn('profile-post-image-btn', profile_content, "Shoppers cannot post images from profile")
         self.assertIn('profile-name-switcher-btn', profile_content, "Must have profile name switcher in header bar")
         self.assertIn('connections-pill-btn', profile_content, "Must have connections pill button in header bar")
-
-    def test_affiliated_grid_and_pill_profile_click_and_hold(self):
-        # 1. Verify 2-column grid and pricing in ProfilePage
-        profile_path = os.path.join(self.base_dir, 'src', 'pages', 'ProfilePage.js')
-        with open(profile_path, 'r', encoding='utf-8') as f:
-            profile_content = f.read()
-
-        self.assertIn('grid grid-cols-2', profile_content, "Affiliated items must use 2-column grid")
-        self.assertIn('line-through', profile_content, "Original price must be displayed with line-through")
-        self.assertIn('profile-post-image-btn', profile_content, "Must have Post Image button in profile hero")
+        self.assertIn('edit-profile-btn', profile_content, "Must have Edit Profile button in profile hero")
         self.assertIn('share-profile-btn', profile_content, "Must have simple icon share button in header")
+
+    def test_navbar_profile_click_and_hold_and_seller_only_upload_modal(self):
+        # 1. Verify UploadVideoModal only supports stores/sellers (no shopper profile upload)
+        modal_path = os.path.join(self.base_dir, 'src', 'components', 'UploadVideoModal.js')
+        with open(modal_path, 'r', encoding='utf-8') as f:
+            modal_content = f.read()
+        self.assertNotIn('My Profile', modal_content, "UploadVideoModal must not offer shopper profile upload")
+        self.assertIn('uploadMediaFile(uploadedFile)', modal_content, "UploadVideoModal must pass File object to uploadMediaFile")
 
         # 2. Verify Navbar handles click to open active profile and hold to switch accounts
         navbar_path = os.path.join(self.base_dir, 'src', 'components', 'Navbar.js')
@@ -365,15 +351,11 @@ class StoreProfileTests(unittest.TestCase):
         with open(profile_path, 'r', encoding='utf-8') as f:
             profile_content = f.read()
 
-        # 1. ProfilePage media subtabs & empty states
-        self.assertIn('profile-empty-post-reel-btn', profile_content, "Reels empty state must have Post Reel button")
-        self.assertIn('profile-empty-post-image-btn', profile_content, "Photos empty state must have Post Image button")
-        self.assertIn('No reels posted yet', profile_content)
-        self.assertIn('No photos posted yet', profile_content)
-        self.assertIn('getUserPosts', profile_content)
-        self.assertIn('saveUserPosts', profile_content)
+        # 1. ProfilePage My Loves empty state (simple shopper profile with no reels/posts/affiliates)
         self.assertIn('profile-empty-loved-stores-btn', profile_content)
-        self.assertIn('profile-empty-affiliated-items-btn', profile_content)
+        self.assertNotIn('profile-empty-post-reel-btn', profile_content)
+        self.assertNotIn('profile-empty-post-image-btn', profile_content)
+        self.assertNotIn('profile-empty-affiliated-items-btn', profile_content)
 
         # 2. InstagramPage strictly filters only video items (excludes static photos)
         instagram_path = os.path.join(self.base_dir, 'src', 'pages', 'InstagramPage.js')
@@ -387,11 +369,6 @@ class StoreProfileTests(unittest.TestCase):
         with open(loved_path, 'r', encoding='utf-8') as f:
             loved_content = f.read()
         self.assertIn('DEFAULT_LOVED_STORES = []', loved_content)
-
-        aff_path = os.path.join(self.base_dir, 'src', 'services', 'affiliatedItemsService.js')
-        with open(aff_path, 'r', encoding='utf-8') as f:
-            aff_content = f.read()
-        self.assertIn('DEFAULT_AFFILIATED_ITEMS = []', aff_content)
 
 if __name__ == '__main__':
     unittest.main()

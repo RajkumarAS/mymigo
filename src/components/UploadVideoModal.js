@@ -1,4 +1,4 @@
-// Upload Video / Post Reel Modal Component — Allows store profiles & sellers to upload videos with captions
+// Upload Video / Post Reel Modal Component — Seller-only video & reel upload for boutique stores
 
 import { escapeHtml } from '../utils/dom.js';
 import { uploadVideo } from '../services/videoService.js';
@@ -11,30 +11,33 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
 
   const currentUser = getCurrentUser();
   const selectOptions = [];
-  if (currentUser) {
-    selectOptions.push({
-      id: currentUser.id || 'user-profile',
-      name: currentUser.name || 'Shopper',
-      city: currentUser.city || 'Coimbatore',
-      handle: (currentUser.handle || 'shopper').replace(/^@/, ''),
-      avatar: currentUser.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-      label: `${currentUser.name} (@${(currentUser.handle || 'shopper').replace(/^@/, '')}) • My Profile`,
-    });
-  }
+
   (stores || []).forEach((s) => {
     selectOptions.push({
-      id: s.id,
-      name: s.name,
-      city: s.city,
+      id: s.id || s.storeId || 'store-custom',
+      name: s.name || s.storeName || 'Partner Boutique',
+      city: s.city || 'Coimbatore',
       handle: s.handle || '',
-      avatar: s.image || '',
-      label: `${s.name} (${s.city})`,
+      avatar: s.image || s.avatar || '',
+      label: `${s.name || s.storeName} (${s.city || 'Coimbatore'})`,
     });
   });
 
+  if (selectOptions.length === 0 && currentUser?.sellerAccount) {
+    const s = currentUser.sellerAccount;
+    selectOptions.push({
+      id: s.storeId || 'store-custom',
+      name: s.storeName || s.name || 'Store Profile',
+      city: s.city || 'Coimbatore',
+      handle: (s.handle || '').replace(/^@/, ''),
+      avatar: s.avatar || '',
+      label: `${s.storeName || s.name} (${s.city || 'Coimbatore'})`,
+    });
+  }
+
   let selectedVideoUrl = './uploads/diwali_sale_kurtis.mp4';
-  let uploadedFileBase64 = null;
-  let uploadedFileName = '';
+  let uploadedFile = null;
+  let uploadedObjectUrl = null;
 
   const modalOverlay = document.createElement('div');
   modalOverlay.id = 'mymigo-upload-video-modal';
@@ -198,7 +201,11 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
 
   useAttachedBtn?.addEventListener('click', () => {
     selectedVideoUrl = './uploads/diwali_sale_kurtis.mp4';
-    uploadedFileBase64 = null;
+    uploadedFile = null;
+    if (uploadedObjectUrl) {
+      URL.revokeObjectURL(uploadedObjectUrl);
+      uploadedObjectUrl = null;
+    }
     if (previewVideo) previewVideo.src = selectedVideoUrl;
     if (browseText) browseText.textContent = 'Or Upload Video from Device';
   });
@@ -209,24 +216,21 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 30 * 1024 * 1024) {
+    if (file.size > 50 * 1024 * 1024) {
       if (errorBox) {
-        errorBox.textContent = 'File exceeds maximum 30MB limit.';
+        errorBox.textContent = 'File exceeds maximum 50MB limit.';
         errorBox.classList.remove('hidden');
       }
       return;
     }
 
-    uploadedFileName = file.name;
-    const reader = new FileReader();
-    reader.onload = (evt) => {
-      uploadedFileBase64 = evt.target.result;
-      selectedVideoUrl = uploadedFileBase64;
-      if (previewVideo) previewVideo.src = selectedVideoUrl;
-      if (browseText) browseText.textContent = `Selected: ${file.name.slice(0, 24)}...`;
-      if (errorBox) errorBox.classList.add('hidden');
-    };
-    reader.readAsDataURL(file);
+    uploadedFile = file;
+    if (uploadedObjectUrl) URL.revokeObjectURL(uploadedObjectUrl);
+    uploadedObjectUrl = URL.createObjectURL(file);
+    selectedVideoUrl = uploadedObjectUrl;
+    if (previewVideo) previewVideo.src = selectedVideoUrl;
+    if (browseText) browseText.textContent = `Selected: ${file.name.slice(0, 24)}...`;
+    if (errorBox) errorBox.classList.add('hidden');
   });
 
   form?.addEventListener('submit', async (e) => {
@@ -251,15 +255,17 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
     }
 
     publishBtn.disabled = true;
-    publishBtn.textContent = 'Publishing reel...';
+    publishBtn.textContent = 'Uploading & publishing reel...';
 
     try {
       let finalVideoUrl = './uploads/diwali_sale_kurtis.mp4';
-      if (uploadedFileBase64) {
-        // Upload base64 file to server /api/upload
-        const upRes = await uploadMediaFile(uploadedFileName || 'video.mp4', uploadedFileBase64);
+      let posterUrl = avatar;
+      if (uploadedFile) {
+        // Upload file to server /api/upload (Cloudinary -> Supabase Storage -> local fallback)
+        const upRes = await uploadMediaFile(uploadedFile);
         if (upRes && upRes.url) {
           finalVideoUrl = upRes.url;
+          if (upRes.poster) posterUrl = upRes.poster;
         }
       }
 
@@ -269,15 +275,19 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
         handle,
         city,
         avatar,
-        poster: avatar,
+        poster: posterUrl,
         videoUrl: finalVideoUrl,
         caption,
-        tags: ['DiwaliSale', 'Kurtis', 'FestiveWear'],
+        tags: ['BoutiqueReel', 'MyMigo'],
         likesCount: 1,
       };
 
       const result = await uploadVideo(videoPayload);
       if (result && result.ok) {
+        if (uploadedObjectUrl) {
+          URL.revokeObjectURL(uploadedObjectUrl);
+          uploadedObjectUrl = null;
+        }
         closeModal();
         if (typeof onUploaded === 'function') onUploaded(result.video);
       } else {

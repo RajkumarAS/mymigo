@@ -18,10 +18,11 @@ import {
   addHighlightToStore,
   addProductToStore,
   addPostToStore,
+  addVideoToStore,
 } from '../data/storeProfileData.js';
 import { getCurrentUser, openAccountSwitcherBottomSheet } from '../components/AuthModal.js';
+import { openUploadVideoModal } from '../components/UploadVideoModal.js';
 import { isStoreLoved, toggleLovedStore } from '../services/lovedStoresService.js';
-import { isItemAffiliated, toggleAffiliatedItem } from '../services/affiliatedItemsService.js';
 import { uploadMediaFile } from '../services/profileService.js';
 import { escapeHtml } from '../utils/dom.js';
 
@@ -70,11 +71,8 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
     return;
   }
 
-  // Check login state: if user is logged in as seller or explicitly toggled
-  const currentUser = getCurrentUser();
-  let isSellerMode =
-    (currentUser && currentUser.activeRole === 'seller') ||
-    localStorage.getItem(`mymigo_seller_mode_${store.id}`) === 'true';
+  // Check login state: only authenticated sellers of this store can upload videos, posters, products, or highlights
+  let isSellerMode = false;
 
   // Component State
   let activeTab = 'products'; // 'products' | 'videos' | 'photos'
@@ -82,7 +80,16 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
   let isShopByOpen = false;
 
   const render = () => {
-    // Reload latest profile data including any added products, highlights, posts
+    const curUser = getCurrentUser();
+    isSellerMode = Boolean(
+      curUser &&
+        (curUser.activeRole === 'seller' || curUser.role === 'seller') &&
+        (!curUser.sellerAccount?.storeId ||
+          curUser.sellerAccount.storeId === store.id ||
+          curUser.sellerAccounts?.some((s) => s.storeId === store.id))
+    );
+
+    // Reload latest profile data including any added products, highlights, posts, videos
     const profileData = getStoreProfileData(store);
     const isLoved = isStoreLoved(store.id);
 
@@ -327,20 +334,26 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             </button>
           </div>
 
-          <!-- Story Highlights Row with "+" Add Button at First Position -->
+          <!-- Story Highlights Row (Sellers see "+" Add Button at First Position) -->
           <div class="flex items-center gap-3 sm:gap-5 pt-5 mt-4 border-t border-[#F0EDE5] overflow-x-auto no-scrollbar pb-1">
             
-            <!-- "+" Add Highlight Button (Always First) -->
-            <div class="flex flex-col items-center gap-1 shrink-0 cursor-pointer group" id="add-highlight-trigger-btn">
-              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-dashed border-[#004643] bg-[#004643]/5 group-hover:bg-[#004643]/15 flex items-center justify-center transition-all group-hover:scale-105 shadow-xs">
-                <svg class="w-6 h-6 text-[#004643]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
+            ${
+              isSellerMode
+                ? `
+              <!-- "+" Add Highlight Button (Seller Only) -->
+              <div class="flex flex-col items-center gap-1 shrink-0 cursor-pointer group" id="add-highlight-trigger-btn">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-dashed border-[#004643] bg-[#004643]/5 group-hover:bg-[#004643]/15 flex items-center justify-center transition-all group-hover:scale-105 shadow-xs">
+                  <svg class="w-6 h-6 text-[#004643]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </div>
+                <span class="text-[10px] sm:text-[11px] font-bold text-[#004643] group-hover:underline">
+                  + New
+                </span>
               </div>
-              <span class="text-[10px] sm:text-[11px] font-bold text-[#004643] group-hover:underline">
-                + New
-              </span>
-            </div>
+            `
+                : ''
+            }
 
             <!-- Highlights Items (Click opens fullscreen story viewer) -->
             ${profileData.highlights
@@ -458,18 +471,24 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                     </svg>
                   </button>
 
-                  <!-- "+ Add Product" Button -->
-                  <button
-                    type="button"
-                    id="store-add-product-btn"
-                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95 shrink-0"
-                    title="Add a New Product"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                    </svg>
-                    <span>Add Product</span>
-                  </button>
+                  ${
+                    isSellerMode
+                      ? `
+                    <!-- "+ Add Product" Button (Seller Only) -->
+                    <button
+                      type="button"
+                      id="store-add-product-btn"
+                      class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95 shrink-0"
+                      title="Add a New Product"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                      </svg>
+                      <span>Add Product</span>
+                    </button>
+                  `
+                      : ''
+                  }
                 </div>
 
                 <!-- Active category count badge -->
@@ -516,9 +535,8 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             <!-- 2 Products Per Grid Row -->
             <div class="grid grid-cols-2 gap-3 sm:gap-4.5">
               ${filteredProducts
-                .map((product) => {
-                  const isAffiliated = isItemAffiliated(product.id);
-                  return `
+                .map(
+                  (product) => `
                 <div class="product-card bg-white rounded-2xl border border-[#DCD6C9] overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group">
                   
                   <!-- Product Image (Click opens 6-Image Gallery) -->
@@ -582,7 +600,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                         <span>${escapeHtml(product.deliveryBadge || 'Next Day Delivery')}</span>
                       </div>
 
-                      <!-- Action Row: Buy Button (without arrow mark) & Affiliate Link Button (Icon Only, highlighted when clicked) -->
+                      <!-- Action Row: Buy Button -->
                       <div class="flex items-center gap-2">
                         <button
                           type="button"
@@ -591,30 +609,14 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                         >
                           <span>Buy</span>
                         </button>
-
-                        <button
-                          type="button"
-                          data-affiliate-product-btn="${escapeHtml(product.id)}"
-                          class="w-9 h-9 rounded-xl border transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 flex items-center justify-center ${
-                            isAffiliated
-                              ? 'bg-[#002624] border-[#001816] text-emerald-300 ring-2 ring-emerald-500/50 shadow-sm'
-                              : 'bg-[#F0EDE5] border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643] hover:bg-white'
-                          }"
-                          title="${isAffiliated ? 'Linked to Affiliate (tap to remove)' : 'Affiliate to profile'}"
-                          aria-label="${isAffiliated ? 'Linked to Affiliate' : 'Affiliate to profile'}"
-                        >
-                          <svg class="w-4 h-4 ${isAffiliated ? 'stroke-emerald-300' : 'stroke-current'}" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                          </svg>
-                        </button>
                       </div>
                     </div>
 
                   </div>
 
                 </div>
-              `;
-                })
+              `
+                )
                 .join('')}
             </div>
 
@@ -629,7 +631,32 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
         ${
           activeTab === 'videos'
             ? `
-          <div id="store-videos-view" class="animate-fade-in">
+          <div id="store-videos-view" class="animate-fade-in space-y-3">
+            <!-- Header bar with Seller-only "Upload Video" option -->
+            <div class="flex items-center justify-between bg-white rounded-2xl border border-[#DCD6C9] p-3 shadow-2xs">
+              <span class="text-xs font-bold text-[#141413]">
+                Reels & Videos (${profileData.videos.length})
+              </span>
+
+              ${
+                isSellerMode
+                  ? `
+                <button
+                  type="button"
+                  id="store-upload-reel-btn"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#004643] hover:bg-[#003634] active:scale-95 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  title="Upload Video Reel"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>Upload Video</span>
+                </button>
+              `
+                  : ''
+              }
+            </div>
+
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
               ${profileData.videos
                 .map(
@@ -696,23 +723,29 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             ? `
           <div id="store-photos-view" class="animate-fade-in space-y-3">
             
-            <!-- Header bar with "Create Poster" option -->
+            <!-- Header bar with Seller-only "Create Poster" option -->
             <div class="flex items-center justify-between bg-white rounded-2xl border border-[#DCD6C9] p-3 shadow-2xs">
               <span class="text-xs font-bold text-[#141413]">
                 Photos & Posters (${profileData.posts.length})
               </span>
               
-              <button
-                type="button"
-                id="store-create-poster-btn"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#004643] hover:bg-[#003634] active:scale-95 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
-                title="Upload Photo or Poster"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-                <span>Create Poster</span>
-              </button>
+              ${
+                isSellerMode
+                  ? `
+                <button
+                  type="button"
+                  id="store-create-poster-btn"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#004643] hover:bg-[#003634] active:scale-95 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  title="Upload Photo or Poster"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>Create Poster</span>
+                </button>
+              `
+                  : ''
+              }
             </div>
 
             <div class="grid grid-cols-3 gap-1 sm:gap-2.5">
@@ -846,10 +879,25 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
       });
     });
 
-    // Create Poster Button
+    // Create Poster Button (Seller Only)
     container.querySelector('#store-create-poster-btn')?.addEventListener('click', () => {
       openCreatePosterModal(profileData, (newPost) => {
         addPostToStore(store.id, newPost);
+        render();
+      });
+    });
+
+    // Upload Video Reel Button (Seller Only)
+    container.querySelector('#store-upload-reel-btn')?.addEventListener('click', () => {
+      openUploadVideoModal([storeInfo], (newVideo) => {
+        addVideoToStore(store.id, {
+          id: newVideo?.id || `vid-${Date.now()}`,
+          title: newVideo?.caption || 'Boutique Reel',
+          poster: newVideo?.poster || newVideo?.avatar || profileData.avatar,
+          videoUrl: newVideo?.videoUrl || './uploads/diwali_sale_kurtis.mp4',
+          duration: '0:30',
+          views: '1',
+        });
         render();
       });
     });
@@ -917,22 +965,6 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
         const prod = profileData.products.find((p) => p.id === prodId);
         if (prod) {
           openQuickBuyModal(prod, storeInfo);
-        }
-      });
-    });
-
-    // Affiliate Link Icon Click (Adds/removes product from Affiliated Items on Profile)
-    container.querySelectorAll('[data-affiliate-product-btn]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const prodId = btn.getAttribute('data-affiliate-product-btn');
-        const prod = profileData.products.find((p) => p.id === prodId);
-        if (prod) {
-          toggleAffiliatedItem(prod, {
-            id: store.id,
-            name: profileData.name,
-          });
-          render();
         }
       });
     });
@@ -1967,16 +1999,26 @@ function openCreatePosterModal(profileData, onSave) {
   const urlInput = modal.querySelector('#poster-img-url');
   const previewImg = modal.querySelector('#poster-preview-img');
 
-  fileInput?.addEventListener('change', () => {
+  fileInput?.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        currentPosterImg = reader.result;
+    if (!file) return;
+    try {
+      const res = await uploadMediaFile(file);
+      if (res && res.url) {
+        currentPosterImg = res.url;
         if (previewImg) previewImg.src = currentPosterImg;
-      };
-      reader.readAsDataURL(file);
+        if (urlInput) urlInput.value = currentPosterImg;
+        return;
+      }
+    } catch (err) {
+      // fallback to local preview
     }
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentPosterImg = reader.result;
+      if (previewImg) previewImg.src = currentPosterImg;
+    };
+    reader.readAsDataURL(file);
   });
 
   urlInput?.addEventListener('input', () => {

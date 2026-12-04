@@ -449,6 +449,11 @@ export function getStoreProfileData(store) {
     ? [...savedData.posts, ...posts.filter((dp) => !savedData.posts.some((sp) => sp.id === dp.id))]
     : posts;
 
+  // Merge videos: seller-uploaded reels come first, followed by default videos
+  const finalVideos = Array.isArray(savedData?.videos) && savedData.videos.length > 0
+    ? [...savedData.videos, ...videos.filter((dv) => !savedData.videos.some((sv) => sv.id === dv.id))]
+    : videos;
+
   return {
     handle,
     name: finalName,
@@ -469,7 +474,7 @@ export function getStoreProfileData(store) {
     highlights: finalHighlights,
     products: finalProducts,
     posts: finalPosts,
-    videos,
+    videos: finalVideos,
   };
 }
 
@@ -516,4 +521,11 @@ export function addPostToStore(storeId, post) {
   const currentPosts = Array.isArray(existing.posts) ? existing.posts : [];
   const updatedPosts = [post, ...currentPosts];
   return saveStoreCustomData(storeId, { posts: updatedPosts });
+}
+
+export function addVideoToStore(storeId, video) {
+  const existing = getStoreCustomData(storeId) || {};
+  const currentVideos = Array.isArray(existing.videos) ? existing.videos : [];
+  const updatedVideos = [video, ...currentVideos];
+  return saveStoreCustomData(storeId, { videos: updatedVideos });
 }

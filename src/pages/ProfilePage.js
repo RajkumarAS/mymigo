@@ -1,38 +1,16 @@
-// Profile Page — Exact match of user reference screenshot in MyMigo color theme (#F0EDE5 & #004643)
-// Features Loved Stores list, Affiliated Items, Shopper Profile Edit, and Seller Profile Creation.
+// Profile Page — Simple, Clean Shopper Profile in MyMigo color theme (#F0EDE5 & #004643)
+// Features Shopper Profile Info, Edit Profile, Loved Stores ("My Loves"), and Seller Account Creation / Switching.
 
 import { getProfileData } from '../data/profiles.js';
 import { getCurrentUser, loginUser, switchUserRole, openAccountSwitcherBottomSheet } from '../components/AuthModal.js';
 import { saveUser, saveSeller, uploadMediaFile } from '../services/profileService.js';
-import { fetchActiveStores } from '../services/storeService.js';
-import { openUploadVideoModal } from '../components/UploadVideoModal.js';
 import { getLovedStores, toggleLovedStore } from '../services/lovedStoresService.js';
-import { getAffiliatedItems, toggleAffiliatedItem } from '../services/affiliatedItemsService.js';
 import { escapeHtml } from '../utils/dom.js';
 
 export function renderProfilePage(container, navigate, query) {
   const profileId = query.get('id') || 'raajkumar';
   const rawProfile = getProfileData(profileId);
   let currentUser = getCurrentUser();
-
-  function getUserPosts(userId) {
-    if (!userId) return [];
-    try {
-      const raw = localStorage.getItem(`mymigo_user_posts_${userId}`);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch (e) {}
-    return [];
-  }
-
-  function saveUserPosts(userId, posts) {
-    if (!userId) return;
-    try {
-      localStorage.setItem(`mymigo_user_posts_${userId}`, JSON.stringify(posts));
-    } catch (e) {}
-  }
 
   function getComputedProfile() {
     currentUser = getCurrentUser();
@@ -47,9 +25,6 @@ export function renderProfilePage(container, navigate, query) {
           query.get('id') === currentUser.activeAccountId ||
           currentUser.shopperAccounts?.some((a) => a.id === query.get('id')))
     );
-
-    const currentUserId = currentUser?.id || currentUser?.handle;
-    const userPosts = isSelf && currentUserId ? getUserPosts(currentUserId) : (rawProfile.mediaPosts || []);
 
     return isSelf && currentUser
       ? {
@@ -71,23 +46,17 @@ export function renderProfilePage(container, navigate, query) {
             activeShopper?.preferences ||
             currentUser?.preferences ||
             rawProfile.shoppingInterest,
-          mediaPosts: userPosts,
         }
       : rawProfile;
   }
 
   let profile = getComputedProfile();
 
-  // Active section view: 'media', 'loved-stores', or 'affiliated-items'
-  let activeTab = query.get('tab') || 'media'; // 'media' | 'loved-stores' | 'affiliated-items'
-  let mediaSubTab = 'video'; // 'video' | 'photo'
-
   function render() {
     currentUser = getCurrentUser();
     profile = getComputedProfile();
-    // Dynamic refresh of loved stores and affiliated items from localStorage
+    // Dynamic refresh of loved stores from localStorage
     profile.lovedStores = getLovedStores();
-    profile.affiliatedItems = getAffiliatedItems();
 
     container.innerHTML = `
       <div class="max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-28 animate-fade-up relative">
@@ -248,40 +217,18 @@ export function renderProfilePage(container, navigate, query) {
             </div>
           </div>
 
-          <!-- Action Buttons Row: Edit Profile, Post Reel & Post Image -->
-          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#F0EDE5]">
+          <!-- Action Button: Edit Profile -->
+          <div class="pt-3 border-t border-[#F0EDE5]">
             <button
               id="edit-profile-btn"
               type="button"
-              class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#004643] text-white hover:bg-[#003634] active:scale-[0.98] transition-all font-bold text-xs shadow-xs cursor-pointer truncate"
+              class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#004643] text-white hover:bg-[#003634] active:scale-[0.98] transition-all font-bold text-xs shadow-xs cursor-pointer"
             >
               <svg class="w-3.5 h-3.5 fill-none stroke-current shrink-0" stroke-width="2.2" viewBox="0 0 24 24">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
                 <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
               </svg>
-              <span class="truncate">Edit</span>
-            </button>
-
-            <button
-              id="profile-post-reel-btn-top"
-              type="button"
-              class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-white border border-[#004643] text-[#004643] hover:bg-[#004643] hover:text-white active:scale-[0.98] transition-all font-bold text-xs shadow-xs cursor-pointer truncate"
-            >
-              <span class="text-xs">🎬</span>
-              <span class="truncate">Post Reel</span>
-            </button>
-
-            <button
-              id="profile-post-image-btn"
-              type="button"
-              class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-white border border-[#004643] text-[#004643] hover:bg-[#004643] hover:text-white active:scale-[0.98] transition-all font-bold text-xs shadow-xs cursor-pointer truncate"
-            >
-              <svg class="w-3.5 h-3.5 fill-none stroke-current shrink-0" stroke-width="2.2" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="truncate">Post Image</span>
+              <span>Edit Profile</span>
             </button>
           </div>
         </div>
@@ -290,12 +237,12 @@ export function renderProfilePage(container, navigate, query) {
         ${
           currentUser && currentUser.hasSellerAccount
             ? `
-          <div class="mb-5 max-w-md mx-auto p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 flex items-center justify-between gap-3 shadow-2xs">
+          <div class="mb-5 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 flex items-center justify-between gap-3 shadow-2xs">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base shrink-0">🏪</span>
               <div class="min-w-0">
                 <p class="text-xs font-bold text-amber-950 truncate">${escapeHtml(currentUser.sellerAccount?.storeName || 'Store Profile')}</p>
-                <p class="text-[11px] text-amber-800 truncate">Seller Account Ready</p>
+                <p class="text-[11px] text-amber-800 truncate">Seller Account Ready • Upload videos & posters</p>
               </div>
             </div>
             <button
@@ -308,85 +255,27 @@ export function renderProfilePage(container, navigate, query) {
           </div>
         `
             : `
-          <div class="mb-5 max-w-md mx-auto p-3.5 rounded-2xl bg-white/90 border border-[#DCD6C9] flex items-center justify-between gap-3 shadow-2xs">
+          <div class="mb-5 p-3.5 rounded-2xl bg-white/90 border border-[#DCD6C9] flex items-center justify-between gap-3 shadow-2xs">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-8 h-8 rounded-xl bg-[#004643]/10 text-[#004643] flex items-center justify-center text-base shrink-0">🏪</span>
               <div class="min-w-0">
                 <p class="text-xs font-bold text-[#141413] truncate">Own a boutique store or brand?</p>
-                <p class="text-[11px] text-[#57534E] truncate">List your store & upload reels</p>
+                <p class="text-[11px] text-[#57534E] truncate">List your store to upload videos & posters</p>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                id="profile-post-reel-btn"
-                class="px-2.5 py-1.5 rounded-xl bg-white border border-[#DCD6C9] text-[#004643] hover:bg-[#004643] hover:text-white text-[11px] font-bold active:scale-95 transition-all shadow-2xs shrink-0 cursor-pointer flex items-center gap-1"
-              >
-                <span>🎬</span>
-                <span>Post Reel</span>
-              </button>
-              <button
-                type="button"
-                id="create-seller-profile-btn"
-                class="px-3 py-1.5 rounded-xl bg-[#004643] text-white text-[11px] font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
-              >
-                List Store &rarr;
-              </button>
-            </div>
+            <button
+              type="button"
+              id="create-seller-profile-btn"
+              class="px-3.5 py-1.5 rounded-xl bg-[#004643] text-white text-[11px] font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
+            >
+              List Store &rarr;
+            </button>
           </div>
         `
         }
 
-        <!-- Simple Compact Pills: My Loves & Affiliated Items (like Edit Profile) -->
-        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-6 max-w-md mx-auto">
-          
-          <!-- Pill 1: My Loves -->
-          <button
-            id="loved-stores-card-btn"
-            type="button"
-            class="w-full flex items-center justify-between py-2.5 px-3.5 sm:px-4 rounded-2xl border transition-all text-xs sm:text-sm font-semibold active:scale-[0.98] shadow-xs cursor-pointer ${
-              activeTab === 'loved-stores'
-                ? 'bg-[#004643] text-white border-[#004643] shadow-xs ring-2 ring-[#004643]/20'
-                : 'bg-white/90 text-[#141413] border-[#DCD6C9] hover:border-[#004643] hover:bg-white'
-            }"
-          >
-            <div class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 shrink-0 ${activeTab === 'loved-stores' ? 'text-white' : 'text-[#004643]'}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path>
-              </svg>
-              <span class="truncate">My Loves</span>
-            </div>
-            <svg class="w-3.5 h-3.5 opacity-60 shrink-0 ml-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-
-          <!-- Pill 2: Affiliated Items -->
-          <button
-            id="affiliated-items-card-btn"
-            type="button"
-            class="w-full flex items-center justify-between py-2.5 px-3.5 sm:px-4 rounded-2xl border transition-all text-xs sm:text-sm font-semibold active:scale-[0.98] shadow-xs cursor-pointer ${
-              activeTab === 'affiliated-items'
-                ? 'bg-[#004643] text-white border-[#004643] shadow-xs ring-2 ring-[#004643]/20'
-                : 'bg-white/90 text-[#141413] border-[#DCD6C9] hover:border-[#004643] hover:bg-white'
-            }"
-          >
-            <div class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 shrink-0 ${activeTab === 'affiliated-items' ? 'text-white' : 'text-[#004643]'}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"></path>
-                <line x1="7" y1="7" x2="7.01" y2="7"></line>
-              </svg>
-              <span class="truncate">Affiliated Items</span>
-            </div>
-            <svg class="w-3.5 h-3.5 opacity-60 shrink-0 ml-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-
-        </div>
-
-        <!-- Section Content Based on Active View -->
-        ${renderActiveSection()}
+        <!-- Simple My Loves Section -->
+        ${renderLovedStoresSection()}
 
       </div>
     `;
@@ -394,468 +283,101 @@ export function renderProfilePage(container, navigate, query) {
     attachEventListeners();
   }
 
-  function renderActiveSection() {
-    if (activeTab === 'loved-stores') {
-      const storesCount = (profile.lovedStores || []).length;
-      return `
-        <!-- My Loves Section View -->
-        <div class="animate-fade-in">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h2 class="text-lg font-bold text-[#141413]">My Loves by ${escapeHtml(profile.name)}</h2>
-              <p class="text-xs text-[#78716C]">Personal verified recommendations across Indian cities (${storesCount})</p>
-            </div>
-            <button
-              id="back-to-media-btn"
-              type="button"
-              class="text-xs font-semibold text-[#004643] hover:underline"
-            >
-              View Reels & Grid &rarr;
-            </button>
-          </div>
-
-          ${
-            storesCount === 0
-              ? `
-            <div class="p-8 text-center bg-white rounded-2xl border border-[#DCD6C9] shadow-2xs">
-              <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-xl shadow-2xs">
-                ❤️
-              </div>
-              <h3 class="font-bold text-[#141413] text-sm mb-1">No Loves Yet</h3>
-              <p class="text-xs text-[#78716C] max-w-sm mx-auto mb-4 leading-relaxed">
-                Browse our directory of verified boutiques and tap the Love button to save your favorites here for instant access.
-              </p>
-              <button
-                type="button"
-                id="profile-empty-loved-stores-btn"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs cursor-pointer"
-              >
-                <span>Explore Stores</span>
-                <span>&rarr;</span>
-              </button>
-            </div>
-          `
-              : `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              ${profile.lovedStores
-                .map(
-                  (store) => `
-                <div class="bg-white rounded-2xl border border-[#DCD6C9] overflow-hidden shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow relative group">
-                  <div>
-                    <div class="relative h-36 bg-stone-200 overflow-hidden">
-                      <img src="${store.image}" alt="${escapeHtml(store.name)}" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300" />
-                      
-                      <!-- City Pill Badge Top-Right -->
-                      <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold">
-                        ${escapeHtml(store.city)}
-                      </span>
-
-                      <!-- Loved Heart Pill Top-Left (Click to Remove/Unlove) -->
-                      <button
-                        type="button"
-                        data-remove-loved-store="${escapeHtml(store.id)}"
-                        class="absolute top-2.5 left-2.5 px-2 py-1 rounded-full bg-white/95 backdrop-blur-md text-rose-600 border border-rose-200 shadow-sm flex items-center gap-1 text-[10px] font-bold cursor-pointer hover:bg-rose-50 active:scale-95 transition-all"
-                        title="Remove from My Loves"
-                        aria-label="Remove ${escapeHtml(store.name)} from My Loves"
-                      >
-                        <svg class="w-3.5 h-3.5 fill-rose-500 text-rose-500" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                        <span>Loved</span>
-                      </button>
-                    </div>
-
-                    <div class="p-3.5">
-                      <div class="flex items-center gap-1.5">
-                        <h3 class="font-bold text-[#141413] text-sm">${escapeHtml(store.name)}</h3>
-                        <span class="w-3.5 h-3.5 rounded-full bg-[#004643] text-white flex items-center justify-center text-[8px] font-bold">✓</span>
-                      </div>
-                      <p class="text-[11px] font-medium text-[#78716C] mt-0.5">${escapeHtml(store.category)}</p>
-                      <p class="text-xs text-[#57534E] mt-2 italic bg-[#F0EDE5]/60 p-2 rounded-xl border border-[#DCD6C9]/40 leading-snug">
-                        "${escapeHtml(store.note)}"
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="p-3.5 pt-0 flex items-center gap-2">
-                    <!-- Instagram Link Button (Opens Store's Particular Page) -->
-                    <a
-                      href="${escapeHtml(store.instagram_url || 'https://www.instagram.com/')}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Open ${escapeHtml(store.name)} on Instagram"
-                      aria-label="Open ${escapeHtml(store.name)} on Instagram"
-                      class="w-9 h-9 rounded-xl border border-[#DCD6C9] bg-white text-[#141413] hover:text-[#004643] hover:border-[#004643] hover:bg-[#F0EDE5] flex items-center justify-center transition-colors shrink-0 shadow-xs"
-                    >
-                      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                      </svg>
-                    </a>
-
-                    <!-- Explore Store Button -->
-                    <a
-                      href="#/store/${encodeURIComponent(store.id)}"
-                      data-nav="/store/${encodeURIComponent(store.id)}"
-                      class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#004643] text-white text-xs font-semibold hover:bg-[#003634] transition-colors shadow-xs"
-                    >
-                      <span>Explore Store</span>
-                      <svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                    </a>
-                  </div>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          `
-          }
-        </div>
-      `;
-    }
-
-    if (activeTab === 'affiliated-items') {
-      const itemsCount = (profile.affiliatedItems || []).length;
-      return `
-        <!-- Affiliated Items View with Prices -->
-        <div class="animate-fade-in">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h2 class="text-lg font-bold text-[#141413]">Affiliated Products & Curations</h2>
-              <p class="text-xs text-[#78716C]">Items recommended by ${escapeHtml(profile.name)} with member pricing (${itemsCount})</p>
-            </div>
-            <button
-              id="back-to-media-btn"
-              type="button"
-              class="text-xs font-semibold text-[#004643] hover:underline"
-            >
-              View Reels & Grid &rarr;
-            </button>
-          </div>
-
-          ${
-            itemsCount === 0
-              ? `
-            <div class="p-8 text-center bg-white rounded-2xl border border-[#DCD6C9] shadow-2xs">
-              <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shadow-2xs">
-                🔗
-              </div>
-              <h3 class="font-bold text-[#141413] text-sm mb-1">No Affiliated Items Yet</h3>
-              <p class="text-xs text-[#78716C] max-w-sm mx-auto mb-4 leading-relaxed">
-                Browse products in stores and tap the link icon (🔗) to add curated items to your profile recommendations.
-              </p>
-              <button
-                type="button"
-                id="profile-empty-affiliated-items-btn"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs cursor-pointer"
-              >
-                <span>Explore Stores</span>
-                <span>&rarr;</span>
-              </button>
-            </div>
-          `
-              : `
-            <!-- 2-Column Product Grid (Matching Attached Store Product Screenshot) -->
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
-              ${profile.affiliatedItems
-                .map((item) => {
-                  const offerPrice = item.price || '₹1,450';
-                  let originalPrice = item.originalPrice;
-                  if (!originalPrice) {
-                    const num = item.priceNumber || parseInt(String(offerPrice).replace(/[^0-9]/g, '')) || 1450;
-                    originalPrice = `₹${Math.round((num * 1.38) / 50) * 50}`;
-                  }
-                  const discount = item.discount || '31% OFF';
-                  const deliveryBadge = item.deliveryBadge || 'Next Day Delivery';
-                  const storeName = item.store || 'Kalyani Cotton';
-                  const category = item.category || 'Collection';
-
-                  return `
-                <div class="bg-white rounded-2xl border border-[#DCD6C9] overflow-hidden shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow group relative">
-                  <div>
-                    <!-- Image with Discount Badge & Photo indicator (Matching store product grid screenshot) -->
-                    <div class="relative aspect-[4/5] bg-[#F8F6F0] overflow-hidden">
-                      <img
-                        src="${escapeHtml(item.image)}"
-                        alt="${escapeHtml(item.title || item.name)}"
-                        class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                        loading="lazy"
-                      />
-
-                      <!-- Discount Badge (Top-left, matching attached screenshot) -->
-                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider shadow-xs">
-                        ${escapeHtml(discount)}
-                      </span>
-
-                      <!-- Store tag pill (Bottom-left) -->
-                      <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-xs text-white text-[9px] font-semibold truncate max-w-[110px]">
-                        ${escapeHtml(storeName)}
-                      </span>
-
-                      <!-- Photo indicator (Bottom-right, matching attached screenshot) -->
-                      <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold flex items-center gap-1 shadow-xs pointer-events-none">
-                        <svg class="w-3 h-3 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        <span>6 photos</span>
-                      </span>
-                    </div>
-
-                    <!-- Product Info -->
-                    <div class="p-2.5 sm:p-3.5">
-                      <!-- Category Pill (Matching attached screenshot) -->
-                      <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#004643]/10 text-[#004643] mb-1">
-                        ${escapeHtml(category)}
-                      </span>
-
-                      <h3 class="text-xs sm:text-sm font-bold text-[#141413] leading-snug line-clamp-2">
-                        ${escapeHtml(item.title || item.name)}
-                      </h3>
-
-                      <div class="mt-2 pt-1.5 border-t border-[#F0EDE5]">
-                        <!-- Price Row: Offer Price + Original Price with Strikethrough -->
-                        <div class="flex items-baseline gap-1.5 mb-1">
-                          <span class="text-sm sm:text-base font-black text-[#004643]">
-                            ${escapeHtml(offerPrice)}
-                          </span>
-                          <span class="text-[11px] text-[#78716C] line-through">
-                            ${escapeHtml(originalPrice)}
-                          </span>
-                        </div>
-
-                        <!-- Next Day Delivery Pill -->
-                        <div class="flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 w-fit">
-                          <span>⚡</span>
-                          <span>${escapeHtml(deliveryBadge)}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Action Row: Buy Button + Unlink Affiliate Button at bottom -->
-                  <div class="p-2.5 sm:p-3.5 pt-0">
-                    <div class="flex items-center gap-1.5 pt-2 border-t border-[#F0EDE5]">
-                      <a
-                        href="https://api.whatsapp.com/send?text=${encodeURIComponent(
-                          `Hi! I saw the "${item.title || item.name}" (${offerPrice}) on ${profile.name}'s MyMigo profile. Can you help me order/check availability?`
-                        )}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex-1 py-2 px-2 rounded-xl bg-[#004643] hover:bg-[#003634] active:scale-95 text-white font-extrabold text-xs transition-all shadow-xs flex items-center justify-center cursor-pointer truncate"
-                      >
-                        <span>Buy</span>
-                      </a>
-
-                      <!-- Bottom Unlink Affiliate Button -->
-                      <button
-                        type="button"
-                        data-remove-affiliated-item="${escapeHtml(item.id)}"
-                        class="py-2 px-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 active:scale-95 text-xs font-bold transition-all cursor-pointer shadow-2xs shrink-0 flex items-center gap-1"
-                        title="Unlink Affiliate"
-                        aria-label="Unlink Affiliate"
-                      >
-                        <svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2.2" viewBox="0 0 24 24">
-                          <line x1="18" y1="6" x2="6" y2="18"></line>
-                          <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                        <span class="text-[10px] hidden xs:inline">Unlink</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              `;
-                })
-                .join('')}
-            </div>
-          `
-          }
-        </div>
-      `;
-    }
-
-    // Default: Media Tabs (Video / Photo) + Filtered Content with Empty States
-    const allPosts = Array.isArray(profile.mediaPosts) ? profile.mediaPosts : [];
-    const videoPosts = allPosts.filter((p) => p.type === 'video');
-    const photoPosts = allPosts.filter((p) => p.type === 'photo');
-
+  function renderLovedStoresSection() {
+    const storesCount = (profile.lovedStores || []).length;
     return `
-      <!-- Media Tabs -->
-      <div class="border-b border-[#DCD6C9] mb-4">
-        <div class="grid grid-cols-2">
-          
-          <!-- Video Tab -->
-          <button
-            id="media-subtab-video"
-            type="button"
-            aria-label="Video Reels"
-            class="py-3 flex items-center justify-center transition-colors relative cursor-pointer ${
-              mediaSubTab === 'video'
-                ? 'text-[#004643]'
-                : 'text-[#78716C] hover:text-[#141413]'
-            }"
-          >
-            <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="2" y="4" width="20" height="16" rx="4"></rect>
-              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon>
-            </svg>
-            ${
-              mediaSubTab === 'video'
-                ? '<span class="absolute bottom-0 inset-x-12 h-0.5 bg-[#004643] rounded-full"></span>'
-                : ''
-            }
-          </button>
-
-          <!-- Photo Tab -->
-          <button
-            id="media-subtab-photo"
-            type="button"
-            aria-label="Photos"
-            class="py-3 flex items-center justify-center transition-colors relative cursor-pointer ${
-              mediaSubTab === 'photo'
-                ? 'text-[#004643]'
-                : 'text-[#78716C] hover:text-[#141413]'
-            }"
-          >
-            <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            ${
-              mediaSubTab === 'photo'
-                ? '<span class="absolute bottom-0 inset-x-12 h-0.5 bg-[#004643] rounded-full"></span>'
-                : ''
-            }
-          </button>
-
+      <div class="animate-fade-in">
+        <div class="flex items-center justify-between mb-3.5">
+          <div>
+            <h2 id="loved-stores-card-btn" class="text-base sm:text-lg font-bold text-[#141413] flex items-center gap-1.5">
+              <span>❤️</span>
+              <span>My Loves</span>
+            </h2>
+            <p class="text-xs text-[#78716C]">My Loves by ${escapeHtml(profile.name)} (${storesCount})</p>
+          </div>
         </div>
-      </div>
 
-      <!-- Media Content Section with Empty States -->
-      ${renderMediaContent(videoPosts, photoPosts)}
-    `;
-  }
-
-  function renderMediaContent(videoPosts, photoPosts) {
-    if (mediaSubTab === 'video') {
-      if (videoPosts.length === 0) {
-        return `
-          <div class="py-12 px-4 text-center bg-white rounded-3xl border border-[#DCD6C9] shadow-2xs max-w-md mx-auto animate-fade-in">
-            <div class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-[#004643]/10 text-[#004643] flex items-center justify-center text-2xl shadow-2xs">
-              🎬
+        ${
+          storesCount === 0
+            ? `
+          <div class="p-8 text-center bg-white rounded-3xl border border-[#DCD6C9] shadow-2xs">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-xl shadow-2xs">
+              ❤️
             </div>
-            <h3 class="font-bold text-[#141413] text-sm sm:text-base mb-1">No reels posted yet</h3>
-            <p class="text-xs text-[#78716C] max-w-xs mx-auto mb-5 leading-relaxed">
-              Share your boutique discoveries, styling tips, or shopping hauls with the community.
+            <h3 class="font-bold text-[#141413] text-sm mb-1">No Loves Yet</h3>
+            <p class="text-xs text-[#78716C] max-w-sm mx-auto mb-4 leading-relaxed">
+              Browse verified boutiques and tap Love to save your favorite stores here.
             </p>
             <button
               type="button"
-              id="profile-empty-post-reel-btn"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs cursor-pointer"
+              id="profile-empty-loved-stores-btn"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs cursor-pointer"
             >
-              <span>🎬</span>
-              <span>Post Reel</span>
+              <span>Explore Stores</span>
+              <span>&rarr;</span>
             </button>
           </div>
-        `;
-      }
+        `
+            : `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${profile.lovedStores
+              .map(
+                (store) => `
+              <div class="bg-white rounded-2xl border border-[#DCD6C9] overflow-hidden shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow relative group">
+                <div>
+                  <div class="relative h-36 bg-stone-200 overflow-hidden">
+                    <img src="${store.image}" alt="${escapeHtml(store.name)}" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300" />
+                    
+                    <!-- City Pill Badge Top-Right -->
+                    <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold">
+                      ${escapeHtml(store.city)}
+                    </span>
 
-      return `
-        <div class="grid grid-cols-2 gap-3 sm:gap-4 animate-fade-in">
-          ${videoPosts
-            .map(
-              (post) => `
-            <div
-              data-video-post-id="${escapeHtml(post.id)}"
-              class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-200 border border-[#DCD6C9] shadow-xs group cursor-pointer"
-            >
-              <img
-                src="${escapeHtml(post.thumb || post.poster || post.videoUrl)}"
-                alt="${escapeHtml(post.caption || 'Reel')}"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-              
-              <!-- Play Button Badge in Top-Right -->
-              <div class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-black/50 backdrop-blur-xs flex items-center justify-center text-white shadow-xs">
-                <svg class="w-3 h-3 fill-current ml-0.5" viewBox="0 0 24 24">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
+                    <!-- Loved Heart Pill Top-Left (Click to Remove/Unlove) -->
+                    <button
+                      type="button"
+                      data-remove-loved-store="${escapeHtml(store.id)}"
+                      class="absolute top-2.5 left-2.5 px-2 py-1 rounded-full bg-white/95 backdrop-blur-md text-rose-600 border border-rose-200 shadow-sm flex items-center gap-1 text-[10px] font-bold cursor-pointer hover:bg-rose-50 active:scale-95 transition-all"
+                      title="Remove from My Loves"
+                      aria-label="Remove ${escapeHtml(store.name)} from My Loves"
+                    >
+                      <svg class="w-3.5 h-3.5 fill-rose-500 text-rose-500" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                      <span>Loved</span>
+                    </button>
+                  </div>
+
+                  <div class="p-3.5">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="font-bold text-[#141413] text-sm">${escapeHtml(store.name)}</h3>
+                      <span class="w-3.5 h-3.5 rounded-full bg-[#004643] text-white flex items-center justify-center text-[8px] font-bold">✓</span>
+                    </div>
+                    <p class="text-[11px] font-medium text-[#78716C] mt-0.5">${escapeHtml(store.category)}</p>
+                    <p class="text-xs text-[#57534E] mt-2 italic bg-[#F0EDE5]/60 p-2 rounded-xl border border-[#DCD6C9]/40 leading-snug">
+                      "${escapeHtml(store.note)}"
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 pt-0 flex items-center gap-2">
+                  <!-- Explore Store Button -->
+                  <a
+                    href="#/store/${encodeURIComponent(store.id)}"
+                    data-nav="/store/${encodeURIComponent(store.id)}"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#004643] text-white text-xs font-semibold hover:bg-[#003634] transition-colors shadow-xs"
+                  >
+                    <span>Explore Store</span>
+                    <svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </a>
+                </div>
               </div>
-
-              <!-- Gradient overlay with subtle caption -->
-              <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
-                <p class="text-[11px] text-white font-medium line-clamp-1">
-                  ${escapeHtml(post.caption || 'Reel')}
-                </p>
-              </div>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-      `;
-    }
-
-    // Photo SubTab
-    if (photoPosts.length === 0) {
-      return `
-        <div class="py-12 px-4 text-center bg-white rounded-3xl border border-[#DCD6C9] shadow-2xs max-w-md mx-auto animate-fade-in">
-          <div class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl shadow-2xs">
-            📸
-          </div>
-          <h3 class="font-bold text-[#141413] text-sm sm:text-base mb-1">No photos posted yet</h3>
-          <p class="text-xs text-[#78716C] max-w-xs mx-auto mb-5 leading-relaxed">
-            Upload photos of your favorite outfits, boutique visits, and styles.
-          </p>
-          <button
-            type="button"
-            id="profile-empty-post-image-btn"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs cursor-pointer"
-          >
-            <span>📸</span>
-            <span>Post Image</span>
-          </button>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 animate-fade-in">
-        ${photoPosts
-          .map(
-            (post) => `
-          <div
-            data-photo-post-id="${escapeHtml(post.id)}"
-            class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-200 border border-[#DCD6C9] shadow-xs group cursor-pointer"
-          >
-            <img
-              src="${escapeHtml(post.thumb || post.image || '')}"
-              alt="${escapeHtml(post.caption || 'Photo')}"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              loading="lazy"
-            />
-            
-            <!-- Camera Icon Top-Right (No play button on photos) -->
-            <div class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-black/40 backdrop-blur-xs flex items-center justify-center text-white/90 shadow-xs pointer-events-none">
-              <svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-            </div>
-
-            <!-- Gradient overlay with subtle caption -->
-            <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
-              <p class="text-[11px] text-white font-medium line-clamp-1">
-                ${escapeHtml(post.caption || 'Photo')}
-              </p>
-            </div>
+            `
+              )
+              .join('')}
           </div>
         `
-          )
-          .join('')}
+        }
       </div>
     `;
   }
@@ -882,7 +404,7 @@ export function renderProfilePage(container, navigate, query) {
         try {
           await navigator.share({
             title: `${profile.name} on MyMigo`,
-            text: `Check out ${profile.name}'s loved stores and affiliated finds on MyMigo!`,
+            text: `Check out ${profile.name}'s profile on MyMigo!`,
             url: shareUrl,
           });
           return;
@@ -928,119 +450,6 @@ export function renderProfilePage(container, navigate, query) {
       openCreateSellerModal();
     });
 
-    // Handle newly uploaded Reel
-    const handleOnReelUploaded = (newVideo) => {
-      currentUser = getCurrentUser();
-      const userId = currentUser?.id || currentUser?.handle || 'raajkumar';
-      const reelPost = {
-        id: newVideo?.id || `reel-${Date.now()}`,
-        type: 'video',
-        thumb: newVideo?.poster || newVideo?.avatar || newVideo?.videoUrl || './uploads/diwali_sale_kurtis.mp4',
-        videoUrl: newVideo?.videoUrl || './uploads/diwali_sale_kurtis.mp4',
-        caption: newVideo?.caption || 'New boutique reel',
-        timestamp: Date.now(),
-      };
-      const currentPosts = getUserPosts(userId);
-      currentPosts.unshift(reelPost);
-      saveUserPosts(userId, currentPosts);
-      profile = getComputedProfile();
-      mediaSubTab = 'video';
-      activeTab = 'media';
-      render();
-      showProfileToast('🎬 Reel published to Finds & your profile!', true);
-    };
-
-    // Post Video Reel Handlers (Available in Customer & Seller Profile)
-    const handleOpenPostReel = async () => {
-      try {
-        const stores = await fetchActiveStores();
-        openUploadVideoModal(stores || [], (newVideo) => {
-          handleOnReelUploaded(newVideo);
-        });
-      } catch (err) {
-        console.error('Error fetching stores for reel upload:', err);
-        openUploadVideoModal([], (newVideo) => {
-          handleOnReelUploaded(newVideo);
-        });
-      }
-    };
-
-    container.querySelector('#profile-post-reel-btn')?.addEventListener('click', handleOpenPostReel);
-    container.querySelector('#profile-post-reel-btn-top')?.addEventListener('click', handleOpenPostReel);
-    container.querySelector('#profile-empty-post-reel-btn')?.addEventListener('click', handleOpenPostReel);
-
-    // Handle newly posted Image
-    const handleOnImageUploaded = (newPost) => {
-      currentUser = getCurrentUser();
-      const userId = currentUser?.id || currentUser?.handle || 'raajkumar';
-      const currentPosts = getUserPosts(userId);
-      currentPosts.unshift(newPost);
-      saveUserPosts(userId, currentPosts);
-      profile = getComputedProfile();
-      mediaSubTab = 'photo';
-      activeTab = 'media';
-      render();
-      showProfileToast('📸 Photo published to profile!', true);
-    };
-
-    // Post Image Handlers
-    const handleOpenPostImage = () => {
-      openUploadImageModal((newPost) => {
-        handleOnImageUploaded(newPost);
-      });
-    };
-
-    container.querySelector('#profile-post-image-btn')?.addEventListener('click', handleOpenPostImage);
-    container.querySelector('#profile-empty-post-image-btn')?.addEventListener('click', handleOpenPostImage);
-
-    // Video Post Item Click -> navigate to reel in Finds
-    container.querySelectorAll('[data-video-post-id]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const vidId = el.getAttribute('data-video-post-id');
-        navigate(`/finds?video=${encodeURIComponent(vidId)}`);
-      });
-    });
-
-    // Photo Post Item Click -> open photo modal popup
-    container.querySelectorAll('[data-photo-post-id]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const photoId = el.getAttribute('data-photo-post-id');
-        const found = (profile.mediaPosts || []).find((p) => p.id === photoId);
-        if (found) {
-          openPhotoModal(found);
-        }
-      });
-    });
-
-    // Loved Stores Card Toggle
-    container.querySelector('#loved-stores-card-btn')?.addEventListener('click', () => {
-      activeTab = activeTab === 'loved-stores' ? 'media' : 'loved-stores';
-      render();
-    });
-
-    // Affiliated Items Card Toggle
-    container.querySelector('#affiliated-items-card-btn')?.addEventListener('click', () => {
-      activeTab = activeTab === 'affiliated-items' ? 'media' : 'affiliated-items';
-      render();
-    });
-
-    // Back to Media Grid Button
-    container.querySelector('#back-to-media-btn')?.addEventListener('click', () => {
-      activeTab = 'media';
-      render();
-    });
-
-    // Subtabs: Video / Photo
-    container.querySelector('#media-subtab-video')?.addEventListener('click', () => {
-      mediaSubTab = 'video';
-      render();
-    });
-
-    container.querySelector('#media-subtab-photo')?.addEventListener('click', () => {
-      mediaSubTab = 'photo';
-      render();
-    });
-
     // Loved Stores Remove / Unlove Button
     container.querySelectorAll('[data-remove-loved-store]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -1058,24 +467,7 @@ export function renderProfilePage(container, navigate, query) {
       navigate('/stores');
     });
 
-    // Affiliated Items Remove / Unlink Button
-    container.querySelectorAll('[data-remove-affiliated-item]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const itemId = btn.getAttribute('data-remove-affiliated-item');
-        const found = profile.affiliatedItems.find((s) => s.id === itemId);
-        toggleAffiliatedItem(found || { id: itemId });
-        profile.affiliatedItems = getAffiliatedItems();
-        render();
-      });
-    });
-
-    // Empty Affiliated Items CTA Button
-    container.querySelector('#profile-empty-affiliated-items-btn')?.addEventListener('click', () => {
-      navigate('/stores');
-    });
-
-    // Navigation links in loved stores or affiliated items
+    // Navigation links in loved stores
     container.querySelectorAll('[data-nav]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1100,175 +492,6 @@ export function renderProfilePage(container, navigate, query) {
     `;
     document.body.appendChild(toast);
     setTimeout(() => toast.remove(), 4000);
-  }
-
-  function openUploadImageModal(onSuccess) {
-    const existing = document.getElementById('profile-post-image-modal');
-    if (existing) existing.remove();
-
-    const modal = document.createElement('div');
-    modal.id = 'profile-post-image-modal';
-    modal.className =
-      'fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-fade-in';
-
-    let currentImageUrl =
-      'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80';
-
-    modal.innerHTML = `
-      <div class="relative w-full max-w-sm bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-[#DCD6C9] animate-fade-up max-h-[90vh] overflow-y-auto box-border">
-        <button
-          type="button"
-          id="post-image-close-btn"
-          class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] flex items-center justify-center transition-colors text-lg font-bold cursor-pointer"
-        >
-          &times;
-        </button>
-
-        <div class="mb-4">
-          <h3 class="text-base font-extrabold text-[#141413]">Post a Photo</h3>
-          <p class="text-xs text-[#78716C] mt-0.5">Share shopping finds, curated outfits, or style inspo to your profile.</p>
-        </div>
-
-        <form id="profile-post-image-form" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-bold text-[#141413] mb-1.5">Photo Preview *</label>
-            <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[#DCD6C9] bg-[#F8F6F0] mb-2 flex items-center justify-center shadow-xs">
-              <img id="post-image-preview" src="${escapeHtml(currentImageUrl)}" alt="Preview" class="w-full h-full object-cover" />
-            </div>
-
-            <div class="flex items-center gap-2">
-              <input
-                type="text"
-                id="post-image-url-input"
-                placeholder="Paste image URL"
-                value="${escapeHtml(currentImageUrl)}"
-                class="flex-1 px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#004643] outline-none"
-              />
-              <label class="px-3 py-1.5 rounded-xl bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] text-xs font-bold cursor-pointer border border-[#DCD6C9] shrink-0">
-                <span>Upload</span>
-                <input type="file" id="post-image-file-input" accept="image/*" class="hidden" />
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-[#141413] mb-1">Caption</label>
-            <textarea
-              id="post-image-caption"
-              rows="2"
-              placeholder="Write a caption for your style find..."
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#004643] outline-none resize-none"
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full py-2.5 rounded-xl bg-[#004643] hover:bg-[#003634] active:scale-97 text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-          >
-            Publish Photo
-          </button>
-        </form>
-      </div>
-    `;
-
-    const closeImageModal = () => modal.remove();
-
-    modal.querySelector('#post-image-close-btn')?.addEventListener('click', closeImageModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeImageModal();
-    });
-
-    const urlInput = modal.querySelector('#post-image-url-input');
-    const previewImg = modal.querySelector('#post-image-preview');
-    urlInput?.addEventListener('input', () => {
-      if (urlInput.value.trim()) {
-        currentImageUrl = urlInput.value.trim();
-        previewImg.src = currentImageUrl;
-      }
-    });
-
-    modal.querySelector('#post-image-file-input')?.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (file) {
-        try {
-          const res = await uploadMediaFile(file);
-          if (res?.url) {
-            currentImageUrl = res.url;
-            previewImg.src = currentImageUrl;
-            urlInput.value = currentImageUrl;
-          }
-        } catch (err) {
-          const localUrl = URL.createObjectURL(file);
-          currentImageUrl = localUrl;
-          previewImg.src = currentImageUrl;
-          urlInput.value = currentImageUrl;
-        }
-      }
-    });
-
-    modal.querySelector('#profile-post-image-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const caption = modal.querySelector('#post-image-caption')?.value.trim() || 'Curated fashion find';
-      const newPost = {
-        id: `post-img-${Date.now()}`,
-        type: 'photo',
-        thumb: currentImageUrl,
-        caption: caption,
-        timestamp: Date.now(),
-      };
-      closeImageModal();
-      if (typeof onSuccess === 'function') {
-        onSuccess(newPost);
-      } else {
-        if (!Array.isArray(profile.mediaPosts)) profile.mediaPosts = [];
-        profile.mediaPosts.unshift(newPost);
-        showProfileToast('Photo published to profile!', true);
-        mediaSubTab = 'photo';
-        activeTab = 'media';
-        render();
-      }
-    });
-
-    document.body.appendChild(modal);
-  }
-
-  /**
-   * Photo Viewer Popup
-   * Displays the clicked photo post in a modal frame with caption
-   */
-  function openPhotoModal(post) {
-    const existing = document.getElementById('profile-photo-modal');
-    if (existing) existing.remove();
-
-    const modal = document.createElement('div');
-    modal.id = 'profile-photo-modal';
-    modal.className =
-      'fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in';
-    modal.innerHTML = `
-      <div class="relative max-w-sm w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#DCD6C9] animate-scale-in">
-        <button
-          type="button"
-          id="close-photo-modal-btn"
-          aria-label="Close"
-          class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center text-sm font-bold z-10 cursor-pointer"
-        >
-          ✕
-        </button>
-        <div class="aspect-[4/5] w-full bg-stone-100 overflow-hidden">
-          <img src="${escapeHtml(post.thumb || post.image || '')}" alt="${escapeHtml(post.caption || 'Photo')}" class="w-full h-full object-cover" />
-        </div>
-        <div class="p-4 bg-white">
-          <p class="text-xs text-[#141413] font-semibold">${escapeHtml(post.caption || 'Style Find')}</p>
-          <p class="text-[10px] text-[#78716C] mt-1">${new Date(post.timestamp || Date.now()).toLocaleDateString()}</p>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-    const close = () => modal.remove();
-    modal.querySelector('#close-photo-modal-btn')?.addEventListener('click', close);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) close();
-    });
   }
 
   /**
