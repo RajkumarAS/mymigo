@@ -1,4 +1,4 @@
-// Singleton Media Manager for MyMigo
+// Singleton Media Manager for Shopmates
 // Enforces STRICT single-audio playback across the entire app.
 // Guarantees zero echoes, zero double-time playback, and zero background audio leaks on route changes.
 

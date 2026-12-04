@@ -14,12 +14,12 @@ export async function renderAdminPage(container, navigate) {
       <!-- Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#DCD6C9]">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#004643]/10 text-[#004643] mb-2">
-            <span class="w-2 h-2 rounded-full bg-[#004643] animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#CD0000]/10 text-[#CD0000] mb-2">
+            <span class="w-2 h-2 rounded-full bg-[#CD0000] animate-pulse"></span>
             Admin Panel
           </div>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
-            MyMigo Management
+            Shopmates Management
           </h1>
           <p class="mt-1 text-sm text-[#57534E]">
             Edit homepage banner & featured stores, manage registered shoppers, and review seller profiles & media uploads.
@@ -30,9 +30,9 @@ export async function renderAdminPage(container, navigate) {
           <button
             type="button"
             id="admin-view-home-btn"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[#DCD6C9] bg-white text-[#141413] hover:bg-[#F0EDE5] transition-colors shadow-xs cursor-pointer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[#DCD6C9] bg-white text-[#141413] hover:bg-[#EFEDE6] transition-colors shadow-xs cursor-pointer"
           >
-            <svg class="w-4 h-4 text-[#004643]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-[#CD0000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
               <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
             </svg>
@@ -41,7 +41,7 @@ export async function renderAdminPage(container, navigate) {
           <button
             type="button"
             id="admin-top-save-btn"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] active:scale-95 transition-all shadow-sm cursor-pointer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-sm cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
@@ -58,25 +58,25 @@ export async function renderAdminPage(container, navigate) {
         <button
           type="button"
           id="admin-tab-btn-home"
-          class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#004643] text-white shadow-xs cursor-pointer"
+          class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#CD0000] text-white shadow-xs cursor-pointer"
         >
           <span>🎨 Home Customizer</span>
         </button>
         <button
           type="button"
           id="admin-tab-btn-users"
-          class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#57534E] hover:text-[#141413] hover:bg-[#F0EDE5] cursor-pointer"
+          class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#57534E] hover:text-[#141413] hover:bg-[#EFEDE6] cursor-pointer"
         >
           <span>👥 User Profiles</span>
-          <span id="admin-users-badge-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#004643]/10 text-[#004643]">0</span>
+          <span id="admin-users-badge-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#CD0000]/10 text-[#CD0000]">0</span>
         </button>
         <button
           type="button"
           id="admin-tab-btn-sellers"
-          class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#57534E] hover:text-[#141413] hover:bg-[#F0EDE5] cursor-pointer"
+          class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#57534E] hover:text-[#141413] hover:bg-[#EFEDE6] cursor-pointer"
         >
           <span>🏪 Sellers & Media</span>
-          <span id="admin-sellers-badge-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#004643]/10 text-[#004643]">0</span>
+          <span id="admin-sellers-badge-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#CD0000]/10 text-[#CD0000]">0</span>
         </button>
       </div>
 
@@ -96,7 +96,7 @@ export async function renderAdminPage(container, navigate) {
         <section class="bg-white rounded-3xl border border-[#DCD6C9] p-6 sm:p-8 shadow-xs">
           <div class="flex items-center justify-between pb-4 border-b border-[#E7E3D9]">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Section 1</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Section 1</span>
               <h2 class="text-xl font-bold text-[#141413]">Landing Page Banner</h2>
             </div>
             <span class="text-xs text-[#57534E]">Banner images & hero typography</span>
@@ -111,7 +111,7 @@ export async function renderAdminPage(container, navigate) {
               <input
                 type="text"
                 id="banner-desktop-img"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#004643] bg-[#FDFBF7]"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
                 placeholder="./assets/hero-desktop.jpg"
               />
               <p class="mt-1 text-[11px] text-[#57534E]">Relative path or https:// URL</p>
@@ -125,7 +125,7 @@ export async function renderAdminPage(container, navigate) {
               <input
                 type="text"
                 id="banner-mobile-img"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#004643] bg-[#FDFBF7]"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
                 placeholder="./assets/hero-mobile.jpg"
               />
               <p class="mt-1 text-[11px] text-[#57534E]">Relative path or https:// URL</p>
@@ -139,7 +139,7 @@ export async function renderAdminPage(container, navigate) {
               <input
                 type="text"
                 id="banner-badge-title"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#004643] bg-[#FDFBF7]"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
                 placeholder="Personal Shopping Assistance"
               />
             </div>
@@ -152,7 +152,7 @@ export async function renderAdminPage(container, navigate) {
               <input
                 type="text"
                 id="banner-badge-sub"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#004643] bg-[#FDFBF7]"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
                 placeholder="Across Indian Cities"
               />
             </div>
@@ -165,7 +165,7 @@ export async function renderAdminPage(container, navigate) {
               <input
                 type="text"
                 id="banner-heading-1"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#004643] bg-[#FDFBF7]"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
                 placeholder="Someone is"
               />
             </div>
@@ -178,7 +178,7 @@ export async function renderAdminPage(container, navigate) {
               <input
                 type="text"
                 id="banner-heading-2"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#004643] bg-[#FDFBF7]"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
                 placeholder="there."
               />
             </div>
@@ -191,7 +191,7 @@ export async function renderAdminPage(container, navigate) {
               <input
                 type="text"
                 id="banner-subtitle"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#004643] bg-[#FDFBF7]"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-sm focus:outline-none focus:border-[#CD0000] bg-[#EFEDE6]"
                 placeholder="Shop from anywhere."
               />
             </div>
@@ -203,11 +203,11 @@ export async function renderAdminPage(container, navigate) {
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <!-- Button 1 (Theme Fill) -->
-              <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9]">
+              <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
                 <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-bold text-[#004643]">Button 1 (Theme Fill)</span>
+                  <span class="text-xs font-bold text-[#CD0000]">Button 1 (Theme Fill)</span>
                   <label class="inline-flex items-center gap-1.5 text-xs text-[#141413] cursor-pointer">
-                    <input type="checkbox" id="btn1-enabled" class="rounded text-[#004643] focus:ring-0" />
+                    <input type="checkbox" id="btn1-enabled" class="rounded text-[#CD0000] focus:ring-0" />
                     <span>Enabled</span>
                   </label>
                 </div>
@@ -217,7 +217,7 @@ export async function renderAdminPage(container, navigate) {
                     <input
                       type="text"
                       id="btn1-text"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                       placeholder="Book a Session"
                     />
                   </div>
@@ -225,7 +225,7 @@ export async function renderAdminPage(container, navigate) {
                     <label class="block text-[11px] font-medium text-[#57534E] mb-1" for="btn1-action">Action / Target</label>
                     <select
                       id="btn1-action"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                     >
                       <option value="book_session">Open Book Session Modal (Popup)</option>
                       <option value="#/book">Navigate to Book Session Page (#/book)</option>
@@ -236,11 +236,11 @@ export async function renderAdminPage(container, navigate) {
               </div>
 
               <!-- Button 2 (Outline Pill) -->
-              <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9]">
+              <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
                 <div class="flex items-center justify-between mb-3">
                   <span class="text-xs font-bold text-[#141413]">Button 2 (Outline Pill)</span>
                   <label class="inline-flex items-center gap-1.5 text-xs text-[#141413] cursor-pointer">
-                    <input type="checkbox" id="btn2-enabled" class="rounded text-[#004643] focus:ring-0" />
+                    <input type="checkbox" id="btn2-enabled" class="rounded text-[#CD0000] focus:ring-0" />
                     <span>Enabled</span>
                   </label>
                 </div>
@@ -250,7 +250,7 @@ export async function renderAdminPage(container, navigate) {
                     <input
                       type="text"
                       id="btn2-text"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                       placeholder="Explore Stores"
                     />
                   </div>
@@ -258,7 +258,7 @@ export async function renderAdminPage(container, navigate) {
                     <label class="block text-[11px] font-medium text-[#57534E] mb-1" for="btn2-action">Action / Target</label>
                     <select
                       id="btn2-action"
-                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                      class="w-full px-3 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                     >
                       <option value="#/stores">Navigate to Explore Stores (#/stores)</option>
                       <option value="book_session">Open Book Session Modal (Popup)</option>
@@ -276,10 +276,10 @@ export async function renderAdminPage(container, navigate) {
         <section class="bg-white rounded-3xl border border-[#DCD6C9] p-6 sm:p-8 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E7E3D9] gap-2">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Section 2</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Section 2</span>
               <h2 class="text-xl font-bold text-[#141413]">Featured Stores (Order 1, 2, 3)</h2>
             </div>
-            <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#004643]/10 text-[#004643]">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#CD0000]/10 text-[#CD0000]">
               Slot 1 = 1st, Slot 2 = 2nd, Slot 3 = 3rd
             </span>
           </div>
@@ -290,16 +290,16 @@ export async function renderAdminPage(container, navigate) {
 
           <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Slot 1 -->
-            <div class="p-5 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col space-y-3.5">
+            <div class="p-5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col space-y-3.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#004643] text-white text-xs font-bold">1</span>
-                <span class="text-xs font-bold text-[#004643]">Order: 1st Store</span>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#CD0000] text-white text-xs font-bold">1</span>
+                <span class="text-xs font-bold text-[#CD0000]">Order: 1st Store</span>
               </div>
 
               <!-- Store Select -->
               <div>
                 <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="store-slot-1">Select Store</label>
-                <select id="store-slot-1" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs bg-white font-medium focus:outline-none focus:border-[#004643]"></select>
+                <select id="store-slot-1" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs bg-white font-medium focus:outline-none focus:border-[#CD0000]"></select>
               </div>
 
               <!-- Option 1: Badge Text -->
@@ -310,7 +310,7 @@ export async function renderAdminPage(container, navigate) {
                 <input
                   type="text"
                   id="store-slot-1-badge"
-                  class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                  class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                   placeholder="e.g. Top Rated. or Trending"
                 />
                 <p class="mt-1 text-[11px] text-[#57534E]">Leave empty to omit badge text</p>
@@ -335,7 +335,7 @@ export async function renderAdminPage(container, navigate) {
                   <button
                     type="button"
                     data-rating-dec="1"
-                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#F0EDE5] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
+                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
                     title="Decrease by 0.1"
                   >
                     &minus;
@@ -346,13 +346,13 @@ export async function renderAdminPage(container, navigate) {
                     min="0"
                     max="5"
                     id="store-slot-1-rating"
-                    class="w-24 text-center px-2 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white font-bold text-[#141413] focus:outline-none focus:border-[#004643]"
+                    class="w-24 text-center px-2 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white font-bold text-[#141413] focus:outline-none focus:border-[#CD0000]"
                     placeholder="e.g. 4.9"
                   />
                   <button
                     type="button"
                     data-rating-inc="1"
-                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#F0EDE5] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
+                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
                     title="Increase by 0.1"
                   >
                     +
@@ -367,16 +367,16 @@ export async function renderAdminPage(container, navigate) {
             </div>
 
             <!-- Slot 2 -->
-            <div class="p-5 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col space-y-3.5">
+            <div class="p-5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col space-y-3.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#004643] text-white text-xs font-bold">2</span>
-                <span class="text-xs font-bold text-[#004643]">Order: 2nd Store</span>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#CD0000] text-white text-xs font-bold">2</span>
+                <span class="text-xs font-bold text-[#CD0000]">Order: 2nd Store</span>
               </div>
 
               <!-- Store Select -->
               <div>
                 <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="store-slot-2">Select Store</label>
-                <select id="store-slot-2" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs bg-white font-medium focus:outline-none focus:border-[#004643]"></select>
+                <select id="store-slot-2" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs bg-white font-medium focus:outline-none focus:border-[#CD0000]"></select>
               </div>
 
               <!-- Option 1: Badge Text -->
@@ -387,7 +387,7 @@ export async function renderAdminPage(container, navigate) {
                 <input
                   type="text"
                   id="store-slot-2-badge"
-                  class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                  class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                   placeholder="e.g. Top Rated. or Trending"
                 />
                 <p class="mt-1 text-[11px] text-[#57534E]">Leave empty to omit badge text</p>
@@ -412,7 +412,7 @@ export async function renderAdminPage(container, navigate) {
                   <button
                     type="button"
                     data-rating-dec="2"
-                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#F0EDE5] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
+                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
                     title="Decrease by 0.1"
                   >
                     &minus;
@@ -423,13 +423,13 @@ export async function renderAdminPage(container, navigate) {
                     min="0"
                     max="5"
                     id="store-slot-2-rating"
-                    class="w-24 text-center px-2 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white font-bold text-[#141413] focus:outline-none focus:border-[#004643]"
+                    class="w-24 text-center px-2 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white font-bold text-[#141413] focus:outline-none focus:border-[#CD0000]"
                     placeholder="e.g. 4.8"
                   />
                   <button
                     type="button"
                     data-rating-inc="2"
-                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#F0EDE5] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
+                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
                     title="Increase by 0.1"
                   >
                     +
@@ -444,16 +444,16 @@ export async function renderAdminPage(container, navigate) {
             </div>
 
             <!-- Slot 3 -->
-            <div class="p-5 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col space-y-3.5">
+            <div class="p-5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col space-y-3.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#004643] text-white text-xs font-bold">3</span>
-                <span class="text-xs font-bold text-[#004643]">Order: 3rd Store</span>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#CD0000] text-white text-xs font-bold">3</span>
+                <span class="text-xs font-bold text-[#CD0000]">Order: 3rd Store</span>
               </div>
 
               <!-- Store Select -->
               <div>
                 <label class="block text-xs font-semibold text-[#141413] mb-1.5" for="store-slot-3">Select Store</label>
-                <select id="store-slot-3" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs bg-white font-medium focus:outline-none focus:border-[#004643]"></select>
+                <select id="store-slot-3" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs bg-white font-medium focus:outline-none focus:border-[#CD0000]"></select>
               </div>
 
               <!-- Option 1: Badge Text -->
@@ -464,7 +464,7 @@ export async function renderAdminPage(container, navigate) {
                 <input
                   type="text"
                   id="store-slot-3-badge"
-                  class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                  class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                   placeholder="e.g. Top Rated. or Trending"
                 />
                 <p class="mt-1 text-[11px] text-[#57534E]">Leave empty to omit badge text</p>
@@ -489,7 +489,7 @@ export async function renderAdminPage(container, navigate) {
                   <button
                     type="button"
                     data-rating-dec="3"
-                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#F0EDE5] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
+                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
                     title="Decrease by 0.1"
                   >
                     &minus;
@@ -500,13 +500,13 @@ export async function renderAdminPage(container, navigate) {
                     min="0"
                     max="5"
                     id="store-slot-3-rating"
-                    class="w-24 text-center px-2 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white font-bold text-[#141413] focus:outline-none focus:border-[#004643]"
+                    class="w-24 text-center px-2 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white font-bold text-[#141413] focus:outline-none focus:border-[#CD0000]"
                     placeholder="e.g. 4.7"
                   />
                   <button
                     type="button"
                     data-rating-inc="3"
-                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#F0EDE5] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
+                    class="w-9 h-9 rounded-xl bg-white border border-[#DCD6C9] font-bold text-base text-[#141413] hover:bg-[#EFEDE6] active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-xs"
                     title="Increase by 0.1"
                   >
                     +
@@ -526,10 +526,10 @@ export async function renderAdminPage(container, navigate) {
         <section class="bg-white rounded-3xl border border-[#DCD6C9] p-6 sm:p-8 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E7E3D9] gap-2">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Section 3</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Section 3</span>
               <h2 class="text-xl font-bold text-[#141413]">Featured Videos / Finds (4 Videos)</h2>
             </div>
-            <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#004643]/10 text-[#004643]">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-[#CD0000]/10 text-[#CD0000]">
               Slot 1 to 4 Order on Homepage
             </span>
           </div>
@@ -540,42 +540,42 @@ export async function renderAdminPage(container, navigate) {
 
           <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Video Slot 1 -->
-            <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col">
+            <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col">
               <div class="flex items-center justify-between mb-2">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#004643] text-white text-[11px] font-bold">1</span>
-                <span class="text-[11px] font-bold text-[#004643]">1st Video</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#CD0000] text-white text-[11px] font-bold">1</span>
+                <span class="text-[11px] font-bold text-[#CD0000]">1st Video</span>
               </div>
-              <select id="video-slot-1" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"></select>
+              <select id="video-slot-1" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"></select>
               <div id="video-slot-1-preview" class="mt-3 pt-2 border-t border-[#E7E3D9] flex-1"></div>
             </div>
 
             <!-- Video Slot 2 -->
-            <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col">
+            <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col">
               <div class="flex items-center justify-between mb-2">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#004643] text-white text-[11px] font-bold">2</span>
-                <span class="text-[11px] font-bold text-[#004643]">2nd Video</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#CD0000] text-white text-[11px] font-bold">2</span>
+                <span class="text-[11px] font-bold text-[#CD0000]">2nd Video</span>
               </div>
-              <select id="video-slot-2" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"></select>
+              <select id="video-slot-2" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"></select>
               <div id="video-slot-2-preview" class="mt-3 pt-2 border-t border-[#E7E3D9] flex-1"></div>
             </div>
 
             <!-- Video Slot 3 -->
-            <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col">
+            <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col">
               <div class="flex items-center justify-between mb-2">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#004643] text-white text-[11px] font-bold">3</span>
-                <span class="text-[11px] font-bold text-[#004643]">3rd Video</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#CD0000] text-white text-[11px] font-bold">3</span>
+                <span class="text-[11px] font-bold text-[#CD0000]">3rd Video</span>
               </div>
-              <select id="video-slot-3" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"></select>
+              <select id="video-slot-3" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"></select>
               <div id="video-slot-3-preview" class="mt-3 pt-2 border-t border-[#E7E3D9] flex-1"></div>
             </div>
 
             <!-- Video Slot 4 -->
-            <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col">
+            <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col">
               <div class="flex items-center justify-between mb-2">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#004643] text-white text-[11px] font-bold">4</span>
-                <span class="text-[11px] font-bold text-[#004643]">4th Video</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#CD0000] text-white text-[11px] font-bold">4</span>
+                <span class="text-[11px] font-bold text-[#CD0000]">4th Video</span>
               </div>
-              <select id="video-slot-4" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"></select>
+              <select id="video-slot-4" class="w-full px-2.5 py-2 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"></select>
               <div id="video-slot-4-preview" class="mt-3 pt-2 border-t border-[#E7E3D9] flex-1"></div>
             </div>
           </div>
@@ -595,7 +595,7 @@ export async function renderAdminPage(container, navigate) {
             <button
               type="submit"
               id="admin-save-btn"
-              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-bold bg-[#004643] text-white hover:bg-[#003634] active:scale-95 transition-all shadow-md cursor-pointer"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-bold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-md cursor-pointer"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <polyline points="20 6 9 17 4 12"></polyline>
@@ -624,7 +624,7 @@ export async function renderAdminPage(container, navigate) {
     if (!toastArea) return;
     const toast = document.createElement('div');
     toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${
-      type === 'success' ? 'bg-[#004643] text-white' : 'bg-[#991B1B] text-white'
+      type === 'success' ? 'bg-[#CD0000] text-white' : 'bg-[#991B1B] text-white'
     }`;
     toast.innerHTML = `
       <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -811,7 +811,7 @@ export async function renderAdminPage(container, navigate) {
         <img src="${escapeHtml(video.posterImage)}" alt="${escapeHtml(video.title)}" class="w-10 h-14 rounded-lg object-cover shrink-0 border border-[#DCD6C9]" />
         <div class="min-w-0 flex-1">
           <p class="text-[11px] font-bold text-[#141413] line-clamp-2 leading-tight">${escapeHtml(video.title)}</p>
-          <p class="text-[10px] text-[#004643] mt-0.5">${escapeHtml(video.city)}</p>
+          <p class="text-[10px] text-[#CD0000] mt-0.5">${escapeHtml(video.city)}</p>
         </div>
       </div>
     `;
@@ -1009,12 +1009,12 @@ export async function renderAdminPage(container, navigate) {
       const isActive = id === targetTab;
       if (isActive) {
         content?.classList.remove('hidden');
-        btn?.classList.remove('text-[#57534E]', 'hover:text-[#141413]', 'hover:bg-[#F0EDE5]');
-        btn?.classList.add('bg-[#004643]', 'text-white', 'shadow-xs', 'font-bold');
+        btn?.classList.remove('text-[#57534E]', 'hover:text-[#141413]', 'hover:bg-[#EFEDE6]');
+        btn?.classList.add('bg-[#CD0000]', 'text-white', 'shadow-xs', 'font-bold');
       } else {
         content?.classList.add('hidden');
-        btn?.classList.remove('bg-[#004643]', 'text-white', 'shadow-xs', 'font-bold');
-        btn?.classList.add('text-[#57534E]', 'hover:text-[#141413]', 'hover:bg-[#F0EDE5]');
+        btn?.classList.remove('bg-[#CD0000]', 'text-white', 'shadow-xs', 'font-bold');
+        btn?.classList.add('text-[#57534E]', 'hover:text-[#141413]', 'hover:bg-[#EFEDE6]');
       }
     });
 

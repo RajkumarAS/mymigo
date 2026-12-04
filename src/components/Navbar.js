@@ -1,7 +1,7 @@
 // Navigation — Desktop Header + Floating Pill 5-icon mobile bottom switcher
-// Top header: Bare Book icon on left (no box), Centered MyMigo brand (no M box),
+// Top header: Bare Book icon on left (no box), Centered Shopmates brand (no M box),
 // Right side: Infinity Icon, Desktop User Pill (with Instagram-style account switcher & login), Book Session.
-// Bottom floating pill: Stores (left), Videos, Migo Connect (center), Search, User Profile / Switcher (right).
+// Bottom floating pill: Stores (left), Videos, Shopmates Connect (center), Search, User Profile / Switcher (right).
 // Supports instant Tap and Click-and-Hold (long press) to switch accounts or login!
 
 import {
@@ -37,12 +37,11 @@ function getBottomTabIcon(id, isActive, currentUser) {
         <line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round" />
       </svg>`;
     case 'connect':
-      return `<svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M5.5 17.5L8.5 7.5L12 12.5L15.5 7.5L18.5 17.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="5.5" cy="17.5" r="2.6" />
-        <circle cx="8.5" cy="7.5" r="2.6" />
-        <circle cx="15.5" cy="7.5" r="2.6" />
-        <circle cx="18.5" cy="17.5" r="2.6" />
+      return `<svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${isActive ? '2.4' : '2'}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 00-3-3.87" />
+        <path d="M16 3.13a4 4 0 010 7.75" />
       </svg>`;
     case 'finds':
       return `<svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${isActive ? '2.3' : '2'}" stroke-linecap="round" stroke-linejoin="round">
@@ -74,7 +73,7 @@ function getBottomTabIcon(id, isActive, currentUser) {
 const MOBILE_BOTTOM_ITEMS = [
   { id: 'stores', label: 'Stores', route: '/stores' },
   { id: 'finds', label: 'Videos', route: '/finds' },
-  { id: 'connect', label: 'Migo Connect', route: '/connect' },
+  { id: 'connect', label: 'Shopmates Connect', route: '/connect' },
   { id: 'search', label: 'Search', route: '/search' },
   { id: 'profile', label: 'Profile', route: '/profile' },
 ];
@@ -138,7 +137,7 @@ export function renderNavbar(container, currentRoute, navigate) {
 
   container.innerHTML = `
     <!-- Top Header: Left Book Icon, Centered Brand, Right Infinity, User Pill / Login, Book Session -->
-    <header class="sticky top-0 z-40 bg-[#F0EDE5]/95 backdrop-blur-md ${currentRoute === '/' ? '' : 'border-b border-[#DCD6C9]'} ${(currentRoute === '/finds' || currentRoute === '/instagram') ? 'hidden sm:block' : ''}">
+    <header class="sticky top-0 z-40 bg-[#EFEDE6]/95 backdrop-blur-md ${currentRoute === '/' ? '' : 'border-b border-[#DCD6C9]'} ${(currentRoute === '/finds' || currentRoute === '/instagram') ? 'hidden sm:block' : ''}">
       <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 sm:py-3.5 relative flex items-center justify-between">
         
         <!-- Left Side: Bare Book Icon Shortcut -->
@@ -148,7 +147,7 @@ export function renderNavbar(container, currentRoute, navigate) {
             data-nav="/book"
             title="Book a Session"
             aria-label="Book a Session"
-            class="text-[#004643] hover:text-[#003634] active:scale-95 transition-transform flex items-center justify-center p-1 -ml-1 focus:outline-none"
+            class="text-[#CD0000] hover:text-[#A30000] active:scale-95 transition-transform flex items-center justify-center p-1 -ml-1 focus:outline-none"
           >
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="17" rx="3.5" />
@@ -166,7 +165,7 @@ export function renderNavbar(container, currentRoute, navigate) {
               href="#/"
               data-nav="/"
               class="text-sm font-medium transition-colors duration-150 ${
-                currentRoute === '/' ? 'text-[#004643] font-bold' : 'text-[#57534E] hover:text-[#004643]'
+                currentRoute === '/' ? 'text-[#CD0000] font-bold' : 'text-[#57534E] hover:text-[#CD0000]'
               }"
             >
               Home
@@ -175,7 +174,7 @@ export function renderNavbar(container, currentRoute, navigate) {
               href="#/stores"
               data-nav="/stores"
               class="text-sm font-medium transition-colors duration-150 ${
-                currentRoute === '/stores' ? 'text-[#004643] font-bold' : 'text-[#57534E] hover:text-[#004643]'
+                currentRoute === '/stores' ? 'text-[#CD0000] font-bold' : 'text-[#57534E] hover:text-[#CD0000]'
               }"
             >
               Explore Stores
@@ -183,14 +182,19 @@ export function renderNavbar(container, currentRoute, navigate) {
           </nav>
         </div>
 
-        <!-- Center: Centered Brand "MyMigo" -->
+        <!-- Center: Centered Brand "Shopmates" Logo -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
           <a
             href="#/"
             data-nav="/"
-            class="pointer-events-auto text-xl sm:text-2xl font-bold tracking-tight text-[#004643] hover:opacity-90 transition-opacity focus:outline-none"
+            aria-label="Shopmates Home"
+            class="pointer-events-auto inline-flex items-center justify-center hover:opacity-90 transition-opacity focus:outline-none"
           >
-            MyMigo
+            <img
+              src="./assets/shopmates-logo.jpg"
+              alt="Shopmates"
+              class="h-7 sm:h-8 w-auto object-contain mix-blend-multiply"
+            />
           </a>
         </div>
 
@@ -201,18 +205,18 @@ export function renderNavbar(container, currentRoute, navigate) {
               href="#/connect"
               data-nav="/connect"
               class="text-sm font-medium transition-colors duration-150 ${
-                currentRoute === '/connect' ? 'text-[#004643] font-bold' : 'text-[#57534E] hover:text-[#004643]'
+                currentRoute === '/connect' ? 'text-[#CD0000] font-bold' : 'text-[#57534E] hover:text-[#CD0000]'
               }"
             >
-              Migo Connect
+              Shopmates Connect
             </a>
             <a
               href="#/finds"
               data-nav="/finds"
               class="text-sm font-medium transition-colors duration-150 ${
                 currentRoute === '/finds' || currentRoute === '/instagram'
-                  ? 'text-[#004643] font-bold'
-                  : 'text-[#57534E] hover:text-[#004643]'
+                  ? 'text-[#CD0000] font-bold'
+                  : 'text-[#57534E] hover:text-[#CD0000]'
               }"
             >
               Finds
@@ -225,14 +229,14 @@ export function renderNavbar(container, currentRoute, navigate) {
             data-nav="/notifications"
             aria-label="Notifications"
             title="Notifications"
-            class="relative text-[#004643] hover:text-[#003634] active:scale-95 transition-transform flex items-center justify-center p-1 -mr-1 focus:outline-none"
+            class="relative text-[#CD0000] hover:text-[#A30000] active:scale-95 transition-transform flex items-center justify-center p-1 -mr-1 focus:outline-none"
           >
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.267-8-12.356-8-5.096 0-5.096 8 0 8 5.09 0 7.261-8 12.356-8z" />
             </svg>
             <span
               id="notif-dot"
-              class="absolute top-0 right-0 w-2.5 h-2.5 rounded-full bg-[#004643] ring-2 ring-[#F0EDE5] ${
+              class="absolute top-0 right-0 w-2.5 h-2.5 rounded-full bg-[#CD0000] ring-2 ring-[#EFEDE6] ${
                 isUnread ? '' : 'hidden'
               }"
             ></span>
@@ -245,15 +249,15 @@ export function renderNavbar(container, currentRoute, navigate) {
             <button
               type="button"
               id="desktop-user-pill-btn"
-              class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#DCD6C9] bg-white hover:bg-[#F0EDE5] text-xs font-semibold text-[#141413] transition-all shadow-2xs cursor-pointer select-none"
+              class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#DCD6C9] bg-white hover:bg-[#EFEDE6] text-xs font-semibold text-[#141413] transition-all shadow-2xs cursor-pointer select-none"
               title="Click or hold to switch accounts"
             >
-              <div class="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-[#004643] shrink-0">
+              <div class="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-[#CD0000] shrink-0">
                 <img src="${escapeHtml(currentUser.avatar)}" alt="${escapeHtml(currentUser.name)}" class="w-full h-full object-cover" />
               </div>
               <span class="max-w-[90px] truncate text-xs font-bold">${escapeHtml(currentUser.name)}</span>
               <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-                currentUser.activeRole === 'seller' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'
+                currentUser.activeRole === 'seller' ? 'bg-amber-100 text-amber-900' : 'bg-red-100 text-[#CD0000]'
               }">
                 ${currentUser.activeRole === 'seller' ? '🏪 Seller' : '👤 Shopper'}
               </span>
@@ -264,7 +268,7 @@ export function renderNavbar(container, currentRoute, navigate) {
             <button
               type="button"
               id="desktop-login-header-btn"
-              class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#DCD6C9] bg-white hover:bg-[#F0EDE5] text-xs font-bold text-[#004643] transition-all shadow-2xs cursor-pointer active:scale-95"
+              class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#DCD6C9] bg-white hover:bg-[#EFEDE6] text-xs font-bold text-[#CD0000] transition-all shadow-2xs cursor-pointer active:scale-95"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               <span>Login</span>
@@ -276,7 +280,7 @@ export function renderNavbar(container, currentRoute, navigate) {
           <a
             href="#/book"
             data-nav="/book"
-            class="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-full text-xs font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm"
+            class="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-full text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
           >
             Book a Session
           </a>
@@ -305,8 +309,8 @@ export function renderNavbar(container, currentRoute, navigate) {
             title="${item.id === 'profile' ? 'Profile & Account Switcher (Click or Hold to switch)' : item.label}"
             class="flex items-center justify-center transition-all duration-200 cursor-pointer select-none touch-manipulation ${
               isActive
-                ? 'w-[54px] h-[36px] bg-[#004643] text-white rounded-full shadow-sm'
-                : 'w-[46px] h-[36px] text-[#141413] hover:text-[#004643] rounded-full'
+                ? 'w-[54px] h-[36px] bg-[#CD0000] text-white rounded-full shadow-sm'
+                : 'w-[46px] h-[36px] text-[#141413] hover:text-[#CD0000] rounded-full'
             }"
           >
             ${getBottomTabIcon(item.id, isActive, currentUser)}

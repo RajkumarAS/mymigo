@@ -1,4 +1,4 @@
-// Curated MyMigo Shopping Videos (Finds & Reels)
+// Curated Shopmates Shopping Videos (Finds & Reels)
 // Features video playback, like/comments/share, and boutique connections.
 
 export const INSTAGRAM_VIDEOS = [

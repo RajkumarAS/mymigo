@@ -1,11 +1,11 @@
-// Curated list of related friends and community shoppers on Migo Connect
+// Curated list of related friends and community shoppers on Shopmates Connect
 
 export const RELATED_USERS = [
   {
     id: 'user-1',
     name: 'Ananya Sundaram',
     initials: 'AS',
-    avatarBg: 'bg-emerald-100 text-emerald-800',
+    avatarBg: 'bg-red-100 text-[#CD0000]',
     city: 'Coimbatore',
     connectionType: 'In your contacts',
     mutualFriends: 4,

@@ -1,15 +1,15 @@
-/* MyMigo MVP — Editorial Minimalist Styles */
+/* Shopmates MVP — Editorial Minimalist Styles */
 
 :root {
-  --bg-canvas: #f0ede5;
+  --bg-canvas: #EFEDE6;
   --bg-surface: #ffffff;
   --bg-muted: #e7e3d9;
   --border-subtle: #dcd6c9;
   --ink-primary: #141413;
   --ink-secondary: #57534e;
-  --accent-primary: #004643;
-  --accent-hover: #003634;
-  --accent-soft: #e2edea;
+  --accent-primary: #CD0000;
+  --accent-hover: #A30000;
+  --accent-soft: #FCE8E8;
 }
 
 html {

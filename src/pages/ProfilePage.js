@@ -1,4 +1,4 @@
-// Profile Page — Simple, Clean Shopper Profile in MyMigo color theme (#F0EDE5 & #004643)
+// Profile Page — Simple, Clean Shopper Profile in Shopmates color theme (#EFEDE6 & #CD0000)
 // Features Shopper Profile Info, Edit Profile, Loved Stores ("My Loves"), and Seller Account Creation / Switching.
 
 import { getProfileData } from '../data/profiles.js';
@@ -62,7 +62,7 @@ export function renderProfilePage(container, navigate, query) {
       <div class="max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-28 animate-fade-up relative">
         
         <!-- Subtle Decorative Theme Arc (matching screenshot top-right) -->
-        <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-[#004643]/5 blur-2xl pointer-events-none"></div>
+        <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-[#CD0000]/5 blur-2xl pointer-events-none"></div>
 
         <!-- Top Header Navigation Bar with Instagram-Style Account Switcher in Center -->
         <div class="flex items-center justify-between gap-2 py-2 mb-3 relative z-10 bg-white/85 backdrop-blur-md rounded-2xl px-2.5 sm:px-3 border border-[#DCD6C9] shadow-2xs">
@@ -71,7 +71,7 @@ export function renderProfilePage(container, navigate, query) {
             id="profile-back-btn"
             type="button"
             aria-label="Back"
-            class="p-2 -ml-1 text-[#141413] hover:text-[#004643] active:scale-95 transition-transform rounded-full shrink-0 cursor-pointer"
+            class="p-2 -ml-1 text-[#141413] hover:text-[#CD0000] active:scale-95 transition-transform rounded-full shrink-0 cursor-pointer"
           >
             <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <polyline points="15 18 9 12 15 6"></polyline>
@@ -91,7 +91,7 @@ export function renderProfilePage(container, navigate, query) {
             ${
               profile.verified
                 ? `
-              <svg class="w-3.5 h-3.5 text-[#004643] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-3.5 h-3.5 text-[#CD0000] shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
             `
@@ -109,7 +109,7 @@ export function renderProfilePage(container, navigate, query) {
               type="button"
               aria-label="Share Profile"
               title="Share Profile"
-              class="p-2 text-[#141413] hover:text-[#004643] active:scale-95 transition-transform rounded-full cursor-pointer"
+              class="p-2 text-[#141413] hover:text-[#CD0000] active:scale-95 transition-transform rounded-full cursor-pointer"
             >
               <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                 <circle cx="18" cy="5" r="3"></circle>
@@ -124,20 +124,20 @@ export function renderProfilePage(container, navigate, query) {
               href="#/notifications"
               data-nav="/notifications"
               aria-label="Notifications"
-              class="relative p-2 text-[#141413] hover:text-[#004643] transition-colors cursor-pointer"
+              class="relative p-2 text-[#141413] hover:text-[#CD0000] transition-colors cursor-pointer"
             >
               <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                 <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                 <path d="M13.73 21a2 2 0 01-3.46 0"></path>
               </svg>
-              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF2E7E] ring-2 ring-[#F0EDE5]"></span>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF2E7E] ring-2 ring-[#EFEDE6]"></span>
             </a>
 
             <button
               id="profile-settings-btn"
               type="button"
               aria-label="Settings"
-              class="p-2 text-[#141413] hover:text-[#004643] transition-colors cursor-pointer"
+              class="p-2 text-[#141413] hover:text-[#CD0000] transition-colors cursor-pointer"
             >
               <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="3"></circle>
@@ -180,7 +180,7 @@ export function renderProfilePage(container, navigate, query) {
                 ${
                   profile.verified
                     ? `
-                  <span class="w-4 h-4 rounded-full bg-[#004643] text-white flex items-center justify-center shrink-0 shadow-2xs" title="Verified Shopper">
+                  <span class="w-4 h-4 rounded-full bg-[#CD0000] text-white flex items-center justify-center shrink-0 shadow-2xs" title="Verified Shopper">
                     <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                     </svg>
@@ -192,16 +192,16 @@ export function renderProfilePage(container, navigate, query) {
 
               <!-- Interest / Handle Subtitle (Place and mobile number strictly kept private) -->
               <p class="text-xs text-[#78716C] mt-0.5 font-medium truncate flex items-center gap-1.5 flex-wrap">
-                <span class="font-bold text-[#004643]">${escapeHtml(profile.handle || `@${(profile.name || 'shopper').toLowerCase().replace(/\s+/g, '_')}`)}</span>
+                <span class="font-bold text-[#CD0000]">${escapeHtml(profile.handle || `@${(profile.name || 'shopper').toLowerCase().replace(/\s+/g, '_')}`)}</span>
                 <span>•</span>
-                <span>${escapeHtml(profile.interests || profile.preferences || 'Verified Migo Shopper')}</span>
+                <span>${escapeHtml(profile.interests || profile.preferences || 'Verified Shopmates Shopper')}</span>
               </p>
 
-              <!-- Connections Pill Button (Click navigates to Migo Connect) -->
+              <!-- Connections Pill Button (Click navigates to Shopmates Connect) -->
               <button
                 id="connections-pill-btn"
                 type="button"
-                class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#004643]/10 text-[#004643] hover:bg-[#004643]/20 transition-colors text-xs font-bold cursor-pointer active:scale-95"
+                class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CD0000]/10 text-[#CD0000] hover:bg-[#CD0000]/20 transition-colors text-xs font-bold cursor-pointer active:scale-95"
               >
                 <svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
@@ -218,11 +218,11 @@ export function renderProfilePage(container, navigate, query) {
           </div>
 
           <!-- Action Button: Edit Profile -->
-          <div class="pt-3 border-t border-[#F0EDE5]">
+          <div class="pt-3 border-t border-[#EFEDE6]">
             <button
               id="edit-profile-btn"
               type="button"
-              class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#004643] text-white hover:bg-[#003634] active:scale-[0.98] transition-all font-bold text-xs shadow-xs cursor-pointer"
+              class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-[0.98] transition-all font-bold text-xs shadow-xs cursor-pointer"
             >
               <svg class="w-3.5 h-3.5 fill-none stroke-current shrink-0" stroke-width="2.2" viewBox="0 0 24 24">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
@@ -257,7 +257,7 @@ export function renderProfilePage(container, navigate, query) {
             : `
           <div class="mb-5 p-3.5 rounded-2xl bg-white/90 border border-[#DCD6C9] flex items-center justify-between gap-3 shadow-2xs">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-xl bg-[#004643]/10 text-[#004643] flex items-center justify-center text-base shrink-0">🏪</span>
+              <span class="w-8 h-8 rounded-xl bg-[#CD0000]/10 text-[#CD0000] flex items-center justify-center text-base shrink-0">🏪</span>
               <div class="min-w-0">
                 <p class="text-xs font-bold text-[#141413] truncate">Own a boutique store or brand?</p>
                 <p class="text-[11px] text-[#57534E] truncate">List your store to upload videos & posters</p>
@@ -266,7 +266,7 @@ export function renderProfilePage(container, navigate, query) {
             <button
               type="button"
               id="create-seller-profile-btn"
-              class="px-3.5 py-1.5 rounded-xl bg-[#004643] text-white text-[11px] font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
+              class="px-3.5 py-1.5 rounded-xl bg-[#CD0000] text-white text-[11px] font-bold hover:bg-[#A30000] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
             >
               List Store &rarr;
             </button>
@@ -311,7 +311,7 @@ export function renderProfilePage(container, navigate, query) {
             <button
               type="button"
               id="profile-empty-loved-stores-btn"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-xs cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#CD0000] text-white text-xs font-bold hover:bg-[#A30000] active:scale-95 transition-all shadow-xs cursor-pointer"
             >
               <span>Explore Stores</span>
               <span>&rarr;</span>
@@ -351,10 +351,10 @@ export function renderProfilePage(container, navigate, query) {
                   <div class="p-3.5">
                     <div class="flex items-center gap-1.5">
                       <h3 class="font-bold text-[#141413] text-sm">${escapeHtml(store.name)}</h3>
-                      <span class="w-3.5 h-3.5 rounded-full bg-[#004643] text-white flex items-center justify-center text-[8px] font-bold">✓</span>
+                      <span class="w-3.5 h-3.5 rounded-full bg-[#CD0000] text-white flex items-center justify-center text-[8px] font-bold">✓</span>
                     </div>
                     <p class="text-[11px] font-medium text-[#78716C] mt-0.5">${escapeHtml(store.category)}</p>
-                    <p class="text-xs text-[#57534E] mt-2 italic bg-[#F0EDE5]/60 p-2 rounded-xl border border-[#DCD6C9]/40 leading-snug">
+                    <p class="text-xs text-[#57534E] mt-2 italic bg-[#EFEDE6]/60 p-2 rounded-xl border border-[#DCD6C9]/40 leading-snug">
                       "${escapeHtml(store.note)}"
                     </p>
                   </div>
@@ -365,7 +365,7 @@ export function renderProfilePage(container, navigate, query) {
                   <a
                     href="#/store/${encodeURIComponent(store.id)}"
                     data-nav="/store/${encodeURIComponent(store.id)}"
-                    class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#004643] text-white text-xs font-semibold hover:bg-[#003634] transition-colors shadow-xs"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#CD0000] text-white text-xs font-semibold hover:bg-[#A30000] transition-colors shadow-xs"
                   >
                     <span>Explore Store</span>
                     <svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -392,7 +392,7 @@ export function renderProfilePage(container, navigate, query) {
       }
     });
 
-    // Connections Pill -> Navigate to Migo Connect
+    // Connections Pill -> Navigate to Shopmates Connect
     container.querySelector('#connections-pill-btn')?.addEventListener('click', () => {
       navigate('/connect');
     });
@@ -403,8 +403,8 @@ export function renderProfilePage(container, navigate, query) {
       if (navigator.share) {
         try {
           await navigator.share({
-            title: `${profile.name} on MyMigo`,
-            text: `Check out ${profile.name}'s profile on MyMigo!`,
+            title: `${profile.name} on Shopmates`,
+            text: `Check out ${profile.name}'s profile on Shopmates!`,
             url: shareUrl,
           });
           return;
@@ -484,7 +484,7 @@ export function renderProfilePage(container, navigate, query) {
     const toast = document.createElement('div');
     toast.id = 'mymigo-profile-toast';
     toast.className = `fixed top-5 left-1/2 -translate-x-1/2 z-50 ${
-      isSuccess ? 'bg-[#004643] text-white' : 'bg-rose-700 text-white'
+      isSuccess ? 'bg-[#CD0000] text-white' : 'bg-rose-700 text-white'
     } px-5 py-3 rounded-full text-xs sm:text-sm font-semibold shadow-xl border border-white/20 animate-fade-in flex items-center gap-2`;
     toast.innerHTML = `
       <span class="w-2 h-2 rounded-full ${isSuccess ? 'bg-emerald-400 animate-pulse' : 'bg-white'}"></span>
@@ -532,7 +532,7 @@ export function renderProfilePage(container, navigate, query) {
           <button
             type="button"
             id="profile-image-square-close-btn"
-            class="w-8 h-8 rounded-full bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] flex items-center justify-center text-sm font-bold cursor-pointer transition-colors shrink-0"
+            class="w-8 h-8 rounded-full bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#141413] flex items-center justify-center text-sm font-bold cursor-pointer transition-colors shrink-0"
             title="Close"
           >
             &times;
@@ -540,7 +540,7 @@ export function renderProfilePage(container, navigate, query) {
         </div>
 
         <!-- Image Frame with Increased Height (aspect-[4/5] aspect-square min-h-[340px] for higher visibility) -->
-        <div class="relative w-full aspect-[4/5] aspect-square min-h-[340px] sm:min-h-[400px] max-h-[68vh] rounded-2xl overflow-hidden bg-[#F8F6F0] border border-[#DCD6C9] shadow-inner flex items-center justify-center my-2.5">
+        <div class="relative w-full aspect-[4/5] aspect-square min-h-[340px] sm:min-h-[400px] max-h-[68vh] rounded-2xl overflow-hidden bg-[#EFEDE6] border border-[#DCD6C9] shadow-inner flex items-center justify-center my-2.5">
           <img
             src="${escapeHtml(avatarUrl)}"
             alt="${escapeHtml(prof.name)}"
@@ -550,7 +550,7 @@ export function renderProfilePage(container, navigate, query) {
 
         <!-- Footer / Caption Details (Place and mobile strictly hidden) -->
         <div class="pt-2 border-t border-[#E7E3D9] flex items-center justify-between text-xs text-[#57534E]">
-          <span class="truncate font-bold text-[#004643]">${escapeHtml(prof.handle || handle)}</span>
+          <span class="truncate font-bold text-[#CD0000]">${escapeHtml(prof.handle || handle)}</span>
           <span class="font-bold text-[#57534E] shrink-0">${prof.connectionsCount || 84} Connections</span>
         </div>
       </div>
@@ -616,10 +616,10 @@ export function renderProfilePage(container, navigate, query) {
                   id="shopper-avatar-url"
                   value="${escapeHtml(currentAvatar)}"
                   placeholder="Paste Image URL"
-                  class="w-full min-w-0 px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#004643] outline-none"
+                  class="w-full min-w-0 px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#CD0000] outline-none"
                 />
                 <div class="flex items-center gap-2">
-                  <label class="px-3 py-1 rounded-lg bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] text-[11px] font-bold cursor-pointer border border-[#DCD6C9]">
+                  <label class="px-3 py-1 rounded-lg bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#141413] text-[11px] font-bold cursor-pointer border border-[#DCD6C9]">
                     <span>Upload File</span>
                     <input type="file" id="shopper-avatar-file" accept="image/*" class="hidden" />
                   </label>
@@ -639,7 +639,7 @@ export function renderProfilePage(container, navigate, query) {
                 required
                 value="${escapeHtml(profile.name || '')}"
                 placeholder="e.g. Raajkumar"
-                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
               />
             </div>
             <div>
@@ -650,7 +650,7 @@ export function renderProfilePage(container, navigate, query) {
                 required
                 value="${escapeHtml(profile.handle || `@${(profile.name || 'shopper').toLowerCase().replace(/\s+/g, '_')}`)}"
                 placeholder="@username"
-                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none lowercase"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none lowercase"
               />
             </div>
           </div>
@@ -663,7 +663,7 @@ export function renderProfilePage(container, navigate, query) {
               id="shopper-email"
               value="${escapeHtml(profile.email || '')}"
               placeholder="you@example.com"
-              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
             />
           </div>
 
@@ -674,29 +674,29 @@ export function renderProfilePage(container, navigate, query) {
               id="shopper-preferences"
               rows="3"
               placeholder="e.g. Pure cotton sarees, handloom weaves, temple jewellery, linen wear..."
-              class="w-full p-3 rounded-xl border border-[#DCD6C9] text-xs font-normal focus:border-[#004643] outline-none resize-none leading-relaxed"
+              class="w-full p-3 rounded-xl border border-[#DCD6C9] text-xs font-normal focus:border-[#CD0000] outline-none resize-none leading-relaxed"
             >${escapeHtml(profile.interests || profile.shoppingInterest || profile.preferences || '')}</textarea>
           </div>
 
           <!-- Privacy Notice -->
-          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-center gap-2">
+          <div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-950 flex items-center gap-2">
             <span class="text-sm">🔒</span>
             <span class="text-[11px] leading-tight">Mobile number and location are kept strictly private and never shown publicly on your profile.</span>
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#F0EDE5]">
+          <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#EFEDE6]">
             <button
               type="button"
               id="shopper-modal-cancel"
-              class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#F0EDE5] transition-colors cursor-pointer"
+              class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#EFEDE6] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               id="shopper-modal-submit"
-              class="px-5 py-2.5 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] shadow-sm transition-all active:scale-95 cursor-pointer"
+              class="px-5 py-2.5 rounded-xl bg-[#CD0000] text-white text-xs font-bold hover:bg-[#A30000] shadow-sm transition-all active:scale-95 cursor-pointer"
             >
               Save Profile
             </button>
@@ -801,15 +801,15 @@ export function renderProfilePage(container, navigate, query) {
         <button
           type="button"
           id="seller-create-close"
-          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5] flex items-center justify-center transition-colors shadow-2xs"
+          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6] flex items-center justify-center transition-colors shadow-2xs"
         >
           &times;
         </button>
 
         <div class="pr-8 mb-5 pb-3 border-b border-[#E7E3D9]">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Seller Registration</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Seller Registration</span>
           <h2 class="text-xl font-bold text-[#141413]">Create Seller Profile & List Store</h2>
-          <p class="text-xs text-[#57534E]">Upload your store cover image, product reels, and join MyMigo's store catalog.</p>
+          <p class="text-xs text-[#57534E]">Upload your store cover image, product reels, and join Shopmates's store catalog.</p>
         </div>
 
         <form id="create-seller-form" class="space-y-4">
@@ -822,7 +822,7 @@ export function renderProfilePage(container, navigate, query) {
                 id="new-seller-store-name"
                 required
                 placeholder="e.g. Lakshmi Silks & Weaves"
-                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
 
@@ -834,7 +834,7 @@ export function renderProfilePage(container, navigate, query) {
                 required
                 value="${escapeHtml(profile.name || '')}"
                 placeholder="e.g. Lakshmi Narayanan"
-                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
           </div>
@@ -849,7 +849,7 @@ export function renderProfilePage(container, navigate, query) {
                 required
                 value="${escapeHtml(profile.phone || profile.mobile || '')}"
                 placeholder="+91 98765 43210"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
 
@@ -860,7 +860,7 @@ export function renderProfilePage(container, navigate, query) {
                 id="new-seller-email"
                 value="${escapeHtml(profile.email || '')}"
                 placeholder="store@example.com"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
           </div>
@@ -869,7 +869,7 @@ export function renderProfilePage(container, navigate, query) {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-[#141413] mb-1" for="new-seller-city">City *</label>
-              <select id="new-seller-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]">
+              <select id="new-seller-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
                 ${['Coimbatore', 'Chennai', 'Bengaluru', 'Hyderabad', 'Madurai', 'Salem', 'Kochi', 'Mumbai', 'Delhi']
                   .map((c) => `<option value="${c}">${c}</option>`)
                   .join('')}
@@ -878,7 +878,7 @@ export function renderProfilePage(container, navigate, query) {
 
             <div>
               <label class="block text-xs font-semibold text-[#141413] mb-1" for="new-seller-category">Store Category *</label>
-              <select id="new-seller-category" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]">
+              <select id="new-seller-category" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
                 ${[
                   "Men's Fashion",
                   "Women's Fashion",
@@ -909,17 +909,17 @@ export function renderProfilePage(container, navigate, query) {
               rows="2"
               required
               placeholder="Tell shoppers about your fabrics, traditional weaves, collections, or custom stitching..."
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
             ></textarea>
           </div>
 
           <!-- UPLOAD COVER IMAGE -->
-          <div class="p-3.5 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9]">
-            <label class="block text-xs font-bold text-[#004643] mb-1.5">Store Card Image (Upload or URL)</label>
+          <div class="p-3.5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
+            <label class="block text-xs font-bold text-[#CD0000] mb-1.5">Store Card Image (Upload or URL)</label>
             <div class="flex items-center gap-3">
               <img id="new-seller-cover-preview" src="${escapeHtml(currentCover)}" alt="Cover" class="w-16 h-16 rounded-xl object-cover border border-[#DCD6C9] shrink-0" />
               <div class="flex-1 space-y-1.5">
-                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#F0EDE5] cursor-pointer shadow-2xs">
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#EFEDE6] cursor-pointer shadow-2xs">
                   <span>Upload Image File</span>
                   <input type="file" id="new-seller-cover-file" accept="image/*" class="hidden" />
                 </label>
@@ -928,17 +928,17 @@ export function renderProfilePage(container, navigate, query) {
                   id="new-seller-cover-url"
                   value="${escapeHtml(currentCover)}"
                   placeholder="Or enter image URL"
-                  class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                  class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                 />
               </div>
             </div>
           </div>
 
           <!-- UPLOAD STORE VIDEO REEL -->
-          <div class="p-3.5 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9]">
-            <label class="block text-xs font-bold text-[#004643] mb-1.5">Store Video Reel (Upload MP4 or URL)</label>
+          <div class="p-3.5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
+            <label class="block text-xs font-bold text-[#CD0000] mb-1.5">Store Video Reel (Upload MP4 or URL)</label>
             <div class="space-y-1.5">
-              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#F0EDE5] cursor-pointer shadow-2xs">
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#EFEDE6] cursor-pointer shadow-2xs">
                 <span>Upload Video (MP4 / WebM)</span>
                 <input type="file" id="new-seller-video-file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
               </label>
@@ -946,7 +946,7 @@ export function renderProfilePage(container, navigate, query) {
                 type="text"
                 id="new-seller-video-url"
                 placeholder="Or paste Instagram reel URL or video link"
-                class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
               <div id="new-seller-video-preview" class="mt-1"></div>
             </div>
@@ -959,7 +959,7 @@ export function renderProfilePage(container, navigate, query) {
               type="text"
               id="new-seller-ig"
               placeholder="https://www.instagram.com/yourstore/"
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
             />
           </div>
 
@@ -968,14 +968,14 @@ export function renderProfilePage(container, navigate, query) {
             <button
               type="button"
               id="seller-create-cancel"
-              class="px-4 py-2 rounded-full border border-[#DCD6C9] text-xs font-semibold text-[#57534E] hover:bg-[#F0EDE5]"
+              class="px-4 py-2 rounded-full border border-[#DCD6C9] text-xs font-semibold text-[#57534E] hover:bg-[#EFEDE6]"
             >
               Cancel
             </button>
             <button
               type="submit"
               id="seller-create-submit"
-              class="px-6 py-2 rounded-full bg-[#004643] text-white text-xs sm:text-sm font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-sm"
+              class="px-6 py-2 rounded-full bg-[#CD0000] text-white text-xs sm:text-sm font-bold hover:bg-[#A30000] active:scale-95 transition-all shadow-sm"
             >
               Publish Store Profile
             </button>
@@ -1030,7 +1030,7 @@ export function renderProfilePage(container, navigate, query) {
         `;
       } else {
         videoPreview.innerHTML = `
-          <p class="text-[11px] text-[#004643] font-semibold mt-1">Reel configured: ${escapeHtml(currentVideo)}</p>
+          <p class="text-[11px] text-[#CD0000] font-semibold mt-1">Reel configured: ${escapeHtml(currentVideo)}</p>
         `;
       }
     };

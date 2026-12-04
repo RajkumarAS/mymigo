@@ -75,7 +75,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
       <div class="max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-14 animate-fade-up">
         <!-- Header -->
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-widest text-[#004643]">Shopping Assistance</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#CD0000]">Shopping Assistance</p>
           <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-[#141413]">
             Book Your Shopping Session
           </h1>
@@ -87,7 +87,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
             matchedStore
               ? `
             <div class="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#DCD6C9] text-xs font-semibold text-[#141413] shadow-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#004643]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#CD0000]"></span>
               <span>Virtual Shopping Session for ${escapeHtml(matchedStore.name)} (${escapeHtml(matchedStore.city)})</span>
             </div>
           `
@@ -100,7 +100,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
           id="booking-confirmation"
           class="hidden mt-8 bg-white rounded-3xl border border-[#DCD6C9] p-8 sm:p-12 text-center shadow-xl"
         >
-          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mb-6">
+          <div class="w-16 h-16 mx-auto rounded-full bg-red-50 text-[#CD0000] flex items-center justify-center mb-6">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
@@ -110,11 +110,11 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
             Booking Request Received
           </h2>
           <p class="mt-3 text-base text-[#57534E] max-w-md mx-auto leading-relaxed">
-            Thank you. Your MyMigo request has been received. Our team will contact you shortly.
+            Thank you. Your Shopmates request has been received. Our team will contact you shortly.
           </p>
 
-          <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-2xl bg-[#E7E3D9] text-xs sm:text-sm font-semibold text-[#141413]">
-            <span>Reference ID: <strong id="confirmed-booking-id" class="text-[#004643]"></strong></span>
+          <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-2xl bg-[#EFEDE6] border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413]">
+            <span>Reference ID: <strong id="confirmed-booking-id" class="text-[#CD0000]"></strong></span>
             <span class="text-[#A8A29E]">•</span>
             <span id="confirmed-booking-slot" class="text-[#57534E]"></span>
           </div>
@@ -123,14 +123,14 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
             <button
               type="button"
               id="book-another-btn"
-              class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm"
+              class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
             >
               Submit Another Request
             </button>
             <a
               href="#/stores"
               data-book-nav="/stores"
-              class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold border border-[#DCD6C9] bg-white text-[#004643] hover:bg-[#F0EDE5] transition-colors"
+              class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold border border-[#DCD6C9] bg-white text-[#CD0000] hover:bg-[#EFEDE6] transition-colors"
             >
               Explore Stores
             </a>
@@ -153,7 +153,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                     </div>
                     <div>
                       <p class="text-xs uppercase tracking-wider text-[#A1A1AA] font-medium">
-                        ${matchedStore ? escapeHtml(matchedStore.name) : 'MyMigo'}
+                        ${matchedStore ? escapeHtml(matchedStore.name) : 'Shopmates'}
                       </p>
                       <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
                         Self Booked Shopping Session
@@ -163,7 +163,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
 
                   <!-- Requires Confirmation Badge -->
                   <div class="mt-5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#18181B] border border-[#27272A] text-xs font-medium text-[#D4D4D8]">
-                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                     <span>Requires confirmation</span>
@@ -181,7 +181,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
 
                     <!-- Shopping Assistance Option (NOT Google Meet) -->
                     <div class="flex items-center gap-2.5 text-[#E4E4E7]">
-                      <div class="w-5 h-5 rounded-md bg-[#004643] flex items-center justify-center shrink-0">
+                      <div class="w-5 h-5 rounded-md bg-[#CD0000] flex items-center justify-center shrink-0">
                         <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                         </svg>
@@ -206,13 +206,13 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                   <p class="text-xs uppercase tracking-wider text-[#71717A] font-semibold mb-2">Selected Time</p>
                   <div class="p-3.5 rounded-2xl bg-[#18181B] border border-[#27272A]">
                     <p class="text-sm font-semibold text-white">${escapeHtml(selectedDateFull)}</p>
-                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-md bg-[#004643] text-xs font-semibold text-white">${escapeHtml(selectedTime)}</span>
+                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-md bg-[#CD0000] text-xs font-semibold text-white">${escapeHtml(selectedTime)}</span>
                   </div>
 
                   <button
                     type="button"
                     id="btn-goto-details-left"
-                    class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-lg shadow-black/25"
+                    class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-lg shadow-black/25"
                   >
                     <span>Confirm &amp; Enter Details</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -290,14 +290,14 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                             data-cal-day="${day}"
                             class="h-10 sm:h-11 rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm font-medium transition-all relative ${
                               isSelected
-                                ? 'bg-[#004643] text-white font-bold shadow-lg shadow-black/30 ring-2 ring-[#004643]'
+                                ? 'bg-[#CD0000] text-white font-bold shadow-lg shadow-black/30 ring-2 ring-[#CD0000]'
                                 : 'text-[#E4E4E7] hover:bg-[#27272A] hover:text-white'
                             }"
                           >
                             <span>${day}</span>
                             ${
                               !isSelected
-                                ? `<span class="w-1 h-1 rounded-full ${isCurrentDay ? 'bg-[#F0EDE5]' : 'bg-[#52525B]'} mt-0.5"></span>`
+                                ? `<span class="w-1 h-1 rounded-full ${isCurrentDay ? 'bg-[#EFEDE6]' : 'bg-[#52525B]'} mt-0.5"></span>`
                                 : '<span class="w-1 h-1 rounded-full bg-white mt-0.5"></span>'
                             }
                           </button>
@@ -328,7 +328,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                     id="page-mode-preset"
                     class="py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer ${
                       timeMode === 'preset'
-                        ? 'bg-[#004643] text-white shadow-xs'
+                        ? 'bg-[#CD0000] text-white shadow-xs'
                         : 'text-[#A1A1AA] hover:text-white'
                     }"
                   >
@@ -339,7 +339,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                     id="page-mode-custom"
                     class="py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer ${
                       timeMode === 'custom'
-                        ? 'bg-[#004643] text-white shadow-xs'
+                        ? 'bg-[#CD0000] text-white shadow-xs'
                         : 'text-[#A1A1AA] hover:text-white'
                     }"
                   >
@@ -360,8 +360,8 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                           data-slot-btn="${escapeHtml(slot)}"
                           class="w-full py-2.5 px-3 rounded-xl border text-xs sm:text-sm text-center font-medium transition-all cursor-pointer ${
                             isSlotSelected
-                              ? 'border-[#004643] bg-[#004643] text-white font-semibold ring-2 ring-[#004643]'
-                              : 'border-[#27272A] bg-[#18181B] text-[#D4D4D8] hover:border-[#004643] hover:bg-[#202025] hover:text-white'
+                              ? 'border-[#CD0000] bg-[#CD0000] text-white font-semibold ring-2 ring-[#CD0000]'
+                              : 'border-[#27272A] bg-[#18181B] text-[#D4D4D8] hover:border-[#CD0000] hover:bg-[#202025] hover:text-white'
                           }"
                         >
                           ${escapeHtml(slot)}
@@ -380,7 +380,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                       </label>
                       <select
                         id="page-custom-start"
-                        class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#004643] outline-none cursor-pointer"
+                        class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
                       >
                         ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customStart === t ? 'selected' : ''}>${t}</option>`).join('')}
                       </select>
@@ -392,13 +392,13 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                       </label>
                       <select
                         id="page-custom-end"
-                        class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#004643] outline-none cursor-pointer"
+                        class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
                       >
                         ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customEnd === t ? 'selected' : ''}>${t}</option>`).join('')}
                       </select>
                     </div>
 
-                    <div class="p-3 rounded-xl bg-[#004643]/20 border border-[#004643]/40 text-xs text-[#A7F3D0]">
+                    <div class="p-3 rounded-xl bg-[#CD0000]/20 border border-[#CD0000]/40 text-xs text-[#A7F3D0]">
                       <p class="font-medium">Selected Session:</p>
                       <p class="text-sm font-bold text-white mt-0.5">${escapeHtml(selectedTime)}</p>
                     </div>
@@ -409,7 +409,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                 <button
                   type="button"
                   id="btn-goto-details-right"
-                  class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-lg shadow-black/25"
+                  class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-lg shadow-black/25"
                 >
                   <span>Next: Your Details</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -443,10 +443,10 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
 
               <!-- Selected Slot Badge -->
               <div class="px-4 py-2.5 rounded-2xl bg-[#18181B] border border-[#27272A] flex items-center gap-2.5 text-xs sm:text-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#004643] shrink-0 ring-2 ring-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#CD0000] shrink-0 ring-2 ring-white/20"></span>
                 <span class="font-semibold text-white">${escapeHtml(selectedDateOrdinal)}</span>
                 <span class="text-[#71717A]">•</span>
-                <span class="px-2 py-0.5 rounded-md bg-[#004643] text-white font-semibold text-xs">${escapeHtml(selectedTime)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[#CD0000] text-white font-semibold text-xs">${escapeHtml(selectedTime)}</span>
               </div>
             </div>
 
@@ -465,7 +465,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                 <!-- Customer Name -->
                 <div>
                   <label for="customerName" class="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
-                    Customer Name <span class="text-[#004643]">*</span>
+                    Customer Name <span class="text-[#CD0000]">*</span>
                   </label>
                   <input
                     id="customerName"
@@ -474,14 +474,14 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                     required
                     autocomplete="name"
                     placeholder="e.g., Meera Sundaram"
-                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#004643] focus:ring-1 focus:ring-[#004643]"
+                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000]"
                   />
                 </div>
 
                 <!-- WhatsApp Number (Required) -->
                 <div>
                   <label for="whatsappNumber" class="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
-                    WhatsApp Number <span class="text-[#004643]">*</span>
+                    WhatsApp Number <span class="text-[#CD0000]">*</span>
                   </label>
                   <input
                     id="whatsappNumber"
@@ -490,7 +490,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                     required
                     autocomplete="tel"
                     placeholder="e.g., +91 98765 43210"
-                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#004643] focus:ring-1 focus:ring-[#004643]"
+                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000]"
                   />
                 </div>
               </div>
@@ -499,13 +499,13 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                 <!-- City (Dropdown) -->
                 <div>
                   <label for="city" class="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
-                    City <span class="text-[#004643]">*</span>
+                    City <span class="text-[#CD0000]">*</span>
                   </label>
                   <select
                     id="city"
                     name="city"
                     required
-                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white focus:border-[#004643] focus:ring-1 focus:ring-[#004643]"
+                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000]"
                   >
                     <option value="">Select a city</option>
                     ${PUBLIC_CONFIG.cities
@@ -523,13 +523,13 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                 <!-- Store (Dropdown) -->
                 <div>
                   <label for="store" class="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
-                    Store <span class="text-[#004643]">*</span>
+                    Store <span class="text-[#CD0000]">*</span>
                   </label>
                   <select
                     id="store"
                     name="store"
                     required
-                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white focus:border-[#004643] focus:ring-1 focus:ring-[#004643]"
+                    class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000]"
                   >
                     <option value="">Select a store</option>
                   </select>
@@ -539,7 +539,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
               <!-- What are you looking for? -->
               <div>
                 <label for="requirement" class="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
-                  What are you looking for? <span class="text-[#004643]">*</span>
+                  What are you looking for? <span class="text-[#CD0000]">*</span>
                 </label>
                 <textarea
                   id="requirement"
@@ -547,7 +547,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                   rows="3"
                   required
                   placeholder='e.g., "Saree for wedding", "Cotton sarees under ₹2,000", "Men&#39;s shirts"'
-                  class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#004643] focus:ring-1 focus:ring-[#004643]"
+                  class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000]"
                 ></textarea>
               </div>
 
@@ -564,7 +564,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                   name="additionalNotes"
                   rows="3"
                   placeholder="Type any message, specific store requests, budget, or preferred fabrics..."
-                  class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#004643] focus:ring-1 focus:ring-[#004643]"
+                  class="w-full px-4 py-3 rounded-xl border border-[#27272A] bg-[#18181B] text-sm text-white placeholder:text-[#52525B] focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000]"
                 ></textarea>
               </div>
 
@@ -573,7 +573,7 @@ export async function renderBookSessionPage(container, navigate, queryParams) {
                 <button
                   type="submit"
                   id="submit-booking-btn"
-                  class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-[#004643] text-white hover:bg-[#003634] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 shadow-lg shadow-black/25"
+                  class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 shadow-lg shadow-black/25"
                 >
                   Submit Booking Request
                 </button>

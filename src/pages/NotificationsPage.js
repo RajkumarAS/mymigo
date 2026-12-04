@@ -77,7 +77,7 @@ export function renderNotificationsPage(container, navigate) {
         avatars: [
           'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&q=80',
         ],
-        badge: { type: 'cart', bg: 'bg-[#004643]' },
+        badge: { type: 'cart', bg: 'bg-[#CD0000]' },
         html: '<span class="font-bold text-[#141413]">jeelashnhttpsyoutube.comjeelas</span> booked a session from your store.',
         time: '13h',
         rightType: 'chevron',
@@ -123,7 +123,7 @@ export function renderNotificationsPage(container, navigate) {
         avatars: [
           'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
         ],
-        badge: { type: 'cart', bg: 'bg-[#004643]' },
+        badge: { type: 'cart', bg: 'bg-[#CD0000]' },
         html: '<span class="font-bold text-[#141413]">Priya Ramachandran</span> booked a live video shopping session at Kalyani Cotton.',
         time: '2d',
         rightType: 'button',
@@ -135,8 +135,8 @@ export function renderNotificationsPage(container, navigate) {
         category: 'Earnings',
         type: 'connection',
         isIconAvatar: true,
-        iconBg: 'bg-emerald-100 text-[#004643]',
-        html: '<span class="font-bold text-[#141413]">Ananya Sundaram</span> added you to her shopping circle on Migo Connect.',
+        iconBg: 'bg-red-100 text-[#CD0000]',
+        html: '<span class="font-bold text-[#141413]">Ananya Sundaram</span> added you to her shopping circle on Shopmates Connect.',
         time: '4d',
         rightType: 'chevron',
         actionRoute: '/connect',
@@ -176,27 +176,27 @@ export function renderNotificationsPage(container, navigate) {
   function renderBadgeIcon(badge) {
     switch (badge.type) {
       case 'heart':
-        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#F0EDE5] shadow-xs">
+        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#EFEDE6] shadow-xs">
           <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         </span>`;
       case 'bag':
-        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#F0EDE5] shadow-xs">
+        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#EFEDE6] shadow-xs">
           <svg class="w-2.5 h-2.5 fill-none stroke-current" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
         </span>`;
       case 'comment':
-        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#F0EDE5] shadow-xs">
+        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#EFEDE6] shadow-xs">
           <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
         </span>`;
       case 'cart':
-        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#F0EDE5] shadow-xs">
+        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#EFEDE6] shadow-xs">
           <svg class="w-2.5 h-2.5 fill-none stroke-current" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
         </span>`;
       case 'share':
-        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#F0EDE5] shadow-xs">
+        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#EFEDE6] shadow-xs">
           <svg class="w-2.5 h-2.5 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </span>`;
       case 'crown':
-        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#F0EDE5] shadow-xs">
+        return `<span class="w-4 h-4 rounded-full ${badge.bg} text-white flex items-center justify-center absolute -bottom-0.5 -right-0.5 ring-2 ring-[#EFEDE6] shadow-xs">
           <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5m14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
         </span>`;
       default:
@@ -260,7 +260,7 @@ export function renderNotificationsPage(container, navigate) {
       return `
         <button
           type="button"
-          class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#004643]/10 text-[#004643] hover:bg-[#004643] hover:text-white transition-colors shrink-0"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#CD0000]/10 text-[#CD0000] hover:bg-[#CD0000] hover:text-white transition-colors shrink-0"
         >
           ${item.buttonText}
         </button>
@@ -293,7 +293,7 @@ export function renderNotificationsPage(container, navigate) {
               (item) => `
             <div
               data-notif-action="${item.actionRoute}"
-              class="py-3 px-2 sm:px-3 flex items-center justify-between gap-3.5 hover:bg-[#F0EDE5]/60 rounded-2xl cursor-pointer transition-colors"
+              class="py-3 px-2 sm:px-3 flex items-center justify-between gap-3.5 hover:bg-[#EFEDE6]/60 rounded-2xl cursor-pointer transition-colors"
             >
               <div class="flex items-center gap-3 min-w-0 flex-1">
                 ${renderAvatar(item)}
@@ -326,7 +326,7 @@ export function renderNotificationsPage(container, navigate) {
             id="notif-back-btn"
             type="button"
             aria-label="Back"
-            class="p-2 -ml-2 text-[#141413] hover:text-[#004643] active:scale-95 transition-transform rounded-full"
+            class="p-2 -ml-2 text-[#141413] hover:text-[#CD0000] active:scale-95 transition-transform rounded-full"
           >
             <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <polyline points="15 18 9 12 15 6"></polyline>
@@ -342,7 +342,7 @@ export function renderNotificationsPage(container, navigate) {
               <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
               <path d="M13.73 21a2 2 0 01-3.46 0"></path>
             </svg>
-            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FF2E7E] ring-2 ring-[#F0EDE5]"></span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FF2E7E] ring-2 ring-[#EFEDE6]"></span>
           </div>
         </div>
 
@@ -356,8 +356,8 @@ export function renderNotificationsPage(container, navigate) {
               data-filter="${filter}"
               class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ${
                 activeFilter === filter
-                  ? 'bg-[#004643] text-white shadow-xs'
-                  : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:bg-[#F0EDE5]'
+                  ? 'bg-[#CD0000] text-white shadow-xs'
+                  : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:bg-[#EFEDE6]'
               }"
             >
               ${filter}
@@ -383,7 +383,7 @@ export function renderNotificationsPage(container, navigate) {
             <button
               id="see-more-btn"
               type="button"
-              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-[#DCD6C9] text-[#004643] hover:bg-[#004643] hover:text-white transition-all shadow-xs active:scale-95"
+              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-[#DCD6C9] text-[#CD0000] hover:bg-[#CD0000] hover:text-white transition-all shadow-xs active:scale-95"
             >
               <span>See more</span>
               <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">

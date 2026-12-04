@@ -37,7 +37,7 @@ export function openImageGalleryModal(product, video, onBuyClick = null) {
           <img
             src="${escapeHtml(video.avatar || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=100&q=80')}"
             alt="${escapeHtml(video.storeName || '')}"
-            class="w-7 h-7 rounded-full object-cover ring-1 ring-emerald-400 shrink-0"
+            class="w-7 h-7 rounded-full object-cover ring-1 ring-[#CD0000] shrink-0"
           />
           <div class="min-w-0">
             <h3 class="text-xs font-bold text-white truncate leading-tight">${escapeHtml(product.name)}</h3>
@@ -104,7 +104,7 @@ export function openImageGalleryModal(product, video, onBuyClick = null) {
             data-gallery-thumb-idx="${idx}"
             class="gallery-thumb-btn aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer relative ${
               idx === 0
-                ? 'border-emerald-400 ring-2 ring-emerald-400/40 scale-102'
+                ? 'border-[#CD0000] ring-2 ring-[#CD0000]/40 scale-102'
                 : 'border-white/15 opacity-70 hover:opacity-100 hover:border-white/40'
             }"
           >
@@ -120,7 +120,7 @@ export function openImageGalleryModal(product, video, onBuyClick = null) {
         <div>
           <span class="text-[10px] text-[#A1A1AA] uppercase tracking-wider font-semibold block">Price</span>
           <div class="flex items-baseline gap-1.5">
-            <span class="text-base sm:text-lg font-black text-emerald-400">${escapeHtml(product.price)}</span>
+            <span class="text-base sm:text-lg font-black text-red-400">${escapeHtml(product.price)}</span>
             ${product.originalPrice ? `<span class="text-xs text-[#71717A] line-through">${escapeHtml(product.originalPrice)}</span>` : ''}
           </div>
         </div>
@@ -128,10 +128,10 @@ export function openImageGalleryModal(product, video, onBuyClick = null) {
         <button
           type="button"
           id="gallery-buy-btn"
-          class="flex-1 max-w-[200px] py-2.5 px-4 rounded-xl bg-[#004643] hover:bg-[#003634] active:scale-95 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-1.5 border border-emerald-400/40 cursor-pointer"
+          class="flex-1 max-w-[200px] py-2.5 px-4 rounded-xl bg-[#CD0000] hover:bg-[#A30000] active:scale-95 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-1.5 border border-red-400/40 cursor-pointer"
         >
           <span>Buy Now</span>
-          <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-red-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </button>
@@ -161,7 +161,7 @@ export function openImageGalleryModal(product, video, onBuyClick = null) {
     thumbBtns.forEach((btn, bIdx) => {
       if (bIdx === idx) {
         btn.className =
-          'gallery-thumb-btn aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer relative border-emerald-400 ring-2 ring-emerald-400/40 scale-102';
+          'gallery-thumb-btn aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer relative border-[#CD0000] ring-2 ring-[#CD0000]/40 scale-102';
       } else {
         btn.className =
           'gallery-thumb-btn aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer relative border-white/15 opacity-70 hover:opacity-100 hover:border-white/40';

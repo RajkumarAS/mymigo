@@ -46,7 +46,7 @@ export function openQuickBuyModal(product, video, onOrderComplete = null) {
     const pinInput = modal.querySelector('#quick-buy-pincode');
     const pin = pinInput ? pinInput.value.trim() : deliveryPincode;
 
-    const msg = `Hi ${video.storeName}! 🛍️ I want to buy from your festive kurti collection on MyMigo:
+    const msg = `Hi ${video.storeName}! 🛍️ I want to buy from your festive kurti collection on Shopmates:
 • Item: ${product.name}
 • Price: ${product.price}
 • Size: ${selectedSize}
@@ -73,7 +73,7 @@ Please confirm availability and share payment link!`;
         type="button"
         id="quick-buy-close"
         aria-label="Close"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5] flex items-center justify-center transition-colors cursor-pointer text-lg font-bold shadow-2xs z-10"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6] flex items-center justify-center transition-colors cursor-pointer text-lg font-bold shadow-2xs z-10"
       >
         &times;
       </button>
@@ -83,7 +83,7 @@ Please confirm availability and share payment link!`;
         <img
           src="${escapeHtml(video.avatar || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=100&q=80')}"
           alt="${escapeHtml(video.storeName)}"
-          class="w-8 h-8 rounded-full object-cover ring-1.5 ring-emerald-500 shrink-0"
+          class="w-8 h-8 rounded-full object-cover ring-1.5 ring-[#CD0000] shrink-0"
         />
         <div class="min-w-0">
           <p class="text-xs font-bold text-[#141413] truncate">${escapeHtml(video.storeName)}</p>
@@ -92,7 +92,7 @@ Please confirm availability and share payment link!`;
       </div>
 
       <!-- Product Showcase Row (Fixed width for mobile, click image to open 4-image gallery) -->
-      <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] mb-3.5 w-full box-border overflow-hidden">
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] mb-3.5 w-full box-border overflow-hidden">
         <div
           class="relative shrink-0 cursor-pointer group rounded-xl overflow-hidden shadow-xs"
           style="width: 76px; height: 92px; min-width: 76px; max-width: 76px;"
@@ -112,7 +112,7 @@ Please confirm availability and share payment link!`;
 
         <div class="flex-1 min-w-0 flex flex-col justify-between overflow-hidden">
           <div>
-            <span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#004643]/10 text-[#004643] uppercase tracking-wider mb-1">
+            <span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#CD0000]/10 text-[#CD0000] uppercase tracking-wider mb-1">
               ${escapeHtml(product.category || 'Festive Collection')}
             </span>
             <h3 class="text-xs sm:text-sm font-bold text-[#141413] leading-snug truncate block w-full" title="${escapeHtml(product.name)}">
@@ -120,9 +120,9 @@ Please confirm availability and share payment link!`;
             </h3>
           </div>
           <div class="flex items-baseline gap-2 mt-1">
-            <span class="text-base sm:text-lg font-black text-[#004643] shrink-0">${escapeHtml(product.price)}</span>
+            <span class="text-base sm:text-lg font-black text-[#CD0000] shrink-0">${escapeHtml(product.price)}</span>
             ${product.originalPrice ? `<span class="text-xs text-[#78716C] line-through shrink-0">${escapeHtml(product.originalPrice)}</span>` : ''}
-            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">In Stock</span>
+            <span class="text-[10px] font-bold text-[#CD0000] bg-red-50 px-1.5 py-0.5 rounded border border-red-200 shrink-0">In Stock</span>
           </div>
         </div>
       </div>
@@ -141,14 +141,14 @@ Please confirm availability and share payment link!`;
             inputmode="numeric"
             value="641001"
             placeholder="Enter 6-digit Pincode"
-            class="w-full h-10 pl-3.5 pr-12 rounded-xl border border-[#DCD6C9] text-xs font-bold text-[#141413] bg-white focus:outline-none focus:border-[#004643] transition-colors"
+            class="w-full h-10 pl-3.5 pr-12 rounded-xl border border-[#DCD6C9] text-xs font-bold text-[#141413] bg-white focus:outline-none focus:border-[#CD0000] transition-colors"
           />
           <button
             type="button"
             id="quick-buy-pincode-submit-btn"
             aria-label="Check Pincode"
             title="Verify Pincode"
-            class="absolute right-1 w-8 h-8 rounded-lg bg-[#004643] hover:bg-[#003634] active:scale-95 text-white flex items-center justify-center transition-all cursor-pointer shadow-xs"
+            class="absolute right-1 w-8 h-8 rounded-lg bg-[#CD0000] hover:bg-[#A30000] active:scale-95 text-white flex items-center justify-center transition-all cursor-pointer shadow-xs"
           >
             <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -158,13 +158,13 @@ Please confirm availability and share payment link!`;
 
         <!-- Dynamic Message Box -->
         <div id="pincode-status-box" class="mt-2">
-          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-center gap-2.5 animate-fade-in shadow-2xs">
-            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 font-bold">✓</span>
+          <div class="p-2.5 rounded-xl bg-red-50 border border-red-300 text-[#CD0000] flex items-center gap-2.5 animate-fade-in shadow-2xs">
+            <span class="w-5 h-5 rounded-full bg-[#CD0000] text-white flex items-center justify-center text-xs shrink-0 font-bold">✓</span>
             <div class="min-w-0 flex-1">
-              <p class="font-extrabold text-xs text-emerald-800 flex items-center gap-1 leading-none">
+              <p class="font-extrabold text-xs text-[#CD0000] flex items-center gap-1 leading-none">
                 <span>⚡ Next Day Delivery Available</span>
               </p>
-              <p class="text-[11px] text-emerald-700 leading-tight mt-0.5">
+              <p class="text-[11px] text-[#CD0000] leading-tight mt-0.5">
                 Guaranteed delivery by tomorrow, 8:00 PM to pincode <strong id="pincode-confirmed-val">641001</strong>.
               </p>
             </div>
@@ -176,7 +176,7 @@ Please confirm availability and share payment link!`;
       <div class="mb-3.5">
         <div class="flex items-center justify-between mb-1.5">
           <label class="block text-xs font-bold text-[#141413]">Select Kurti Size</label>
-          <span class="text-[10px] text-[#78716C]">Selected: <strong class="text-[#004643] font-bold" id="selected-size-label">M (38)</strong></span>
+          <span class="text-[10px] text-[#78716C]">Selected: <strong class="text-[#CD0000] font-bold" id="selected-size-label">M (38)</strong></span>
         </div>
         <div class="grid grid-cols-5 gap-1.5" id="size-options-container">
           ${sizes
@@ -189,8 +189,8 @@ Please confirm availability and share payment link!`;
                 data-size-label="${escapeHtml(s.label)}"
                 class="size-pill-btn py-2 px-1 rounded-xl text-xs font-bold transition-all border cursor-pointer text-center ${
                   isSelected
-                    ? 'bg-[#004643] text-white border-[#004643] shadow-xs'
-                    : 'bg-white text-[#57534E] border-[#DCD6C9] hover:border-[#004643]'
+                    ? 'bg-[#CD0000] text-white border-[#CD0000] shadow-xs'
+                    : 'bg-white text-[#57534E] border-[#DCD6C9] hover:border-[#CD0000]'
                 }"
               >
                 ${s.label}
@@ -206,9 +206,9 @@ Please confirm availability and share payment link!`;
         <div>
           <label class="block text-xs font-bold text-[#141413] mb-1.5">Quantity</label>
           <div class="flex items-center border border-[#DCD6C9] rounded-xl overflow-hidden bg-white">
-            <button type="button" id="qty-minus-btn" class="w-9 h-9 flex items-center justify-center font-bold text-base text-[#57534E] hover:bg-[#F0EDE5] cursor-pointer">&minus;</button>
+            <button type="button" id="qty-minus-btn" class="w-9 h-9 flex items-center justify-center font-bold text-base text-[#57534E] hover:bg-[#EFEDE6] cursor-pointer">&minus;</button>
             <span id="qty-display" class="flex-1 text-center font-bold text-xs">1</span>
-            <button type="button" id="qty-plus-btn" class="w-9 h-9 flex items-center justify-center font-bold text-base text-[#57534E] hover:bg-[#F0EDE5] cursor-pointer">+</button>
+            <button type="button" id="qty-plus-btn" class="w-9 h-9 flex items-center justify-center font-bold text-base text-[#57534E] hover:bg-[#EFEDE6] cursor-pointer">+</button>
           </div>
         </div>
 
@@ -219,7 +219,7 @@ Please confirm availability and share payment link!`;
             id="quick-buy-city"
             value="${escapeHtml(video.city || 'Chennai')}"
             placeholder="Your city"
-            class="w-full h-9 px-3 rounded-xl border border-[#DCD6C9] text-xs font-medium bg-white focus:outline-none focus:border-[#004643]"
+            class="w-full h-9 px-3 rounded-xl border border-[#DCD6C9] text-xs font-medium bg-white focus:outline-none focus:border-[#CD0000]"
           />
         </div>
       </div>
@@ -231,7 +231,7 @@ Please confirm availability and share payment link!`;
           type="text"
           id="quick-buy-note"
           placeholder="e.g. Urgent delivery needed / Gift packing"
-          class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+          class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
         />
       </div>
 
@@ -241,7 +241,7 @@ Please confirm availability and share payment link!`;
         <button
           type="button"
           id="instant-buy-now-btn"
-          class="w-full py-3 px-4 rounded-xl bg-[#004643] hover:bg-[#003634] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer border border-emerald-400/40"
+          class="w-full py-3 px-4 rounded-xl bg-[#CD0000] hover:bg-[#A30000] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer border border-red-400/40"
         >
           <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -267,9 +267,9 @@ Please confirm availability and share payment link!`;
         <button
           type="button"
           id="book-video-call-btn"
-          class="w-full py-2 px-4 rounded-xl bg-white hover:bg-[#F0EDE5] border border-[#DCD6C9] text-[#004643] font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+          class="w-full py-2 px-4 rounded-xl bg-white hover:bg-[#EFEDE6] border border-[#DCD6C9] text-[#CD0000] font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
         >
-          <svg class="w-3.5 h-3.5 text-[#004643]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-[#CD0000]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -309,13 +309,13 @@ Please confirm availability and share payment link!`;
       deliveryPincode = rawVal;
       isPincodeVerified = true;
       pincodeStatusBox.innerHTML = `
-        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-center gap-2.5 animate-fade-in shadow-2xs">
-          <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 font-bold">✓</span>
+        <div class="p-2.5 rounded-xl bg-red-50 border border-red-300 text-[#CD0000] flex items-center gap-2.5 animate-fade-in shadow-2xs">
+          <span class="w-5 h-5 rounded-full bg-[#CD0000] text-white flex items-center justify-center text-xs shrink-0 font-bold">✓</span>
           <div class="min-w-0 flex-1">
-            <p class="font-extrabold text-xs text-emerald-800 flex items-center gap-1 leading-none">
+            <p class="font-extrabold text-xs text-[#CD0000] flex items-center gap-1 leading-none">
               <span>⚡ Next Day Delivery Available</span>
             </p>
-            <p class="text-[11px] text-emerald-700 leading-tight mt-0.5">
+            <p class="text-[11px] text-[#CD0000] leading-tight mt-0.5">
               Guaranteed delivery by tomorrow, 8:00 PM to pincode <strong id="pincode-confirmed-val">${escapeHtml(rawVal)}</strong>.
             </p>
           </div>
@@ -348,10 +348,10 @@ Please confirm availability and share payment link!`;
       const sizeLabel = btn.getAttribute('data-size-label');
       modal.querySelectorAll('.size-pill-btn').forEach((b) => {
         b.className =
-          'size-pill-btn py-2 px-1 rounded-xl text-xs font-bold transition-all border cursor-pointer text-center bg-white text-[#57534E] border-[#DCD6C9] hover:border-[#004643]';
+          'size-pill-btn py-2 px-1 rounded-xl text-xs font-bold transition-all border cursor-pointer text-center bg-white text-[#57534E] border-[#DCD6C9] hover:border-[#CD0000]';
       });
       btn.className =
-        'size-pill-btn py-2 px-1 rounded-xl text-xs font-bold transition-all border cursor-pointer text-center bg-[#004643] text-white border-[#004643] shadow-xs';
+        'size-pill-btn py-2 px-1 rounded-xl text-xs font-bold transition-all border cursor-pointer text-center bg-[#CD0000] text-white border-[#CD0000] shadow-xs';
       const labelEl = modal.querySelector('#selected-size-label');
       if (labelEl) labelEl.textContent = sizeLabel;
       updateWhatsAppHref();
@@ -384,15 +384,15 @@ Please confirm availability and share payment link!`;
 
     cardEl.innerHTML = `
       <div class="text-center py-4 animate-fade-in">
-        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-3 shadow-inner">
+        <div class="w-16 h-16 mx-auto rounded-full bg-red-100 text-[#CD0000] flex items-center justify-center text-3xl mb-3 shadow-inner">
           ✓
         </div>
         <h3 class="text-xl font-extrabold text-[#141413]">Order Placed Successfully!</h3>
-        <p class="text-xs text-emerald-700 font-bold mt-1 flex items-center justify-center gap-1">
+        <p class="text-xs text-[#CD0000] font-bold mt-1 flex items-center justify-center gap-1">
           <span>⚡ Next Day Delivery Available &amp; Scheduled</span>
         </p>
 
-        <div class="mt-4 p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] text-left text-xs space-y-2">
+        <div class="mt-4 p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] text-left text-xs space-y-2">
           <div class="flex justify-between">
             <span class="text-[#78716C]">Order Reference:</span>
             <span class="font-mono font-bold text-[#141413]">#${orderId}</span>
@@ -407,15 +407,15 @@ Please confirm availability and share payment link!`;
           </div>
           <div class="flex justify-between">
             <span class="text-[#78716C]">Boutique:</span>
-            <span class="font-bold text-[#004643]">${escapeHtml(video.storeName)} (${escapeHtml(video.city)})</span>
+            <span class="font-bold text-[#CD0000]">${escapeHtml(video.storeName)} (${escapeHtml(video.city)})</span>
           </div>
           <div class="flex justify-between">
             <span class="text-[#78716C]">Delivery Pincode:</span>
-            <span class="font-bold text-emerald-800">${escapeHtml(finalPincode)} (Next Day by 8 PM)</span>
+            <span class="font-bold text-[#CD0000]">${escapeHtml(finalPincode)} (Next Day by 8 PM)</span>
           </div>
           <div class="flex justify-between border-t border-[#DCD6C9] pt-2">
             <span class="font-bold text-[#141413]">Total Amount:</span>
-            <span class="font-extrabold text-[#004643] text-sm">${calculateTotalFormatted()}</span>
+            <span class="font-extrabold text-[#CD0000] text-sm">${calculateTotalFormatted()}</span>
           </div>
         </div>
 
@@ -433,7 +433,7 @@ Please confirm availability and share payment link!`;
           <button
             type="button"
             id="order-success-done-btn"
-            class="w-full py-2.5 px-4 rounded-xl bg-[#004643] text-white font-bold text-xs hover:bg-[#003634] active:scale-95 transition-all cursor-pointer"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#CD0000] text-white font-bold text-xs hover:bg-[#A30000] active:scale-95 transition-all cursor-pointer"
           >
             Continue Shopping
           </button>
@@ -442,7 +442,7 @@ Please confirm availability and share payment link!`;
     `;
 
     const cleanPhone = getCleanPhone(video.whatsappNumber);
-    const orderMsg = `Hi ${video.storeName}! I just placed Order #${orderId} on MyMigo:
+    const orderMsg = `Hi ${video.storeName}! I just placed Order #${orderId} on Shopmates:
 • Item: ${product.name}
 • Size: ${selectedSize} (Qty: ${quantity})
 • Total: ${calculateTotalFormatted()}

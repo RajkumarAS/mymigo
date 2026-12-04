@@ -1,11 +1,11 @@
 {
-  "name": "MyMigo — Shop From Anywhere",
-  "short_name": "MyMigo",
-  "description": "Discover trusted stores and get help shopping from anywhere with MyMigo.",
+  "name": "Shopmates — Shop From Anywhere",
+  "short_name": "Shopmates",
+  "description": "Discover trusted stores and get help shopping from anywhere with Shopmates.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F0EDE5",
-  "theme_color": "#F0EDE5",
+  "background_color": "#EFEDE6",
+  "theme_color": "#EFEDE6",
   "icons": [
     {
       "src": "./assets/icon-192.png",

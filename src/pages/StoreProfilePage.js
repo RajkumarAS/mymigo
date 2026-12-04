@@ -1,4 +1,4 @@
-// Store Profile Page — Instagram Business Profile Model for MyMigo
+// Store Profile Page — Instagram Business Profile Model for Shopmates
 // Supports:
 // 1. Seller & Customer views with Edit Store Profile (change photo, name, bio, place).
 // 2. Story Highlights row with "+" button at first position (Add Highlight) and fullscreen Story Viewer.
@@ -102,7 +102,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
         <button
           type="button"
           id="back-to-stores-fallback-btn"
-          class="mt-6 inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm cursor-pointer"
+          class="mt-6 inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer"
         >
           Back to Explore Stores
         </button>
@@ -166,7 +166,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
           <button
             type="button"
             id="store-back-btn"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] hover:bg-[#F0EDE5] transition-colors shadow-2xs cursor-pointer active:scale-95 shrink-0"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] hover:bg-[#EFEDE6] transition-colors shadow-2xs cursor-pointer active:scale-95 shrink-0"
             title="Back to Stores"
           >
             <svg class="w-4 h-4 text-[#57534E]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -185,7 +185,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             <span class="text-sm sm:text-base font-extrabold text-[#141413] truncate">
               @${escapeHtml(profileData.handle)}
             </span>
-            <svg class="w-4 h-4 text-[#004643] shrink-0" fill="currentColor" viewBox="0 0 24 24" title="Verified Partner Boutique">
+            <svg class="w-4 h-4 text-[#CD0000] shrink-0" fill="currentColor" viewBox="0 0 24 24" title="Verified Partner Boutique">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
             </svg>
             <svg class="w-3.5 h-3.5 text-[#78716C] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -202,7 +202,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
               class="p-2 rounded-full border transition-all cursor-pointer shadow-2xs active:scale-95 ${
                 isLoved
                   ? 'bg-rose-50 border-rose-300 text-rose-600 ring-2 ring-rose-200/50'
-                  : 'bg-white border-[#DCD6C9] text-[#78716C] hover:bg-[#F0EDE5] hover:text-rose-600'
+                  : 'bg-white border-[#DCD6C9] text-[#78716C] hover:bg-[#EFEDE6] hover:text-rose-600'
               }"
               title="${isLoved ? 'In My Loves (tap to remove)' : 'Add to My Loves'}"
               aria-label="${isLoved ? 'Remove from My Loves' : 'Add to My Loves'}"
@@ -216,7 +216,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             <button
               type="button"
               id="store-share-btn"
-              class="p-2 rounded-full bg-white border border-[#DCD6C9] text-[#141413] hover:bg-[#F0EDE5] transition-colors shadow-2xs cursor-pointer active:scale-95"
+              class="p-2 rounded-full bg-white border border-[#DCD6C9] text-[#141413] hover:bg-[#EFEDE6] transition-colors shadow-2xs cursor-pointer active:scale-95"
               title="Share Store Profile"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -258,13 +258,13 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                   type="button"
                   id="seller-edit-avatar-btn"
                   title="Change Profile Picture"
-                  class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#004643] hover:bg-[#003634] text-white flex items-center justify-center text-xs font-bold border-2 border-white shadow-md cursor-pointer transition-transform active:scale-95"
+                  class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#CD0000] hover:bg-[#A30000] text-white flex items-center justify-center text-xs font-bold border-2 border-white shadow-md cursor-pointer transition-transform active:scale-95"
                 >
                   📷
                 </button>
               `
                   : `
-                <span class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#004643] text-white flex items-center justify-center text-[10px] font-bold border-2 border-white shadow-xs" title="Live Video Available">
+                <span class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#CD0000] text-white flex items-center justify-center text-[10px] font-bold border-2 border-white shadow-xs" title="Live Video Available">
                   📹
                 </span>
               `
@@ -286,7 +286,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                 <span class="block text-[11px] sm:text-xs text-[#78716C] font-medium">Connections</span>
               </div>
               <div class="p-1 sm:p-2">
-                <span class="block text-base sm:text-xl font-extrabold text-[#004643] tracking-tight">
+                <span class="block text-base sm:text-xl font-extrabold text-[#CD0000] tracking-tight">
                   ${escapeHtml(profileData.stats.products)}
                 </span>
                 <span class="block text-[11px] sm:text-xs text-[#78716C] font-medium">Products</span>
@@ -302,7 +302,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                 <h1 class="text-base sm:text-xl font-bold text-[#141413]">
                   ${escapeHtml(profileData.name)}
                 </h1>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#004643]/10 text-[#004643] tracking-wide">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#CD0000]/10 text-[#CD0000] tracking-wide">
                   ${escapeHtml(profileData.category)}
                 </span>
               </div>
@@ -339,7 +339,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                 <span>📍</span> ${escapeHtml(profileData.address || profileData.city)}
               </span>
               <span class="text-[#DCD6C9]">•</span>
-              <span class="text-emerald-700 font-bold flex items-center gap-1">
+              <span class="text-[#CD0000] font-bold flex items-center gap-1">
                 <span>⚡</span> Next Day Delivery
               </span>
             </div>
@@ -350,9 +350,9 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             <button
               type="button"
               id="store-book-call-btn"
-              class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#004643] hover:bg-[#003634] active:scale-98 text-white transition-all shadow-sm cursor-pointer"
+              class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#CD0000] hover:bg-[#A30000] active:scale-98 text-white transition-all shadow-sm cursor-pointer"
             >
-              <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-red-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
               <span>Book Video Call</span>
@@ -365,7 +365,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
               class="shrink-0 inline-flex items-center justify-center gap-1.5 py-3 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer border active:scale-95 ${
                 isLoved
                   ? 'bg-rose-50 text-rose-700 border-rose-300 ring-2 ring-rose-200/50'
-                  : 'bg-white text-[#44403C] border-[#DCD6C9] hover:bg-[#F0EDE5] hover:text-rose-600'
+                  : 'bg-white text-[#44403C] border-[#DCD6C9] hover:bg-[#EFEDE6] hover:text-rose-600'
               }"
               title="${isLoved ? 'In My Loves (tap to remove)' : 'Add to My Loves'}"
               aria-label="${isLoved ? 'In My Loves' : 'Add to My Loves'}"
@@ -378,19 +378,19 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
           </div>
 
           <!-- Story Highlights Row (Sellers see "+" Add Button at First Position) -->
-          <div class="flex items-center gap-3 sm:gap-5 pt-5 mt-4 border-t border-[#F0EDE5] overflow-x-auto no-scrollbar pb-1">
+          <div class="flex items-center gap-3 sm:gap-5 pt-5 mt-4 border-t border-[#EFEDE6] overflow-x-auto no-scrollbar pb-1">
             
             ${
               isSellerMode
                 ? `
               <!-- "+" Add Highlight Button (Seller Only) -->
               <div class="flex flex-col items-center gap-1 shrink-0 cursor-pointer group" id="add-highlight-trigger-btn">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-dashed border-[#004643] bg-[#004643]/5 group-hover:bg-[#004643]/15 flex items-center justify-center transition-all group-hover:scale-105 shadow-xs">
-                  <svg class="w-6 h-6 text-[#004643]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-dashed border-[#CD0000] bg-[#CD0000]/5 group-hover:bg-[#CD0000]/15 flex items-center justify-center transition-all group-hover:scale-105 shadow-xs">
+                  <svg class="w-6 h-6 text-[#CD0000]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
                 </div>
-                <span class="text-[10px] sm:text-[11px] font-bold text-[#004643] group-hover:underline">
+                <span class="text-[10px] sm:text-[11px] font-bold text-[#CD0000] group-hover:underline">
                   + New
                 </span>
               </div>
@@ -407,7 +407,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                 data-open-story-highlight="${escapeHtml(hl.id || hl.title)}"
                 title="View ${escapeHtml(hl.title)} Story"
               >
-                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-[2px] border-2 border-[#DCD6C9] group-hover:border-[#004643] transition-all overflow-hidden group-hover:scale-105 shadow-xs">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-[2px] border-2 border-[#DCD6C9] group-hover:border-[#CD0000] transition-all overflow-hidden group-hover:scale-105 shadow-xs">
                   <img
                     src="${escapeHtml(hl.img)}"
                     alt="${escapeHtml(hl.title)}"
@@ -434,8 +434,8 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             data-profile-tab="products"
             class="flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'products'
-                ? 'bg-[#004643] text-white shadow-sm'
-                : 'text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5]'
+                ? 'bg-[#CD0000] text-white shadow-sm'
+                : 'text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6]'
             }"
           >
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -450,8 +450,8 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             data-profile-tab="videos"
             class="flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'videos'
-                ? 'bg-[#004643] text-white shadow-sm'
-                : 'text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5]'
+                ? 'bg-[#CD0000] text-white shadow-sm'
+                : 'text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6]'
             }"
           >
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -467,8 +467,8 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             data-profile-tab="photos"
             class="flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'photos'
-                ? 'bg-[#004643] text-white shadow-sm'
-                : 'text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5]'
+                ? 'bg-[#CD0000] text-white shadow-sm'
+                : 'text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6]'
             }"
           >
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -499,15 +499,15 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                     id="shop-by-toggle-btn"
                     aria-expanded="${isShopByOpen}"
                     title="Shop By Category"
-                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#004643] hover:bg-[#003634] active:scale-95 text-white text-xs font-bold shadow-xs cursor-pointer transition-all shrink-0 group ${
-                      isShopByOpen ? 'ring-2 ring-emerald-400/50' : ''
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#CD0000] hover:bg-[#A30000] active:scale-95 text-white text-xs font-bold shadow-xs cursor-pointer transition-all shrink-0 group ${
+                      isShopByOpen ? 'ring-2 ring-[#CD0000]/50' : ''
                     }"
                   >
-                    <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 text-red-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
                     <span>Shop By: ${selectedCategory === 'All' ? 'All' : escapeHtml(selectedCategory)}</span>
-                    <svg class="shop-by-caret w-3.5 h-3.5 text-emerald-300 transition-transform duration-200 shrink-0 ${
+                    <svg class="shop-by-caret w-3.5 h-3.5 text-red-300 transition-transform duration-200 shrink-0 ${
                       isShopByOpen ? 'rotate-180' : ''
                     }" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -521,7 +521,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                     <button
                       type="button"
                       id="store-add-product-btn"
-                      class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95 shrink-0"
+                      class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#CD0000] hover:bg-[#A30000] text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95 shrink-0"
                       title="Add a New Product"
                     >
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -562,8 +562,8 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                       data-category-pill="${escapeHtml(cat)}"
                       class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                         selectedCategory.toLowerCase() === cat.toLowerCase()
-                          ? 'bg-[#004643] text-white shadow-xs ring-1 ring-emerald-400/40'
-                          : 'bg-[#F0EDE5] text-[#57534E] hover:bg-[#E7E3D9] hover:text-[#141413] border border-[#DCD6C9]'
+                          ? 'bg-[#CD0000] text-white shadow-xs ring-1 ring-[#CD0000]/40'
+                          : 'bg-[#EFEDE6] text-[#57534E] hover:bg-[#E7E3D9] hover:text-[#141413] border border-[#DCD6C9]'
                       }"
                     >
                       ${escapeHtml(cat)} (${count})
@@ -584,7 +584,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                   
                   <!-- Product Image (Click opens 6-Image Gallery) -->
                   <div
-                    class="relative aspect-[4/5] bg-[#F8F6F0] overflow-hidden cursor-pointer"
+                    class="relative aspect-[4/5] bg-[#EFEDE6] overflow-hidden cursor-pointer"
                     data-open-product-gallery="${escapeHtml(product.id)}"
                     title="Click to view ${product.images?.length || 6} photos in gallery"
                   >
@@ -602,7 +602,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
 
                     <!-- Photo Gallery Indicator (Up to 6 images) -->
                     <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold flex items-center gap-1 shadow-xs pointer-events-none">
-                      <svg class="w-3 h-3 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <svg class="w-3 h-3 text-red-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
                       <span>${product.images?.length || 6} photos</span>
@@ -612,22 +612,22 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                   <!-- Product Info -->
                   <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#004643]/10 text-[#004643] mb-1">
+                      <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#CD0000]/10 text-[#CD0000] mb-1">
                         ${escapeHtml(product.category)}
                       </span>
                       
                       <h3
-                        class="text-xs sm:text-sm font-bold text-[#141413] leading-snug line-clamp-2 cursor-pointer hover:text-[#004643] transition-colors"
+                        class="text-xs sm:text-sm font-bold text-[#141413] leading-snug line-clamp-2 cursor-pointer hover:text-[#CD0000] transition-colors"
                         data-open-product-gallery="${escapeHtml(product.id)}"
                       >
                         ${escapeHtml(product.name)}
                       </h3>
                     </div>
 
-                    <div class="mt-2.5 pt-2 border-t border-[#F0EDE5]">
+                    <div class="mt-2.5 pt-2 border-t border-[#EFEDE6]">
                       <!-- Price Row -->
                       <div class="flex items-baseline gap-1.5 mb-1.5">
-                        <span class="text-sm sm:text-base font-black text-[#004643]">
+                        <span class="text-sm sm:text-base font-black text-[#CD0000]">
                           ${escapeHtml(product.price)}
                         </span>
                         ${
@@ -638,7 +638,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                       </div>
 
                       <!-- Next Day Delivery Pill -->
-                      <div class="flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 w-fit mb-2.5">
+                      <div class="flex items-center gap-1 text-[10px] font-bold text-[#CD0000] bg-red-50 px-2 py-0.5 rounded-md border border-red-200 w-fit mb-2.5">
                         <span>⚡</span>
                         <span>${escapeHtml(product.deliveryBadge || 'Next Day Delivery')}</span>
                       </div>
@@ -648,7 +648,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                         <button
                           type="button"
                           data-quick-buy-id="${escapeHtml(product.id)}"
-                          class="flex-1 py-2 px-3 rounded-xl bg-[#004643] hover:bg-[#003634] active:scale-97 text-white font-extrabold text-xs transition-all shadow-xs flex items-center justify-center cursor-pointer"
+                          class="flex-1 py-2 px-3 rounded-xl bg-[#CD0000] hover:bg-[#A30000] active:scale-97 text-white font-extrabold text-xs transition-all shadow-xs flex items-center justify-center cursor-pointer"
                         >
                           <span>Buy</span>
                         </button>
@@ -687,7 +687,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                 <button
                   type="button"
                   id="store-upload-reel-btn"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#004643] hover:bg-[#003634] active:scale-95 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#CD0000] hover:bg-[#A30000] active:scale-95 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                   title="Upload Video Reel"
                 >
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -730,7 +730,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
 
                   <!-- Play Center Icon on Hover -->
                   <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div class="w-12 h-12 rounded-full bg-white/90 text-[#004643] flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+                    <div class="w-12 h-12 rounded-full bg-white/90 text-[#CD0000] flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
                       <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z"/>
                       </svg>
@@ -742,7 +742,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                     <p class="text-xs font-bold leading-snug line-clamp-2 drop-shadow-sm mb-1">
                       ${escapeHtml(vid.title)}
                     </p>
-                    <div class="flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
+                    <div class="flex items-center gap-1 text-[11px] font-semibold text-red-300">
                       <span>▶</span>
                       <span>${escapeHtml(vid.views)} views</span>
                     </div>
@@ -778,7 +778,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                 <button
                   type="button"
                   id="store-create-poster-btn"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#004643] hover:bg-[#003634] active:scale-95 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#CD0000] hover:bg-[#A30000] active:scale-95 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                   title="Upload Photo or Poster"
                 >
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -796,7 +796,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
                 .map(
                   (post) => `
                 <div
-                  class="relative aspect-square rounded-xl overflow-hidden bg-[#F0EDE5] border border-[#E7E3D9] group cursor-pointer"
+                  class="relative aspect-square rounded-xl overflow-hidden bg-[#EFEDE6] border border-[#E7E3D9] group cursor-pointer"
                   data-open-photo-lightbox="${escapeHtml(post.id)}"
                   title="${escapeHtml(post.caption)}"
                 >
@@ -1067,7 +1067,7 @@ function openStoreAvatarPopupModal(profileData, store) {
           <div class="min-w-0">
             <div class="flex items-center gap-1">
               <h3 class="text-xs sm:text-sm font-bold text-[#141413] truncate">${escapeHtml(profileData.name)}</h3>
-              <span class="w-3.5 h-3.5 rounded-full bg-[#004643] text-white flex items-center justify-center text-[8px] shrink-0 font-bold">✓</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#CD0000] text-white flex items-center justify-center text-[8px] shrink-0 font-bold">✓</span>
             </div>
             <p class="text-[10px] sm:text-[11px] text-[#78716C] truncate">${escapeHtml(profileData.category || 'Boutique')} • ${escapeHtml(storeHandle)}</p>
           </div>
@@ -1076,7 +1076,7 @@ function openStoreAvatarPopupModal(profileData, store) {
         <button
           type="button"
           id="store-avatar-image-close-btn"
-          class="w-8 h-8 rounded-full bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] flex items-center justify-center text-sm font-bold cursor-pointer transition-colors shrink-0"
+          class="w-8 h-8 rounded-full bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#141413] flex items-center justify-center text-sm font-bold cursor-pointer transition-colors shrink-0"
           title="Close"
         >
           &times;
@@ -1084,7 +1084,7 @@ function openStoreAvatarPopupModal(profileData, store) {
       </div>
 
       <!-- Image Frame with Increased Height (aspect-[4/5] aspect-square min-h-[340px] for higher visibility) -->
-      <div class="relative w-full aspect-[4/5] aspect-square min-h-[340px] sm:min-h-[400px] max-h-[68vh] rounded-2xl overflow-hidden bg-[#F8F6F0] border border-[#DCD6C9] shadow-inner flex items-center justify-center my-2.5">
+      <div class="relative w-full aspect-[4/5] aspect-square min-h-[340px] sm:min-h-[400px] max-h-[68vh] rounded-2xl overflow-hidden bg-[#EFEDE6] border border-[#DCD6C9] shadow-inner flex items-center justify-center my-2.5">
         <img
           src="${escapeHtml(avatarUrl)}"
           alt="${escapeHtml(profileData.name)}"
@@ -1095,7 +1095,7 @@ function openStoreAvatarPopupModal(profileData, store) {
       <!-- Footer / Details -->
       <div class="pt-2 border-t border-[#E7E3D9] flex items-center justify-between text-xs text-[#57534E]">
         <span class="truncate">📍 ${escapeHtml(profileData.location || profileData.city || 'Coimbatore, Tamil Nadu')}</span>
-        <span class="font-bold text-[#004643] shrink-0">★ 4.9 • Top Rated</span>
+        <span class="font-bold text-[#CD0000] shrink-0">★ 4.9 • Top Rated</span>
       </div>
     </div>
   `;
@@ -1164,10 +1164,10 @@ function openEditProfileModal(profileData, onSave) {
                 id="edit-avatar-url"
                 value="${escapeHtml(currentAvatar)}"
                 placeholder="Paste Image URL"
-                class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#004643] outline-none"
+                class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#CD0000] outline-none"
               />
               <div class="flex items-center gap-2">
-                <label class="px-3 py-1 rounded-lg bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] text-[11px] font-bold cursor-pointer border border-[#DCD6C9]">
+                <label class="px-3 py-1 rounded-lg bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#141413] text-[11px] font-bold cursor-pointer border border-[#DCD6C9]">
                   <span>Upload File</span>
                   <input type="file" id="edit-avatar-file" accept="image/*" class="hidden" />
                 </label>
@@ -1185,7 +1185,7 @@ function openEditProfileModal(profileData, onSave) {
             id="edit-store-name"
             value="${escapeHtml(profileData.name)}"
             required
-            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
           />
         </div>
 
@@ -1197,7 +1197,7 @@ function openEditProfileModal(profileData, onSave) {
               type="text"
               id="edit-store-category"
               value="${escapeHtml(profileData.category)}"
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
             />
           </div>
           <div>
@@ -1207,7 +1207,7 @@ function openEditProfileModal(profileData, onSave) {
               id="edit-store-city"
               value="${escapeHtml(profileData.city)}"
               required
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
             />
           </div>
         </div>
@@ -1219,7 +1219,7 @@ function openEditProfileModal(profileData, onSave) {
             id="edit-store-desc"
             rows="3"
             required
-            class="w-full p-3 rounded-xl border border-[#DCD6C9] text-xs font-normal focus:border-[#004643] outline-none resize-none leading-relaxed"
+            class="w-full p-3 rounded-xl border border-[#DCD6C9] text-xs font-normal focus:border-[#CD0000] outline-none resize-none leading-relaxed"
           >${escapeHtml(profileData.description)}</textarea>
         </div>
 
@@ -1231,22 +1231,22 @@ function openEditProfileModal(profileData, onSave) {
             id="edit-store-address"
             value="${escapeHtml(profileData.address || '')}"
             placeholder="e.g. Cross Cut Road, Gandhipuram"
-            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#004643] outline-none"
+            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#CD0000] outline-none"
           />
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#F0EDE5]">
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#EFEDE6]">
           <button
             type="button"
             id="edit-profile-cancel-btn"
-            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#F0EDE5] transition-colors cursor-pointer"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#EFEDE6] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="px-5 py-2.5 rounded-xl bg-[#004643] hover:bg-[#003634] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            class="px-5 py-2.5 rounded-xl bg-[#CD0000] hover:bg-[#A30000] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
           >
             Save Changes
           </button>
@@ -1358,7 +1358,7 @@ function openAddHighlightModal(profileData, onSave) {
             placeholder="e.g. Silk Sarees, Diwali '26, Behind Looms"
             required
             maxlength="20"
-            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
           />
         </div>
 
@@ -1366,7 +1366,7 @@ function openAddHighlightModal(profileData, onSave) {
         <div>
           <label class="block text-xs font-bold text-[#141413] mb-1.5">Cover & Story Image *</label>
           <div class="flex items-center gap-3">
-            <div class="w-16 h-16 rounded-full border-2 border-[#004643] overflow-hidden shrink-0 shadow-xs">
+            <div class="w-16 h-16 rounded-full border-2 border-[#CD0000] overflow-hidden shrink-0 shadow-xs">
               <img id="hl-preview-img" src="${escapeHtml(currentImg)}" alt="Cover" class="w-full h-full object-cover" />
             </div>
             <div class="flex-1 space-y-1.5">
@@ -1374,9 +1374,9 @@ function openAddHighlightModal(profileData, onSave) {
                 type="text"
                 id="hl-img-url"
                 placeholder="Paste Image URL"
-                class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#004643] outline-none"
+                class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#CD0000] outline-none"
               />
-              <label class="inline-block px-3 py-1 rounded-lg bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] text-[11px] font-bold cursor-pointer border border-[#DCD6C9]">
+              <label class="inline-block px-3 py-1 rounded-lg bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#141413] text-[11px] font-bold cursor-pointer border border-[#DCD6C9]">
                 <span>Upload Photo</span>
                 <input type="file" id="hl-img-file" accept="image/*" class="hidden" />
               </label>
@@ -1391,22 +1391,22 @@ function openAddHighlightModal(profileData, onSave) {
             id="hl-caption"
             rows="2"
             placeholder="e.g. New handloom saree weaves ready for festive season!"
-            class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#004643] outline-none resize-none"
+            class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#CD0000] outline-none resize-none"
           ></textarea>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#F0EDE5]">
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#EFEDE6]">
           <button
             type="button"
             id="add-hl-cancel-btn"
-            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#F0EDE5] transition-colors cursor-pointer"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#EFEDE6] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="px-5 py-2.5 rounded-xl bg-[#004643] hover:bg-[#003634] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            class="px-5 py-2.5 rounded-xl bg-[#CD0000] hover:bg-[#A30000] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
           >
             Add Highlight
           </button>
@@ -1525,7 +1525,7 @@ function openStoryViewerModal(initialHighlight, allHighlights, storeInfo, onBook
             <img
               src="${escapeHtml(storeInfo.avatar)}"
               alt="${escapeHtml(storeInfo.storeName)}"
-              class="w-8 h-8 rounded-full object-cover ring-1.5 ring-emerald-400 shrink-0"
+              class="w-8 h-8 rounded-full object-cover ring-1.5 ring-[#CD0000] shrink-0"
             />
             <div class="min-w-0">
               <div class="flex items-center gap-1">
@@ -1587,9 +1587,9 @@ function openStoryViewerModal(initialHighlight, allHighlights, storeInfo, onBook
             <button
               type="button"
               id="story-book-call-btn"
-              class="flex-1 py-3 px-4 rounded-2xl bg-[#004643] hover:bg-[#003634] active:scale-97 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer border border-emerald-400/30"
+              class="flex-1 py-3 px-4 rounded-2xl bg-[#CD0000] hover:bg-[#A30000] active:scale-97 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer border border-red-400/30"
             >
-              <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-red-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
               <span>Book Video Call to Shop</span>
@@ -1713,7 +1713,7 @@ function openAddProductModal(profileData, onSave) {
             id="prod-name"
             placeholder="e.g. Pure Cotton Handloom Saree"
             required
-            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+            class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
           />
         </div>
 
@@ -1723,7 +1723,7 @@ function openAddProductModal(profileData, onSave) {
             <label class="block text-xs font-bold text-[#141413] mb-1" for="prod-category">Category *</label>
             <select
               id="prod-category"
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none bg-white"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none bg-white"
             >
               <option value="Sarees">Sarees</option>
               <option value="Kurtis">Kurtis</option>
@@ -1738,7 +1738,7 @@ function openAddProductModal(profileData, onSave) {
               type="text"
               id="prod-delivery"
               value="Next Day Delivery"
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none"
             />
           </div>
         </div>
@@ -1752,7 +1752,7 @@ function openAddProductModal(profileData, onSave) {
               id="prod-price"
               placeholder="e.g. 1450"
               required
-              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-bold text-[#004643] focus:border-[#004643] outline-none"
+              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs font-bold text-[#CD0000] focus:border-[#CD0000] outline-none"
             />
           </div>
 
@@ -1762,7 +1762,7 @@ function openAddProductModal(profileData, onSave) {
               type="text"
               id="prod-original-price"
               placeholder="e.g. 2100"
-              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs text-[#78716C] focus:border-[#004643] outline-none"
+              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs text-[#78716C] focus:border-[#CD0000] outline-none"
             />
           </div>
         </div>
@@ -1785,16 +1785,16 @@ function openAddProductModal(profileData, onSave) {
               type="text"
               id="prod-img-input"
               placeholder="Paste Image URL to Add"
-              class="flex-1 px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#004643] outline-none"
+              class="flex-1 px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#CD0000] outline-none"
             />
             <button
               type="button"
               id="prod-add-img-btn"
-              class="px-3 py-1.5 rounded-xl bg-[#004643] text-white text-xs font-bold cursor-pointer hover:bg-[#003634]"
+              class="px-3 py-1.5 rounded-xl bg-[#CD0000] text-white text-xs font-bold cursor-pointer hover:bg-[#A30000]"
             >
               Add URL
             </button>
-            <label class="px-3 py-1.5 rounded-xl bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] text-xs font-bold cursor-pointer border border-[#DCD6C9] shrink-0">
+            <label class="px-3 py-1.5 rounded-xl bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#141413] text-xs font-bold cursor-pointer border border-[#DCD6C9] shrink-0">
               <span>Upload</span>
               <input type="file" id="prod-img-file" accept="image/*" class="hidden" />
             </label>
@@ -1808,22 +1808,22 @@ function openAddProductModal(profileData, onSave) {
             id="prod-desc"
             rows="2"
             placeholder="e.g. Pure breathable handwoven cotton with zari borders..."
-            class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#004643] outline-none resize-none"
+            class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#CD0000] outline-none resize-none"
           ></textarea>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#F0EDE5]">
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#EFEDE6]">
           <button
             type="button"
             id="add-prod-cancel-btn"
-            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#F0EDE5] transition-colors cursor-pointer"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#EFEDE6] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="px-5 py-2.5 rounded-xl bg-[#004643] hover:bg-[#003634] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            class="px-5 py-2.5 rounded-xl bg-[#CD0000] hover:bg-[#A30000] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
           >
             Save Product
           </button>
@@ -1977,7 +1977,7 @@ function openCreatePosterModal(profileData, onSave) {
         <!-- Image Preview & Input -->
         <div>
           <label class="block text-xs font-bold text-[#141413] mb-1.5">Poster Photo *</label>
-          <div class="aspect-square w-full rounded-2xl overflow-hidden border border-[#DCD6C9] bg-[#F8F6F0] mb-2 flex items-center justify-center shadow-xs">
+          <div class="aspect-square w-full rounded-2xl overflow-hidden border border-[#DCD6C9] bg-[#EFEDE6] mb-2 flex items-center justify-center shadow-xs">
             <img id="poster-preview-img" src="${escapeHtml(currentPosterImg)}" alt="Preview" class="w-full h-full object-cover" />
           </div>
 
@@ -1986,9 +1986,9 @@ function openCreatePosterModal(profileData, onSave) {
               type="text"
               id="poster-img-url"
               placeholder="Paste Image URL"
-              class="flex-1 px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#004643] outline-none"
+              class="flex-1 px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#CD0000] outline-none"
             />
-            <label class="px-3 py-1.5 rounded-xl bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#141413] text-xs font-bold cursor-pointer border border-[#DCD6C9] shrink-0">
+            <label class="px-3 py-1.5 rounded-xl bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#141413] text-xs font-bold cursor-pointer border border-[#DCD6C9] shrink-0">
               <span>Upload Photo</span>
               <input type="file" id="poster-img-file" accept="image/*" class="hidden" />
             </label>
@@ -2003,22 +2003,22 @@ function openCreatePosterModal(profileData, onSave) {
             rows="3"
             required
             placeholder="e.g. Behind the scenes: Handloom weaving our signature festive drapes in Coimbatore."
-            class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#004643] outline-none resize-none leading-relaxed"
+            class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs focus:border-[#CD0000] outline-none resize-none leading-relaxed"
           ></textarea>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#F0EDE5]">
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#EFEDE6]">
           <button
             type="button"
             id="poster-cancel-btn"
-            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#F0EDE5] transition-colors cursor-pointer"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534E] hover:bg-[#EFEDE6] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="px-5 py-2.5 rounded-xl bg-[#004643] hover:bg-[#003634] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            class="px-5 py-2.5 rounded-xl bg-[#CD0000] hover:bg-[#A30000] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
           >
             Publish Poster
           </button>
@@ -2108,12 +2108,12 @@ function openPhotoLightbox(initialIndex, posts, storeInfo) {
     <div class="relative w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#DCD6C9] animate-fade-up flex flex-col max-h-[92vh]">
       
       <!-- Top Bar: Avatar, Handle, Boutique Info, and Close Button -->
-      <div class="flex items-center justify-between p-3.5 border-b border-[#F0EDE5] shrink-0">
+      <div class="flex items-center justify-between p-3.5 border-b border-[#EFEDE6] shrink-0">
         <div class="flex items-center gap-2.5">
           <img
             src="${escapeHtml(storeInfo.avatar)}"
             alt="${escapeHtml(storeInfo.storeName)}"
-            class="w-7 h-7 rounded-full object-cover ring-1 ring-emerald-500 shrink-0"
+            class="w-7 h-7 rounded-full object-cover ring-1 ring-[#CD0000] shrink-0"
           />
           <div>
             <p class="text-xs font-bold text-[#141413]">@${escapeHtml(storeInfo.handle)}</p>
@@ -2125,7 +2125,7 @@ function openPhotoLightbox(initialIndex, posts, storeInfo) {
           type="button"
           id="photo-lightbox-close-btn"
           aria-label="Close"
-          class="w-8 h-8 rounded-full bg-[#F0EDE5] hover:bg-[#E7E3D9] text-[#57534E] hover:text-[#141413] flex items-center justify-center text-lg font-bold transition-colors cursor-pointer"
+          class="w-8 h-8 rounded-full bg-[#EFEDE6] hover:bg-[#E7E3D9] text-[#57534E] hover:text-[#141413] flex items-center justify-center text-lg font-bold transition-colors cursor-pointer"
         >
           &times;
         </button>

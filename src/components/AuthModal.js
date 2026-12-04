@@ -407,7 +407,7 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
         <div class="w-10 h-1.5 bg-[#DCD6C9] rounded-full mx-auto mb-3 cursor-pointer" id="sheet-drag-handle"></div>
 
         <!-- Sheet Header: Active Phone Number & Limits -->
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#F0EDE5]">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#EFEDE6]">
           <div class="min-w-0 flex-1">
             <h3 class="text-sm sm:text-base font-extrabold text-[#141413] truncate">
               Switch Accounts
@@ -417,7 +417,7 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
             </p>
           </div>
           <div class="flex items-center gap-1 text-[11px] font-semibold text-[#57534E] shrink-0">
-            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" title="Shopper accounts used">
+            <span class="px-2 py-0.5 rounded-full bg-red-50 text-[#CD0000] border border-red-200" title="Shopper accounts used">
               👤 ${shopperCount}/2
             </span>
             <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200" title="Seller accounts used">
@@ -427,7 +427,7 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
         </div>
 
         <!-- ACCOUNTS LIST (Instagram Style) -->
-        <div class="mt-2 divide-y divide-[#F0EDE5]">
+        <div class="mt-2 divide-y divide-[#EFEDE6]">
           ${allAccounts
             .map((acc) => {
               const isActive = acc.id === curUser.activeAccountId;
@@ -436,13 +436,13 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
               <button
                 type="button"
                 data-switch-to-account="${escapeHtml(acc.id)}"
-                class="w-full flex items-center justify-between gap-2 py-2.5 px-2 rounded-2xl hover:bg-[#F0EDE5]/60 active:scale-[0.99] transition-all cursor-pointer text-left group"
+                class="w-full flex items-center justify-between gap-2 py-2.5 px-2 rounded-2xl hover:bg-[#EFEDE6]/60 active:scale-[0.99] transition-all cursor-pointer text-left group"
               >
                 <div class="flex items-center gap-2.5 min-w-0 flex-1">
                   <!-- Avatar with Role Badge -->
                   <div class="relative w-11 h-11 rounded-full p-0.5 shrink-0 ${
                     isActive
-                      ? 'ring-2 ring-[#004643]'
+                      ? 'ring-2 ring-[#CD0000]'
                       : 'border border-[#DCD6C9]'
                   }">
                     <img
@@ -458,11 +458,11 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
                   <!-- Name, Handle & Subtitle -->
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="text-xs sm:text-sm font-bold text-[#141413] truncate ${isActive ? 'text-[#004643]' : ''}">
+                      <span class="text-xs sm:text-sm font-bold text-[#141413] truncate ${isActive ? 'text-[#CD0000]' : ''}">
                         ${escapeHtml(acc.name)}
                       </span>
                       <span class="px-1.5 py-0.2 rounded text-[10px] font-bold shrink-0 ${
-                        isSeller ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'
+                        isSeller ? 'bg-amber-100 text-amber-900' : 'bg-red-100 text-[#CD0000]'
                       }">
                         ${isSeller ? 'Seller' : 'Shopper'}
                       </span>
@@ -486,7 +486,7 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
                     </div>
                   `
                       : `
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold text-white bg-[#004643] hover:bg-[#003634] active:scale-95 transition-all shadow-xs">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold text-white bg-[#CD0000] hover:bg-[#A30000] active:scale-95 transition-all shadow-xs">
                       Switch
                     </span>
                   `
@@ -499,20 +499,20 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
         </div>
 
         <!-- + ADD ACCOUNT SECTION (Instagram Style) -->
-        <div class="mt-3 pt-3 border-t border-[#F0EDE5]">
+        <div class="mt-3 pt-3 border-t border-[#EFEDE6]">
           ${
             !isAddingAccount
               ? `
             <button
               type="button"
               id="sheet-add-account-toggle-btn"
-              class="w-full flex items-center gap-3 py-2.5 px-2 rounded-2xl hover:bg-[#F0EDE5]/70 transition-colors cursor-pointer text-left ${
+              class="w-full flex items-center gap-3 py-2.5 px-2 rounded-2xl hover:bg-[#EFEDE6]/70 transition-colors cursor-pointer text-left ${
                 !canAddAny ? 'opacity-50 cursor-not-allowed' : ''
               }"
               ${!canAddAny ? 'disabled' : ''}
             >
               <!-- Plus Icon Circle -->
-              <div class="w-10 h-10 rounded-full border border-[#DCD6C9] bg-[#FDFBF7] flex items-center justify-center text-[#141413] shrink-0 font-bold text-lg shadow-2xs">
+              <div class="w-10 h-10 rounded-full border border-[#DCD6C9] bg-[#EFEDE6] flex items-center justify-center text-[#141413] shrink-0 font-bold text-lg shadow-2xs">
                 +
               </div>
               <div class="flex-1 min-w-0">
@@ -534,11 +534,11 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
         </div>
 
         <!-- Footer: Log in with Mobile Number & Log Out / Close -->
-        <div class="mt-3 pt-3 border-t border-[#F0EDE5] space-y-2">
+        <div class="mt-3 pt-3 border-t border-[#EFEDE6] space-y-2">
           <button
             type="button"
             id="sheet-login-mobile-btn"
-            class="w-full py-2 px-3 rounded-xl bg-[#004643]/10 hover:bg-[#004643]/20 text-[#004643] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+            class="w-full py-2 px-3 rounded-xl bg-[#CD0000]/10 hover:bg-[#CD0000]/20 text-[#CD0000] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
           >
             <span>📱</span>
             <span>Log in with Mobile Number / New Account</span>
@@ -549,12 +549,12 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
               id="sheet-logout-btn"
               class="text-xs font-semibold text-rose-600 hover:text-rose-800 transition-colors py-1 px-1 cursor-pointer truncate"
             >
-              Log Out of MyMigo
+              Log Out of Shopmates
             </button>
             <button
               type="button"
               id="sheet-close-btn"
-              class="text-xs font-bold text-[#57534E] hover:text-[#141413] transition-colors py-1.5 px-4 rounded-xl bg-[#F0EDE5] cursor-pointer shrink-0"
+              class="text-xs font-bold text-[#57534E] hover:text-[#141413] transition-colors py-1.5 px-4 rounded-xl bg-[#EFEDE6] cursor-pointer shrink-0"
             >
               Done
             </button>
@@ -568,9 +568,9 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
 
   const renderAddAccountForm = (canAddShopper, canAddSeller, shopperCount, sellerCount) => {
     return `
-      <div class="p-4 rounded-2xl bg-[#FDFBF7] border border-[#DCD6C9] animate-fade-in space-y-3">
+      <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#DCD6C9] animate-fade-in space-y-3">
         <div class="flex items-center justify-between">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-[#004643]">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">
             Add New Account for This Mobile Number
           </h4>
           <button type="button" id="cancel-add-account-btn" class="text-xs text-[#78716C] hover:text-[#141413] cursor-pointer font-bold">
@@ -585,8 +585,8 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
             id="add-type-shopper-btn"
             class="py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 border ${
               addAccountType === 'shopper'
-                ? 'bg-[#004643] text-white border-[#004643] shadow-xs'
-                : 'bg-white text-[#141413] border-[#DCD6C9] hover:bg-[#F0EDE5]'
+                ? 'bg-[#CD0000] text-white border-[#CD0000] shadow-xs'
+                : 'bg-white text-[#141413] border-[#DCD6C9] hover:bg-[#EFEDE6]'
             } ${!canAddShopper ? 'opacity-40 cursor-not-allowed' : ''}"
             ${!canAddShopper ? 'disabled' : ''}
           >
@@ -600,7 +600,7 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
             class="py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 border ${
               addAccountType === 'seller'
                 ? 'bg-amber-800 text-white border-amber-800 shadow-xs'
-                : 'bg-white text-[#141413] border-[#DCD6C9] hover:bg-[#F0EDE5]'
+                : 'bg-white text-[#141413] border-[#DCD6C9] hover:bg-[#EFEDE6]'
             } ${!canAddSeller ? 'opacity-40 cursor-not-allowed' : ''}"
             ${!canAddSeller ? 'disabled' : ''}
           >
@@ -621,12 +621,12 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
                 type="text"
                 required
                 placeholder="e.g. Raaj Kumar"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#004643] focus:outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#CD0000] focus:outline-none"
               />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-[#57534E] mb-1">City *</label>
-              <select id="new-shopper-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#004643] focus:outline-none">
+              <select id="new-shopper-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#CD0000] focus:outline-none">
                 <option value="Coimbatore">Coimbatore</option>
                 <option value="Chennai">Chennai</option>
                 <option value="Bengaluru">Bengaluru</option>
@@ -636,7 +636,7 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
             </div>
             <button
               type="submit"
-              class="w-full py-2.5 rounded-xl bg-[#004643] text-white text-xs font-bold hover:bg-[#003634] transition-all shadow-xs cursor-pointer active:scale-95"
+              class="w-full py-2.5 rounded-xl bg-[#CD0000] text-white text-xs font-bold hover:bg-[#A30000] transition-all shadow-xs cursor-pointer active:scale-95"
             >
               Save & Switch to Shopper Account
             </button>
@@ -652,13 +652,13 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
                 type="text"
                 required
                 placeholder="e.g. Lakshmi Silks"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#004643] focus:outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#CD0000] focus:outline-none"
               />
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-[11px] font-semibold text-[#57534E] mb-1">Category *</label>
-                <select id="new-seller-category" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#004643] focus:outline-none">
+                <select id="new-seller-category" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#CD0000] focus:outline-none">
                   <option value="Sarees">Sarees</option>
                   <option value="Kurtis">Kurtis</option>
                   <option value="2 Piece">2 Piece</option>
@@ -668,7 +668,7 @@ export function openAccountSwitcherBottomSheet(navigate, onStateChange) {
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-[#57534E] mb-1">City *</label>
-                <select id="new-seller-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#004643] focus:outline-none">
+                <select id="new-seller-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] bg-white text-xs font-medium focus:border-[#CD0000] focus:outline-none">
                   <option value="Coimbatore">Coimbatore</option>
                   <option value="Chennai">Chennai</option>
                   <option value="Bengaluru">Bengaluru</option>
@@ -838,7 +838,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         <button
           type="button"
           id="auth-close-btn"
-          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
           aria-label="Close"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -848,14 +848,15 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         </button>
 
         <div class="pr-8">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#004643]/10 text-[#004643] mb-2.5">
+          <img src="./assets/shopmates-logo.jpg" alt="Shopmates" class="h-7 w-auto object-contain mix-blend-multiply mb-2.5" />
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#CD0000]/10 text-[#CD0000] mb-2">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
-            <span>MyMigo Secure Login</span>
+            <span>Shopmates Secure Login</span>
           </div>
           <h2 class="text-2xl font-bold tracking-tight text-[#141413]">
-            Welcome to MyMigo
+            Welcome to Shopmates
           </h2>
           <p class="mt-1 text-xs sm:text-sm text-[#57534E] leading-relaxed">
             Verify with instant OTP. 1 mobile number supports up to <strong>2 Shopper</strong> and <strong>3 Seller</strong> accounts!
@@ -867,13 +868,13 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
           (activeTab === 'email' && emailStep === 'account_setup')
             ? renderAccountSetupView()
             : `
-          <div class="mt-6 p-1 bg-[#F0EDE5] rounded-2xl flex items-center text-xs font-semibold">
+          <div class="mt-6 p-1 bg-[#EFEDE6] rounded-2xl flex items-center text-xs font-semibold">
             <button
               type="button"
               id="tab-mobile-otp"
               class="flex-1 py-2.5 rounded-xl transition-all cursor-pointer ${
                 activeTab === 'mobile'
-                  ? 'bg-white text-[#004643] shadow-sm font-bold'
+                  ? 'bg-white text-[#CD0000] shadow-sm font-bold'
                   : 'text-[#57534E] hover:text-[#141413]'
               }"
             >
@@ -884,7 +885,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
               id="tab-email-otp"
               class="flex-1 py-2.5 rounded-xl transition-all cursor-pointer ${
                 activeTab === 'email'
-                  ? 'bg-white text-[#004643] shadow-sm font-bold'
+                  ? 'bg-white text-[#CD0000] shadow-sm font-bold'
                   : 'text-[#57534E] hover:text-[#141413]'
               }"
             >
@@ -903,7 +904,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         }
 
         <div class="mt-6 pt-4 border-t border-[#DCD6C9]/60 text-center text-[11px] text-[#78716C]">
-          By continuing, you agree to MyMigo's Terms of Service & Privacy Policy.
+          By continuing, you agree to Shopmates's Terms of Service & Privacy Policy.
         </div>
       </div>
     `;
@@ -932,14 +933,14 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                 value="${escapeHtml(mobile)}"
                 required
                 autocomplete="tel-national"
-                class="w-full pl-20 pr-4 py-3 rounded-2xl border border-[#DCD6C9] bg-[#F0EDE5]/50 text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] focus:bg-white focus:border-[#004643] transition-colors"
+                class="w-full pl-20 pr-4 py-3 rounded-2xl border border-[#DCD6C9] bg-[#EFEDE6]/50 text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] focus:bg-white focus:border-[#CD0000] transition-colors"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+            class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
           >
             <span>Get OTP via SMS</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -953,7 +954,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
     // Step === 'otp'
     return `
       <form id="mobile-verify-otp-form" class="space-y-4">
-        <div class="p-3 bg-[#004643]/5 rounded-2xl border border-[#004643]/15 flex items-center justify-between">
+        <div class="p-3 bg-[#CD0000]/5 rounded-2xl border border-[#CD0000]/15 flex items-center justify-between">
           <div class="text-xs">
             <span class="text-[#57534E] block">OTP sent to:</span>
             <span class="font-bold text-[#141413]">+91 ${escapeHtml(mobile)}</span>
@@ -961,7 +962,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
           <button
             type="button"
             id="btn-change-mobile"
-            class="text-xs font-semibold text-[#004643] hover:underline cursor-pointer"
+            class="text-xs font-semibold text-[#CD0000] hover:underline cursor-pointer"
           >
             Change
           </button>
@@ -980,7 +981,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
             required
             autocomplete="one-time-code"
             autofocus
-            class="w-full text-center tracking-[1em] text-xl font-bold py-3.5 rounded-2xl border-2 border-[#DCD6C9] bg-white text-[#141413] placeholder:text-[#A8A29E] focus:border-[#004643] focus:outline-none transition-all shadow-inner"
+            class="w-full text-center tracking-[1em] text-xl font-bold py-3.5 rounded-2xl border-2 border-[#DCD6C9] bg-white text-[#141413] placeholder:text-[#A8A29E] focus:border-[#CD0000] focus:outline-none transition-all shadow-inner"
           />
           <div class="mt-3 flex items-center justify-between text-xs text-[#78716C] gap-2">
             <!-- Clickable Demo OTP button -->
@@ -988,11 +989,11 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
               type="button"
               id="btn-demo-otp"
               title="Click to auto-fill sample OTP 1234"
-              class="inline-flex items-center gap-1.5 font-semibold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-lg text-xs cursor-pointer active:scale-95 transition-all shadow-2xs"
+              class="inline-flex items-center gap-1.5 font-semibold text-[#CD0000] bg-red-100 hover:bg-red-200 border border-red-300 px-2.5 py-1 rounded-lg text-xs cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <span>💡 Sample OTP:</span>
-              <strong class="underline decoration-emerald-600 font-extrabold tracking-wider">1234</strong>
-              <span class="text-[10px] bg-emerald-200/90 text-emerald-900 px-1 py-0.2 rounded font-bold">Tap to fill</span>
+              <strong class="underline decoration-[#CD0000] font-extrabold tracking-wider">1234</strong>
+              <span class="text-[10px] bg-red-200/90 text-[#CD0000] px-1 py-0.2 rounded font-bold">Tap to fill</span>
             </button>
 
             <!-- Countdown Timer Container: Updated directly via DOM without re-rendering -->
@@ -1005,7 +1006,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         <button
           type="submit"
           id="auth-verify-submit-btn"
-          class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
+          class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
         >
           <span>Verify & Continue</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1031,13 +1032,13 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
               value="${escapeHtml(email)}"
               required
               autocomplete="email"
-              class="w-full px-4 py-3 rounded-2xl border border-[#DCD6C9] bg-[#F0EDE5]/50 text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] focus:bg-white focus:border-[#004643] transition-colors"
+              class="w-full px-4 py-3 rounded-2xl border border-[#DCD6C9] bg-[#EFEDE6]/50 text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] focus:bg-white focus:border-[#CD0000] transition-colors"
             />
           </div>
 
           <button
             type="submit"
-            class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+            class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
           >
             <span>Get OTP via Email</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1050,7 +1051,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
 
     return `
       <form id="email-verify-otp-form" class="space-y-4">
-        <div class="p-3 bg-[#004643]/5 rounded-2xl border border-[#004643]/15 flex items-center justify-between">
+        <div class="p-3 bg-[#CD0000]/5 rounded-2xl border border-[#CD0000]/15 flex items-center justify-between">
           <div class="text-xs">
             <span class="text-[#57534E] block">OTP sent to:</span>
             <span class="font-bold text-[#141413] truncate max-w-[200px] block">${escapeHtml(email)}</span>
@@ -1058,7 +1059,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
           <button
             type="button"
             id="btn-change-email"
-            class="text-xs font-semibold text-[#004643] hover:underline cursor-pointer"
+            class="text-xs font-semibold text-[#CD0000] hover:underline cursor-pointer"
           >
             Change
           </button>
@@ -1077,18 +1078,18 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
             required
             autocomplete="one-time-code"
             autofocus
-            class="w-full text-center tracking-[1em] text-xl font-bold py-3.5 rounded-2xl border-2 border-[#DCD6C9] bg-white text-[#141413] placeholder:text-[#A8A29E] focus:border-[#004643] focus:outline-none transition-all shadow-inner"
+            class="w-full text-center tracking-[1em] text-xl font-bold py-3.5 rounded-2xl border-2 border-[#DCD6C9] bg-white text-[#141413] placeholder:text-[#A8A29E] focus:border-[#CD0000] focus:outline-none transition-all shadow-inner"
           />
           <div class="mt-3 flex items-center justify-between text-xs text-[#78716C] gap-2">
             <button
               type="button"
               id="btn-demo-otp"
               title="Click to auto-fill sample OTP 5678"
-              class="inline-flex items-center gap-1.5 font-semibold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-lg text-xs cursor-pointer active:scale-95 transition-all shadow-2xs"
+              class="inline-flex items-center gap-1.5 font-semibold text-[#CD0000] bg-red-100 hover:bg-red-200 border border-red-300 px-2.5 py-1 rounded-lg text-xs cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <span>💡 Sample OTP:</span>
-              <strong class="underline decoration-emerald-600 font-extrabold tracking-wider">5678</strong>
-              <span class="text-[10px] bg-emerald-200/90 text-emerald-900 px-1 py-0.2 rounded font-bold">Tap to fill</span>
+              <strong class="underline decoration-[#CD0000] font-extrabold tracking-wider">5678</strong>
+              <span class="text-[10px] bg-red-200/90 text-[#CD0000] px-1 py-0.2 rounded font-bold">Tap to fill</span>
             </button>
 
             <span id="auth-countdown-container" class="text-xs text-[#78716C] shrink-0 font-medium">
@@ -1100,7 +1101,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         <button
           type="submit"
           id="auth-verify-submit-btn"
-          class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
+          class="w-full py-3.5 rounded-2xl text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
         >
           <span>Verify & Continue</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1119,12 +1120,12 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
     return `
       <div class="mt-4 space-y-4 animate-fade-in" id="account-setup-view">
         <!-- Top Verified Status -->
-        <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-200 flex items-center justify-between">
+        <div class="p-3 bg-red-50 rounded-2xl border border-red-200 flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
-            <span class="text-xs text-emerald-950 font-bold">Verified: +91 ${escapeHtml(enteredMobile || '9206955756')}</span>
+            <span class="w-5 h-5 rounded-full bg-[#CD0000] text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+            <span class="text-xs text-red-950 font-bold">Verified: +91 ${escapeHtml(enteredMobile || '9206955756')}</span>
           </div>
-          <span class="text-[10px] text-emerald-800 font-semibold bg-emerald-100 px-2 py-0.5 rounded-full">🔒 Private</span>
+          <span class="text-[10px] text-[#CD0000] font-semibold bg-red-100 px-2 py-0.5 rounded-full">🔒 Private</span>
         </div>
 
         <div class="text-left">
@@ -1133,13 +1134,13 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
         </div>
 
         <!-- Role Toggle: Shopper vs Seller -->
-        <div class="p-1 bg-[#F0EDE5] rounded-2xl flex items-center text-xs font-semibold">
+        <div class="p-1 bg-[#EFEDE6] rounded-2xl flex items-center text-xs font-semibold">
           <button
             type="button"
             id="setup-tab-shopper"
             class="flex-1 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               setupRole === 'shopper'
-                ? 'bg-white text-[#004643] shadow-sm font-bold'
+                ? 'bg-white text-[#CD0000] shadow-sm font-bold'
                 : 'text-[#57534E] hover:text-[#141413]'
             }"
           >
@@ -1150,7 +1151,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
             id="setup-tab-seller"
             class="flex-1 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               setupRole === 'seller'
-                ? 'bg-white text-[#004643] shadow-sm font-bold'
+                ? 'bg-white text-[#CD0000] shadow-sm font-bold'
                 : 'text-[#57534E] hover:text-[#141413]'
             }"
           >
@@ -1176,7 +1177,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                     id="setup-avatar-url"
                     value="${escapeHtml(selectedAvatar)}"
                     placeholder="Paste Image URL"
-                    class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#004643] outline-none bg-white"
+                    class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#CD0000] outline-none bg-white"
                   />
                   <div class="flex items-center gap-1.5">
                     ${[
@@ -1203,7 +1204,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                 type="text"
                 required
                 placeholder="e.g. Raajkumar"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#004643] outline-none"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#CD0000] outline-none"
               />
             </div>
 
@@ -1211,16 +1212,16 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
             <div>
               <label for="setup-shopper-handle" class="block text-xs font-bold text-[#141413] mb-1">User ID / Handle *</label>
               <div class="relative flex items-center">
-                <span class="absolute left-3 text-xs font-bold text-[#004643]">@</span>
+                <span class="absolute left-3 text-xs font-bold text-[#CD0000]">@</span>
                 <input
                   id="setup-shopper-handle"
                   type="text"
                   required
                   placeholder="raajkumar"
-                  class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#004643] outline-none lowercase"
+                  class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#CD0000] outline-none lowercase"
                 />
               </div>
-              <p class="text-[10px] text-[#78716C] mt-1">This will be your unique MyMigo ID (e.g. @raajkumar).</p>
+              <p class="text-[10px] text-[#78716C] mt-1">This will be your unique Shopmates ID (e.g. @raajkumar).</p>
             </div>
 
             <!-- Shopping Interests -->
@@ -1245,8 +1246,8 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                       data-interest-tag="${escapeHtml(cleanTag)}"
                       class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer border ${
                         isSelected
-                          ? 'bg-[#004643] text-white border-[#004643] shadow-2xs'
-                          : 'bg-[#F0EDE5] text-[#57534E] border-[#DCD6C9] hover:bg-[#E7E3D9]'
+                          ? 'bg-[#CD0000] text-white border-[#CD0000] shadow-2xs'
+                          : 'bg-[#EFEDE6] text-[#57534E] border-[#DCD6C9] hover:bg-[#E7E3D9]'
                       }"
                     >
                       ${escapeHtml(tag)}
@@ -1258,12 +1259,12 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                 id="setup-shopper-interests-custom"
                 type="text"
                 placeholder="Add custom interests (e.g. Vintage temple silver, Kerala mundu)"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs text-[#141413] bg-white focus:border-[#004643] outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs text-[#141413] bg-white focus:border-[#CD0000] outline-none"
               />
             </div>
 
             <!-- Privacy Note: Place and Mobile are hidden as requested -->
-            <div class="p-2.5 rounded-xl bg-[#F0EDE5]/60 border border-[#DCD6C9]/60 text-[11px] text-[#57534E] flex items-center gap-2">
+            <div class="p-2.5 rounded-xl bg-[#EFEDE6]/60 border border-[#DCD6C9]/60 text-[11px] text-[#57534E] flex items-center gap-2">
               <span>🔒</span>
               <span>Your mobile number and location are kept strictly private and will never be shown on your public profile.</span>
             </div>
@@ -1272,7 +1273,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
             <button
               type="submit"
               id="btn-submit-create-shopper"
-              class="w-full py-3 rounded-2xl bg-[#004643] text-white text-xs sm:text-sm font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-sm cursor-pointer mt-2"
+              class="w-full py-3 rounded-2xl bg-[#CD0000] text-white text-xs sm:text-sm font-bold hover:bg-[#A30000] active:scale-95 transition-all shadow-sm cursor-pointer mt-2"
             >
               Save & Create Shopper Account
             </button>
@@ -1294,7 +1295,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                     id="setup-avatar-url"
                     value="${escapeHtml(selectedAvatar)}"
                     placeholder="Paste Logo Image URL"
-                    class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#004643] outline-none bg-white"
+                    class="w-full px-3 py-1.5 rounded-xl border border-[#DCD6C9] text-xs font-medium focus:border-[#CD0000] outline-none bg-white"
                   />
                   <span class="text-[10px] text-[#78716C]">Upload a clean boutique logo or boutique photo</span>
                 </div>
@@ -1309,7 +1310,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                 type="text"
                 required
                 placeholder="e.g. Kalyani Cotton Sarees"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#004643] outline-none"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#CD0000] outline-none"
               />
             </div>
 
@@ -1323,7 +1324,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                   type="text"
                   required
                   placeholder="kalyani_cotton"
-                  class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#004643] outline-none lowercase"
+                  class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm font-semibold text-[#141413] bg-white focus:border-[#CD0000] outline-none lowercase"
                 />
               </div>
               <p class="text-[10px] text-[#78716C] mt-1">This will be your boutique link (e.g. @kalyani_cotton).</p>
@@ -1332,7 +1333,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
             <!-- Category -->
             <div>
               <label class="block text-xs font-bold text-[#141413] mb-1">Boutique Category *</label>
-              <select id="setup-seller-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#004643] outline-none bg-white">
+              <select id="setup-seller-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DCD6C9] text-xs font-semibold focus:border-[#CD0000] outline-none bg-white">
                 <option value="Sarees">Sarees & Handlooms</option>
                 <option value="Kurtis">Kurtis & Ethnic Sets</option>
                 <option value="Jewellery">Jewellery & Temple Silver</option>
@@ -1350,12 +1351,12 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
                 rows="2"
                 required
                 placeholder="e.g. Pure cotton sarees, breathable handloom weaves, and traditional collections curated directly from weavers."
-                class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs text-[#141413] bg-white focus:border-[#004643] outline-none resize-none leading-relaxed"
+                class="w-full p-2.5 rounded-xl border border-[#DCD6C9] text-xs text-[#141413] bg-white focus:border-[#CD0000] outline-none resize-none leading-relaxed"
               ></textarea>
             </div>
 
             <!-- Privacy Note: Place and Mobile are hidden as requested -->
-            <div class="p-2.5 rounded-xl bg-[#F0EDE5]/60 border border-[#DCD6C9]/60 text-[11px] text-[#57534E] flex items-center gap-2">
+            <div class="p-2.5 rounded-xl bg-[#EFEDE6]/60 border border-[#DCD6C9]/60 text-[11px] text-[#57534E] flex items-center gap-2">
               <span>🔒</span>
               <span>Mobile number is kept private for owner verification and never shown to public shoppers.</span>
             </div>
@@ -1381,7 +1382,7 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
     if (resendCountdown > 0) {
       container.innerHTML = `Resend in <strong class="text-[#141413]">${resendCountdown}s</strong>`;
     } else {
-      container.innerHTML = `<button type="button" id="btn-resend-otp" class="font-bold text-[#004643] hover:underline cursor-pointer">Resend OTP</button>`;
+      container.innerHTML = `<button type="button" id="btn-resend-otp" class="font-bold text-[#CD0000] hover:underline cursor-pointer">Resend OTP</button>`;
       container.querySelector('#btn-resend-otp')?.addEventListener('click', (e) => {
         e.preventDefault();
         resendCountdown = 30;
@@ -1409,9 +1410,9 @@ export function openAuthModal(onStateChange, navigate, forceLogin = false) {
     if (otpInput) {
       otpInput.value = sampleCode;
       otpInput.focus();
-      otpInput.classList.add('border-emerald-600', 'bg-emerald-50/50', 'ring-2', 'ring-emerald-500/30');
+      otpInput.classList.add('border-emerald-600', 'bg-red-50/50', 'ring-2', 'ring-[#CD0000]/30');
       setTimeout(() => {
-        otpInput.classList.remove('bg-emerald-50/50', 'ring-2', 'ring-emerald-500/30');
+        otpInput.classList.remove('bg-red-50/50', 'ring-2', 'ring-[#CD0000]/30');
       }, 500);
     }
   };

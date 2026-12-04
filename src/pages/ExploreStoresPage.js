@@ -16,7 +16,7 @@ export async function renderExploreStoresPage(container, navigate) {
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16 animate-fade-up">
       <!-- Header -->
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#004643]/10 text-[#004643] mb-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#CD0000]/10 text-[#CD0000] mb-3">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
@@ -46,7 +46,7 @@ export async function renderExploreStoresPage(container, navigate) {
               inputmode="search"
               placeholder="Search by store name, city, category, or collection..."
               autocomplete="off"
-              class="w-full pl-12 pr-10 py-3.5 rounded-2xl border border-[#DCD6C9] bg-[#F0EDE5]/60 text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] focus:bg-white focus:border-[#004643] transition-all shadow-xs"
+              class="w-full pl-12 pr-10 py-3.5 rounded-2xl border border-[#DCD6C9] bg-[#EFEDE6]/60 text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] focus:bg-white focus:border-[#CD0000] transition-all shadow-xs"
             />
             <button
               id="clear-store-search-btn"
@@ -78,7 +78,7 @@ export async function renderExploreStoresPage(container, navigate) {
               type="button"
               data-store-city-chip="All"
               style="flex-shrink: 0; flex: 0 0 auto; white-space: nowrap;"
-              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-[#004643] text-white shadow-sm"
+              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-[#CD0000] text-white shadow-sm"
             >
               All Cities
             </button>
@@ -89,7 +89,7 @@ export async function renderExploreStoresPage(container, navigate) {
                 type="button"
                 data-store-city-chip="${escapeHtml(city)}"
                 style="flex-shrink: 0; flex: 0 0 auto; white-space: nowrap;"
-                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]"
+                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]"
               >
                 ${escapeHtml(city)}
               </button>
@@ -107,7 +107,7 @@ export async function renderExploreStoresPage(container, navigate) {
               type="button"
               data-store-cat-chip="All"
               style="flex-shrink: 0; flex: 0 0 auto; white-space: nowrap;"
-              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-[#004643] text-white shadow-sm"
+              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-[#CD0000] text-white shadow-sm"
             >
               All Categories
             </button>
@@ -118,7 +118,7 @@ export async function renderExploreStoresPage(container, navigate) {
                 type="button"
                 data-store-cat-chip="${escapeHtml(cat)}"
                 style="flex-shrink: 0; flex: 0 0 auto; white-space: nowrap;"
-                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]"
+                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]"
               >
                 ${escapeHtml(cat)}
               </button>
@@ -134,7 +134,7 @@ export async function renderExploreStoresPage(container, navigate) {
           <button
             type="button"
             id="reset-store-filters-btn"
-            class="hidden font-semibold text-[#004643] hover:underline"
+            class="hidden font-semibold text-[#CD0000] hover:underline"
           >
             Reset filters
           </button>
@@ -164,8 +164,8 @@ export async function renderExploreStoresPage(container, navigate) {
       chip.style.whiteSpace = 'nowrap';
       chip.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
         isActive
-          ? 'bg-[#004643] text-white shadow-sm'
-          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]'
+          ? 'bg-[#CD0000] text-white shadow-sm'
+          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]'
       }`;
     });
   };
@@ -179,8 +179,8 @@ export async function renderExploreStoresPage(container, navigate) {
       chip.style.whiteSpace = 'nowrap';
       chip.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
         isActive
-          ? 'bg-[#004643] text-white shadow-sm'
-          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]'
+          ? 'bg-[#CD0000] text-white shadow-sm'
+          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]'
       }`;
     });
   };
@@ -194,7 +194,7 @@ export async function renderExploreStoresPage(container, navigate) {
       const featuredStores = activeStores.slice(0, 5);
 
       suggestionsDropdown.innerHTML = `
-        <div class="p-3 bg-[#F0EDE5]/40 space-y-2">
+        <div class="p-3 bg-[#EFEDE6]/40 space-y-2">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-[#78716C] mb-1.5 px-1">Suggested Categories</p>
             <div class="flex flex-wrap gap-1.5">
@@ -204,7 +204,7 @@ export async function renderExploreStoresPage(container, navigate) {
                 <button
                   type="button"
                   data-suggest-category="${escapeHtml(cat)}"
-                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-[#DCD6C9] text-[#141413] hover:bg-[#004643] hover:text-white transition-colors"
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-[#DCD6C9] text-[#141413] hover:bg-[#CD0000] hover:text-white transition-colors"
                 >
                   🏷️ ${escapeHtml(cat)}
                 </button>
@@ -223,7 +223,7 @@ export async function renderExploreStoresPage(container, navigate) {
                 <button
                   type="button"
                   data-suggest-city="${escapeHtml(c)}"
-                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-[#DCD6C9] text-[#141413] hover:bg-[#004643] hover:text-white transition-colors"
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-[#DCD6C9] text-[#141413] hover:bg-[#CD0000] hover:text-white transition-colors"
                 >
                   📍 ${escapeHtml(c)}
                 </button>
@@ -242,7 +242,7 @@ export async function renderExploreStoresPage(container, navigate) {
             <button
               type="button"
               data-suggest-store="${escapeHtml(s.name)}"
-              class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#F0EDE5] flex items-center justify-between transition-colors"
+              class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#EFEDE6] flex items-center justify-between transition-colors"
             >
               <span class="font-semibold text-[#141413]">🏬 ${escapeHtml(s.name)}</span>
               <span class="text-[11px] text-[#78716C]">${escapeHtml(s.city)} • ${escapeHtml(s.category)}</span>
@@ -292,7 +292,7 @@ export async function renderExploreStoresPage(container, navigate) {
       ${
         matchingCategories.length > 0
           ? `
-        <div class="p-2 bg-[#F0EDE5]/40">
+        <div class="p-2 bg-[#EFEDE6]/40">
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#78716C] mb-1 px-2">Suggested Categories (${matchingCategories.length})</p>
           ${matchingCategories
             .map((cat) => {
@@ -301,10 +301,10 @@ export async function renderExploreStoresPage(container, navigate) {
               <button
                 type="button"
                 data-suggest-category="${escapeHtml(cat)}"
-                class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#F0EDE5] flex items-center justify-between transition-colors cursor-pointer"
+                class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#EFEDE6] flex items-center justify-between transition-colors cursor-pointer"
               >
                 <span class="font-semibold text-[#141413]">🏷️ ${escapeHtml(cat)}</span>
-                <span class="text-[11px] text-[#004643] font-medium">${count} ${count === 1 ? 'store' : 'stores'}</span>
+                <span class="text-[11px] text-[#CD0000] font-medium">${count} ${count === 1 ? 'store' : 'stores'}</span>
               </button>
             `;
             })
@@ -316,7 +316,7 @@ export async function renderExploreStoresPage(container, navigate) {
       ${
         matchingCities.length > 0
           ? `
-        <div class="p-2 bg-[#F0EDE5]/20">
+        <div class="p-2 bg-[#EFEDE6]/20">
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#78716C] mb-1 px-2">Suggested Cities (${matchingCities.length})</p>
           ${matchingCities
             .map((city) => {
@@ -325,10 +325,10 @@ export async function renderExploreStoresPage(container, navigate) {
               <button
                 type="button"
                 data-suggest-city="${escapeHtml(city)}"
-                class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#F0EDE5] flex items-center justify-between transition-colors cursor-pointer"
+                class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#EFEDE6] flex items-center justify-between transition-colors cursor-pointer"
               >
                 <span class="font-semibold text-[#141413]">📍 ${escapeHtml(city)}</span>
-                <span class="text-[11px] text-[#004643] font-medium">${storeCount} ${storeCount === 1 ? 'store' : 'stores'}</span>
+                <span class="text-[11px] text-[#CD0000] font-medium">${storeCount} ${storeCount === 1 ? 'store' : 'stores'}</span>
               </button>
             `;
             })
@@ -348,7 +348,7 @@ export async function renderExploreStoresPage(container, navigate) {
             <button
               type="button"
               data-suggest-store="${escapeHtml(store.name)}"
-              class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#F0EDE5] flex items-center justify-between transition-colors cursor-pointer"
+              class="w-full text-left px-2.5 py-2 rounded-xl text-xs hover:bg-[#EFEDE6] flex items-center justify-between transition-colors cursor-pointer"
             >
               <div class="min-w-0 pr-2">
                 <span class="font-semibold text-[#141413] block truncate">🏬 ${escapeHtml(store.name)}</span>
@@ -452,7 +452,7 @@ export async function renderExploreStoresPage(container, navigate) {
     if (filtered.length === 0) {
       gridEl.innerHTML = `
         <div class="col-span-full bg-white rounded-3xl border border-[#DCD6C9] p-12 text-center">
-          <div class="w-12 h-12 mx-auto rounded-full bg-[#004643]/10 text-[#004643] flex items-center justify-center mb-4">
+          <div class="w-12 h-12 mx-auto rounded-full bg-[#CD0000]/10 text-[#CD0000] flex items-center justify-center mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="7"></circle>
               <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"></path>
@@ -469,7 +469,7 @@ export async function renderExploreStoresPage(container, navigate) {
           <button
             type="button"
             id="empty-reset-btn"
-            class="mt-5 inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm"
+            class="mt-5 inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
           >
             Show All Stores
           </button>
@@ -573,7 +573,7 @@ export async function renderExploreStoresPage(container, navigate) {
     gridEl.innerHTML = `
       <div class="col-span-full bg-white rounded-3xl border border-[#DCD6C9] p-10 text-center">
         <p class="text-sm font-semibold text-[#141413]">Unable to load stores right now.</p>
-        <p class="mt-1 text-sm text-[#57534E]">Please check that the MyMigo server is running and refresh.</p>
+        <p class="mt-1 text-sm text-[#57534E]">Please check that the Shopmates server is running and refresh.</p>
       </div>
     `;
   }

@@ -1,4 +1,4 @@
-// Profile data store for MyMigo Connect profiles
+// Profile data store for MyShopmates Connect profiles
 // Supports Raajkumar (featured creator profile matching user screenshot)
 // and related friends (Ananya, Priya, Karthik, etc.) with Loved Stores and Affiliated Items with prices.
 

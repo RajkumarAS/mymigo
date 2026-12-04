@@ -1644,7 +1644,7 @@ class MyMigoRequestHandler(http.server.SimpleHTTPRequestHandler):
                 "bookingId": record["booking"]["bookingId"],
                 "dateSubmitted": record["booking"]["dateSubmitted"],
                 "bookingStatus": record["booking"]["bookingStatus"],
-                "message": "Thank you. Your MyMigo request has been received. Our team will contact you shortly.",
+                "message": "Thank you. Your Shopmates request has been received. Our team will contact you shortly.",
             },
         )
 
@@ -1694,7 +1694,7 @@ def main() -> None:
     handler = functools.partial(MyMigoRequestHandler, directory=str(BASE_DIR))
     with ReusableTCPServer(("0.0.0.0", port), handler) as httpd:
         status = get_integration_status()
-        print(f"MyMigo MVP server running on http://localhost:{port}")
+        print(f"Shopmates MVP server running on http://localhost:{port}")
         print(f"Google Sheets mode: {status['googleSheetsMode']}")
         print(f"Supabase stores configured: {status['supabaseConfigured']}")
         if status.get("supabaseConfigured"):

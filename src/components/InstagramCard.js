@@ -37,7 +37,7 @@ export function createInstagramCard(video, onViewStore) {
         <span class="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-bold pointer-events-auto shadow-sm">
           ${escapeHtml(video.city)}
         </span>
-        <span class="px-2.5 py-1 rounded-full bg-[#004643]/90 text-emerald-200 text-[11px] font-bold border border-emerald-400/30 pointer-events-auto">
+        <span class="px-2.5 py-1 rounded-full bg-[#CD0000]/90 text-emerald-200 text-[11px] font-bold border border-red-400/30 pointer-events-auto">
           Festive Kurti Edit
         </span>
       </div>
@@ -47,7 +47,7 @@ export function createInstagramCard(video, onViewStore) {
         type="button"
         data-card-play-btn
         aria-label="Play Video"
-        class="card-play-badge absolute inset-0 m-auto w-14 h-14 rounded-full bg-white/90 hover:bg-white text-[#004643] flex items-center justify-center shadow-xl transition-all duration-200 z-10 cursor-pointer group-hover:scale-105"
+        class="card-play-badge absolute inset-0 m-auto w-14 h-14 rounded-full bg-white/90 hover:bg-white text-[#CD0000] flex items-center justify-center shadow-xl transition-all duration-200 z-10 cursor-pointer group-hover:scale-105"
       >
         <svg class="play-svg w-7 h-7 fill-current ml-1" viewBox="0 0 24 24">
           <path d="M8 5v14l11-7z"/>
@@ -98,7 +98,7 @@ export function createInstagramCard(video, onViewStore) {
           <img
             src="${escapeHtml(video.avatar || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=150&q=80')}"
             alt="${escapeHtml(video.storeName)}"
-            class="w-7 h-7 rounded-full object-cover ring-1 ring-[#004643] shrink-0"
+            class="w-7 h-7 rounded-full object-cover ring-1 ring-[#CD0000] shrink-0"
           />
           <span class="text-xs font-bold text-[#141413] truncate">${escapeHtml(video.storeName)}</span>
         </div>
@@ -129,7 +129,7 @@ export function createInstagramCard(video, onViewStore) {
           <button
             type="button"
             data-card-comment-btn
-            class="flex items-center gap-1.5 hover:text-[#004643] transition-colors cursor-pointer"
+            class="flex items-center gap-1.5 hover:text-[#CD0000] transition-colors cursor-pointer"
           >
             <svg class="w-4.5 h-4.5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -141,7 +141,7 @@ export function createInstagramCard(video, onViewStore) {
           <button
             type="button"
             data-card-share-btn
-            class="flex items-center gap-1.5 hover:text-[#004643] transition-colors cursor-pointer"
+            class="flex items-center gap-1.5 hover:text-[#CD0000] transition-colors cursor-pointer"
           >
             <svg class="w-4.5 h-4.5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -153,7 +153,7 @@ export function createInstagramCard(video, onViewStore) {
         <button
           type="button"
           data-view-store-btn
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors cursor-pointer"
         >
           <span>Store</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

@@ -8,7 +8,7 @@ export function openShareModal(video, onShared = null) {
   const existing = document.getElementById('mymigo-share-modal');
   if (existing) existing.remove();
 
-  const shareText = `Check out this festive kurti collection from ${video.storeName} (${video.city}) on MyMigo! Live in-store shopping assistance available.`;
+  const shareText = `Check out this festive kurti collection from ${video.storeName} (${video.city}) on Shopmates! Live in-store shopping assistance available.`;
   const shareUrl = `${window.location.origin}/#/finds?video=${encodeURIComponent(video.id)}`;
   const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
   const storeInstagramUrl = video.instagramUrl || video.storeInstagramUrl || `https://www.instagram.com/${video.handle}/`;
@@ -22,7 +22,7 @@ export function openShareModal(video, onShared = null) {
     <div class="relative w-full max-w-md bg-[#18181B] text-[#F4F4F5] rounded-3xl border border-[#27272A] shadow-2xl p-6 sm:p-7 space-y-5 animate-scale-in">
       <div class="flex items-center justify-between pb-3 border-b border-[#27272A]">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-[#004643] text-white flex items-center justify-center text-xs font-bold">
+          <div class="w-8 h-8 rounded-full bg-[#CD0000] text-white flex items-center justify-center text-xs font-bold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
             </svg>
@@ -87,12 +87,12 @@ export function openShareModal(video, onShared = null) {
           <button
             type="button"
             id="copy-share-link-btn"
-            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shrink-0 cursor-pointer"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shrink-0 cursor-pointer"
           >
             Copy Link
           </button>
         </div>
-        <p id="share-copy-toast" class="hidden text-xs text-emerald-400 font-semibold pt-1">
+        <p id="share-copy-toast" class="hidden text-xs text-red-400 font-semibold pt-1">
           ✓ Link copied to clipboard!
         </p>
       </div>

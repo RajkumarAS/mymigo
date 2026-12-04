@@ -18,7 +18,7 @@ export async function renderSearchPage(container, navigate) {
 
   container.innerHTML = `
     <div class="max-w-3xl mx-auto px-4 sm:px-8 py-6 sm:py-12 animate-fade-up">
-      <div class="sticky top-[65px] z-20 bg-[#F0EDE5]/95 backdrop-blur-md pt-1 pb-4">
+      <div class="sticky top-[65px] z-20 bg-[#EFEDE6]/95 backdrop-blur-md pt-1 pb-4">
         <label for="global-search-input" class="sr-only">Search stores, cities, or categories</label>
         <div class="relative flex items-center">
           <svg class="w-5 h-5 text-[#57534E] absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -31,7 +31,7 @@ export async function renderSearchPage(container, navigate) {
             inputmode="search"
             placeholder="Search stores, cities, sarees, jewellery..."
             autocomplete="off"
-            class="w-full pl-12 pr-10 py-3.5 rounded-2xl border border-[#DCD6C9] bg-white text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] shadow-sm focus:border-[#004643] outline-none"
+            class="w-full pl-12 pr-10 py-3.5 rounded-2xl border border-[#DCD6C9] bg-white text-sm sm:text-base text-[#141413] placeholder:text-[#A8A29E] shadow-sm focus:border-[#CD0000] outline-none"
           />
           <button
             id="clear-global-search-btn"
@@ -52,7 +52,7 @@ export async function renderSearchPage(container, navigate) {
             <span class="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">Categories</span>
             ${
               selectedCategory !== 'All'
-                ? `<button type="button" id="clear-cat-filter" class="text-[11px] font-semibold text-[#004643] hover:underline">Reset category</button>`
+                ? `<button type="button" id="clear-cat-filter" class="text-[11px] font-semibold text-[#CD0000] hover:underline">Reset category</button>`
                 : ''
             }
           </div>
@@ -63,8 +63,8 @@ export async function renderSearchPage(container, navigate) {
               style="flex-shrink: 0; flex: 0 0 auto; white-space: nowrap;"
               class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer shadow-2xs ${
                 selectedCategory === 'All'
-                  ? 'bg-[#004643] text-white'
-                  : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]'
+                  ? 'bg-[#CD0000] text-white'
+                  : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]'
               }"
             >
               All Categories
@@ -77,8 +77,8 @@ export async function renderSearchPage(container, navigate) {
                 style="flex-shrink: 0; flex: 0 0 auto; white-space: nowrap;"
                 class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer shadow-2xs ${
                   selectedCategory === cat
-                    ? 'bg-[#004643] text-white'
-                    : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]'
+                    ? 'bg-[#CD0000] text-white'
+                    : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]'
                 }"
               >
                 ${escapeHtml(cat)}
@@ -97,7 +97,7 @@ export async function renderSearchPage(container, navigate) {
               type="button"
               data-quick-query="${escapeHtml(city)}"
               style="flex-shrink: 0; flex: 0 0 auto; white-space: nowrap;"
-              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643] whitespace-nowrap transition-colors shadow-2xs cursor-pointer"
+              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000] whitespace-nowrap transition-colors shadow-2xs cursor-pointer"
             >
               ${escapeHtml(city)}
             </button>
@@ -170,7 +170,7 @@ export async function renderSearchPage(container, navigate) {
             ${matchedStores
               .map(
                 (store) => `
-              <div class="p-4 flex items-center justify-between gap-3 hover:bg-[#F0EDE5] transition-colors">
+              <div class="p-4 flex items-center justify-between gap-3 hover:bg-[#EFEDE6] transition-colors">
                 <button
                   type="button"
                   data-open-store="${escapeHtml(store.id)}"
@@ -189,7 +189,7 @@ export async function renderSearchPage(container, navigate) {
                   type="button"
                   data-quick-book="${escapeHtml(store.id)}"
                   data-quick-city="${escapeHtml(store.city)}"
-                  class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shrink-0 shadow-sm"
+                  class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shrink-0 shadow-sm"
                 >
                   Book
                 </button>
@@ -211,7 +211,7 @@ export async function renderSearchPage(container, navigate) {
             <h2 class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
               Store Finds (${matchedVideos.length})
             </h2>
-            <a href="#/finds" data-search-videos class="text-xs font-semibold text-[#004643] hover:underline">
+            <a href="#/finds" data-search-videos class="text-xs font-semibold text-[#CD0000] hover:underline">
               Open Finds
             </a>
           </div>
@@ -222,10 +222,10 @@ export async function renderSearchPage(container, navigate) {
               <button
                 type="button"
                 data-open-video-store="${escapeHtml(video.storeId)}"
-                class="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#F0EDE5] transition-colors"
+                class="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#EFEDE6] transition-colors"
               >
                 <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="w-11 h-11 rounded-2xl bg-[#004643]/10 text-[#004643] flex items-center justify-center shrink-0">
+                  <div class="w-11 h-11 rounded-2xl bg-[#CD0000]/10 text-[#CD0000] flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <rect x="2" y="3" width="20" height="18" rx="4"></rect>
                       <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"></path>
@@ -285,8 +285,8 @@ export async function renderSearchPage(container, navigate) {
       chip.style.whiteSpace = 'nowrap';
       chip.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer shadow-2xs ${
         isActive
-          ? 'bg-[#004643] text-white border-transparent'
-          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]'
+          ? 'bg-[#CD0000] text-white border-transparent'
+          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]'
       }`;
     });
 
@@ -320,8 +320,8 @@ export async function renderSearchPage(container, navigate) {
       chip.style.whiteSpace = 'nowrap';
       chip.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors shadow-2xs ${
         isActive
-          ? 'bg-[#004643] text-white border-transparent'
-          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#004643] hover:border-[#004643]'
+          ? 'bg-[#CD0000] text-white border-transparent'
+          : 'bg-white border border-[#DCD6C9] text-[#57534E] hover:text-[#CD0000] hover:border-[#CD0000]'
       }`;
     });
   };

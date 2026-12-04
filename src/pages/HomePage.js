@@ -74,13 +74,13 @@ export async function renderHomePage(container, navigate) {
               ${
                 btn1.enabled !== false
                   ? `
-                <!-- Button 1 in Store Theme Color #004643 -->
+                <!-- Button 1 in Store Theme Color #CD0000 -->
                 <button
                   type="button"
                   id="hero-btn-1"
                   data-action="${escapeHtml(btn1.action || 'book_session')}"
                   data-link="${escapeHtml(btn1.link || '#/book')}"
-                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] active:scale-[0.98] transition-all shadow-lg whitespace-nowrap cursor-pointer"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-[0.98] transition-all shadow-lg whitespace-nowrap cursor-pointer"
                 >
                   <svg class="w-4 h-4 shrink-0 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -140,7 +140,7 @@ export async function renderHomePage(container, navigate) {
           <a
             href="#/stores"
             data-home-nav="/stores"
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141413] hover:text-[#004643] transition-colors self-start sm:self-auto"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141413] hover:text-[#CD0000] transition-colors self-start sm:self-auto"
           >
             <span>Explore all stores</span>
             <span aria-hidden="true">&rarr;</span>
@@ -149,7 +149,7 @@ export async function renderHomePage(container, navigate) {
 
         <!-- City Filter Pill Container matching user mockup -->
         <div class="mt-6 sm:mt-8 flex items-center justify-center">
-          <div id="home-city-pills" class="inline-flex items-center gap-1 p-1 rounded-full bg-[#E7E3D9] border border-[#DCD6C9] max-w-full overflow-x-auto shadow-inner">
+          <div id="home-city-pills" class="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFEDE6] border border-[#DCD6C9] max-w-full overflow-x-auto shadow-inner">
             <button
               type="button"
               data-city-filter="all"
@@ -194,19 +194,19 @@ export async function renderHomePage(container, navigate) {
       <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-[#DCD6C9]">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-widest text-[#004643]">Store Finds</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#CD0000]">Store Finds</p>
             <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
               See What’s Happening in the Market
             </h2>
             <p class="mt-3 text-base text-[#57534E] leading-relaxed">
-              Discover stores, products and shopping moments through MyMigo Finds.
+              Discover stores, products and shopping moments through Shopmates Finds.
             </p>
           </div>
 
           <a
             href="#/finds"
             data-home-nav="/finds"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors duration-200 shrink-0 shadow-sm"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors duration-200 shrink-0 shadow-sm"
           >
             Explore All Finds
           </a>
@@ -217,19 +217,19 @@ export async function renderHomePage(container, navigate) {
 
       <!-- 4. Contact / Booking CTA -->
       <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-8">
-        <div class="rounded-[2rem] bg-[#E7E3D9] border border-[#DCD6C9] p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="rounded-[2rem] bg-[#EFEDE6] border border-[#DCD6C9] p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-xl">
-            <p class="text-xs font-semibold uppercase tracking-widest text-[#004643]">Need Help Deciding?</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#CD0000]">Need Help Deciding?</p>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
-              Talk to the MyMigo team or book your session directly.
+              Talk to the Shopmates team or book your session directly.
             </h2>
             <p class="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
               Reach us at
-              <a href="mailto:${escapeHtml(PUBLIC_CONFIG.contactEmail)}" class="text-[#004643] font-semibold underline decoration-[#DCD6C9] underline-offset-4 hover:text-[#003634]">
+              <a href="mailto:${escapeHtml(PUBLIC_CONFIG.contactEmail)}" class="text-[#CD0000] font-semibold underline decoration-[#DCD6C9] underline-offset-4 hover:text-[#A30000]">
                 ${escapeHtml(PUBLIC_CONFIG.contactEmail)}
               </a>
               or on WhatsApp at
-              <a href="${escapeHtml(PUBLIC_CONFIG.contactWhatsAppUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#004643] font-semibold underline decoration-[#DCD6C9] underline-offset-4 hover:text-[#003634]">
+              <a href="${escapeHtml(PUBLIC_CONFIG.contactWhatsAppUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#CD0000] font-semibold underline decoration-[#DCD6C9] underline-offset-4 hover:text-[#A30000]">
                 ${escapeHtml(PUBLIC_CONFIG.contactPhone)}
               </a>.
             </p>
@@ -239,7 +239,7 @@ export async function renderHomePage(container, navigate) {
             <a
               href="#/book"
               data-home-nav="/book"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
             >
               Book a Session
             </a>
@@ -247,7 +247,7 @@ export async function renderHomePage(container, navigate) {
               href="${escapeHtml(PUBLIC_CONFIG.contactWhatsAppUrl)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white border border-[#DCD6C9] text-[#004643] hover:bg-[#F0EDE5] transition-colors"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white border border-[#DCD6C9] text-[#CD0000] hover:bg-[#EFEDE6] transition-colors"
             >
               Contact on WhatsApp
             </a>

@@ -1,4 +1,4 @@
-// Luxury Reel Player Component — Bespoke Video Experience for MyMigo Finds
+// Luxury Reel Player Component — Bespoke Video Experience for Shopmates Finds
 // Features full-screen mobile fill, HTTP 206 Range video seeking, interactive finger-swipe scrubber,
 // 1-product single horizontal frame (fixed layout for mobile and desktop),
 // bottom-left Back button, like with animation, comments drawer, share sheet, 4-image gallery modal, and instant Quick Buy.
@@ -234,13 +234,13 @@ export function createReelPlayer(video, options = {}) {
       class="speed-2x-badge hidden absolute top-24 sm:top-28 inset-x-0 mx-auto w-fit z-40 px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-white/25 text-white shadow-2xl items-center gap-2 pointer-events-none select-none transition-all duration-150 animate-pulse"
       data-speed-badge
     >
-      <div class="flex items-center text-emerald-400">
+      <div class="flex items-center text-red-400">
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
           <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
         </svg>
       </div>
       <span class="font-mono font-black text-sm tracking-wide text-white">2x &gt;&gt;</span>
-      <span class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">Speed</span>
+      <span class="text-[10px] font-bold text-red-300 uppercase tracking-wider">Speed</span>
     </div>
 
     <!-- Top & Bottom Gradient Vignettes -->
@@ -271,7 +271,7 @@ export function createReelPlayer(video, options = {}) {
         <img
           src="${escapeHtml(video.avatar || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=200&q=80')}"
           alt="${escapeHtml(video.storeName)}"
-          class="w-8 h-8 rounded-full object-cover ring-1.5 ring-emerald-400 group-hover:scale-105 transition-transform shrink-0"
+          class="w-8 h-8 rounded-full object-cover ring-1.5 ring-[#CD0000] group-hover:scale-105 transition-transform shrink-0"
         />
         <div class="min-w-0 pr-1">
           <div class="flex items-center gap-1">
@@ -286,10 +286,10 @@ export function createReelPlayer(video, options = {}) {
       <button
         type="button"
         data-reel-book-btn
-        class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#004643] hover:bg-[#003634] text-white border border-emerald-400/50 shadow-md transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 shrink-0"
+        class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#CD0000] hover:bg-[#A30000] text-white border border-[#CD0000]/50 shadow-md transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 shrink-0"
         title="Book video shopping call"
       >
-        <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <svg class="w-3.5 h-3.5 text-red-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
         </svg>
         <span>Book</span>
@@ -377,7 +377,7 @@ export function createReelPlayer(video, options = {}) {
       <!-- Store Handle & Tag -->
       <div class="flex items-center gap-2 pr-14">
         <span class="text-xs font-bold text-white tracking-wide">@${escapeHtml(video.handle || video.storeName)}</span>
-        <span class="px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-semibold text-emerald-300">
+        <span class="px-2 py-0.5 rounded-full bg-red-950/80 border border-emerald-500/40 text-[10px] font-semibold text-red-300">
           Diwali Sale Kurti ₹1,200+
         </span>
       </div>
@@ -395,7 +395,7 @@ export function createReelPlayer(video, options = {}) {
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span class="text-[10px] font-bold text-white tracking-wide uppercase">Featured Kurti</span>
-            <span class="text-[10px] text-emerald-300 font-mono font-semibold" data-product-counter>1 of ${products.length}</span>
+            <span class="text-[10px] text-red-300 font-mono font-semibold" data-product-counter>1 of ${products.length}</span>
           </div>
           <div class="flex items-center gap-1 text-[10px] text-zinc-300">
             <button
@@ -461,16 +461,16 @@ export function createReelPlayer(video, options = {}) {
                     style="width: 40px; height: 40px; object-fit: cover;"
                     loading="lazy"
                   />
-                  <span class="absolute -bottom-0.5 -right-0.5 px-0.5 rounded bg-black/80 text-[7px] font-bold text-emerald-400 border border-white/20">${prod.images?.length || 6}</span>
+                  <span class="absolute -bottom-0.5 -right-0.5 px-0.5 rounded bg-black/80 text-[7px] font-bold text-red-400 border border-white/20">${prod.images?.length || 6}</span>
                 </div>
 
                 <!-- Title & Price in Center (strictly truncated & fixed!) -->
                 <div class="min-w-0 flex-1 flex flex-col justify-center overflow-hidden pr-1">
                   <h4 class="text-xs font-bold text-white truncate block w-full leading-tight" title="${escapeHtml(prod.name)}">${escapeHtml(prod.name)}</h4>
                   <div class="flex items-center gap-1.5 mt-0.5 flex-nowrap overflow-hidden">
-                    <span class="text-xs font-black text-emerald-400 shrink-0 leading-none">${escapeHtml(prod.price)}</span>
+                    <span class="text-xs font-black text-red-400 shrink-0 leading-none">${escapeHtml(prod.price)}</span>
                     ${prod.originalPrice ? `<span class="text-[10px] text-zinc-400 line-through shrink-0 leading-none">${escapeHtml(prod.originalPrice)}</span>` : ''}
-                    <span class="text-[8px] font-bold text-emerald-300 bg-emerald-950/80 px-1 py-0.2 rounded border border-emerald-500/30 shrink-0">Next Day</span>
+                    <span class="text-[8px] font-bold text-red-300 bg-red-950/80 px-1 py-0.2 rounded border border-red-500/30 shrink-0">Next Day</span>
                   </div>
                 </div>
 
@@ -478,10 +478,10 @@ export function createReelPlayer(video, options = {}) {
                 <button
                   type="button"
                   data-buy-product-idx="${pIdx}"
-                  class="buy-btn shrink-0 py-1.5 px-2.5 sm:px-3 rounded-xl bg-[#004643] hover:bg-[#003634] active:scale-95 text-white text-xs font-extrabold tracking-wide transition-all shadow-sm cursor-pointer flex items-center gap-1 border border-emerald-400/40"
+                  class="buy-btn shrink-0 py-1.5 px-2.5 sm:px-3 rounded-xl bg-[#CD0000] hover:bg-[#A30000] active:scale-95 text-white text-xs font-extrabold tracking-wide transition-all shadow-sm cursor-pointer flex items-center gap-1 border border-red-400/40"
                 >
                   <span>Buy</span>
-                  <svg class="w-3 h-3 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <svg class="w-3 h-3 text-red-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
@@ -516,7 +516,7 @@ export function createReelPlayer(video, options = {}) {
 
           <!-- Circular Draggable Thumb that follows playhead & finger -->
           <div
-            class="scrub-thumb absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-md ring-2 ring-emerald-400 group-hover:scale-125 transition-transform pointer-events-none"
+            class="scrub-thumb absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-md ring-2 ring-[#CD0000] group-hover:scale-125 transition-transform pointer-events-none"
             data-scrub-thumb
             style="left: 0%;"
           ></div>

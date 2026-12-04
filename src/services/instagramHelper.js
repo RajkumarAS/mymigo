@@ -1,5 +1,5 @@
 // Instagram Embed & Mobile Deep-Link Utilities
-// Never downloads or hosts Instagram videos on MyMigo.
+// Never downloads or hosts Instagram videos on Shopmates.
 
 /**
  * Extracts Instagram post/reel type and shortcode from a standard Instagram URL.
@@ -25,7 +25,7 @@ export function getInstagramEmbedUrl(url) {
 }
 
 /**
- * Extracts username from an Instagram profile URL like https://www.instagram.com/mymigo.official/
+ * Extracts username from an Instagram profile URL like https://www.instagram.com/shopmates.official/
  */
 export function parseInstagramUsername(url) {
   if (!url) return null;

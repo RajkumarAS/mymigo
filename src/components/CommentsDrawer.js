@@ -90,12 +90,12 @@ export function openCommentsDrawer(video, onCommentAdded = null) {
             id="drawer-comment-input"
             required
             placeholder="Add a comment for ${escapeHtml(video.storeName)}..."
-            class="flex-1 px-4 py-2.5 rounded-full bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#004643] focus:ring-1 focus:ring-[#004643] outline-none"
+            class="flex-1 px-4 py-2.5 rounded-full bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000] outline-none"
           />
           <button
             type="submit"
             id="drawer-comment-submit"
-            class="px-4 py-2.5 rounded-full text-xs font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shrink-0 cursor-pointer"
+            class="px-4 py-2.5 rounded-full text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shrink-0 cursor-pointer"
           >
             Post
           </button>
@@ -137,12 +137,12 @@ export function openCommentsDrawer(video, onCommentAdded = null) {
       <img
         src="${escapeHtml(newCommentObj.userAvatar)}"
         alt="${escapeHtml(newCommentObj.userName)}"
-        class="w-8 h-8 rounded-full object-cover border border-[#004643] shrink-0"
+        class="w-8 h-8 rounded-full object-cover border border-[#CD0000] shrink-0"
       />
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2">
           <span class="text-xs font-bold text-white truncate">${escapeHtml(newCommentObj.userName)}</span>
-          <span class="text-[10px] text-emerald-400 font-semibold">${escapeHtml(newCommentObj.timeAgo)}</span>
+          <span class="text-[10px] text-red-400 font-semibold">${escapeHtml(newCommentObj.timeAgo)}</span>
         </div>
         <p class="text-xs text-[#D4D4D8] mt-0.5 leading-relaxed break-words">${escapeHtml(newCommentObj.text)}</p>
       </div>

@@ -13,7 +13,7 @@ export function createStoreCard(store, onBookSession, onViewStore, options = {})
     'group bg-white rounded-3xl border border-[#DCD6C9] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_16px_40px_-16px_rgba(0,70,67,0.15)] hover:-translate-y-0.5';
 
   card.innerHTML = `
-    <div class="relative aspect-[4/3] overflow-hidden bg-[#E7E3D9] ${onViewStore ? 'cursor-pointer' : ''}" data-store-preview>
+    <div class="relative aspect-[4/3] overflow-hidden bg-[#EFEDE6] ${onViewStore ? 'cursor-pointer' : ''}" data-store-preview>
       <img
         src="${escapeHtml(store.image)}"
         alt="${escapeHtml(store.name)}"
@@ -21,7 +21,7 @@ export function createStoreCard(store, onBookSession, onViewStore, options = {})
         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <div class="absolute top-3.5 left-3.5">
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-sm text-[#004643] shadow-sm">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-sm text-[#CD0000] shadow-sm">
           ${escapeHtml(store.city)}
         </span>
       </div>
@@ -45,10 +45,10 @@ export function createStoreCard(store, onBookSession, onViewStore, options = {})
 
     <div class="p-6 flex flex-col flex-1">
       <div class="mb-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">
           ${escapeHtml(store.category)}
         </span>
-        <h3 class="mt-1 text-xl font-bold tracking-tight text-[#141413] ${onViewStore ? 'cursor-pointer hover:text-[#004643] transition-colors' : ''}" data-store-title>
+        <h3 class="mt-1 text-xl font-bold tracking-tight text-[#141413] ${onViewStore ? 'cursor-pointer hover:text-[#CD0000] transition-colors' : ''}" data-store-title>
           ${escapeHtml(store.name)}
         </h3>
       </div>
@@ -66,7 +66,7 @@ export function createStoreCard(store, onBookSession, onViewStore, options = {})
           data-store-ig
           aria-label="Open ${escapeHtml(store.name)} on Instagram"
           title="Open on Instagram"
-          class="w-9 h-9 rounded-full border border-[#DCD6C9] text-[#141413] hover:text-[#004643] hover:border-[#004643] hover:bg-[#F0EDE5] flex items-center justify-center transition-colors shrink-0 shadow-xs"
+          class="w-9 h-9 rounded-full border border-[#DCD6C9] text-[#141413] hover:text-[#CD0000] hover:border-[#CD0000] hover:bg-[#EFEDE6] flex items-center justify-center transition-colors shrink-0 shadow-xs"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -84,7 +84,7 @@ export function createStoreCard(store, onBookSession, onViewStore, options = {})
             data-book-store
             aria-label="Book a session at ${escapeHtml(store.name)}"
             title="Book a Session"
-            class="w-10 h-10 rounded-full bg-[#004643] text-white hover:bg-[#003634] active:scale-95 flex items-center justify-center transition-all shadow-sm hover:shadow-md cursor-pointer group/plus shrink-0"
+            class="w-10 h-10 rounded-full bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 flex items-center justify-center transition-all shadow-sm hover:shadow-md cursor-pointer group/plus shrink-0"
           >
             <svg class="w-5 h-5 transition-transform duration-200 group-hover/plus:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -101,7 +101,7 @@ export function createStoreCard(store, onBookSession, onViewStore, options = {})
               <button
                 type="button"
                 data-view-store-card
-                class="inline-flex items-center justify-center px-3.5 py-2 rounded-full text-xs font-semibold border border-[#DCD6C9] text-[#141413] hover:border-[#004643] hover:bg-[#F0EDE5] transition-colors whitespace-nowrap shadow-xs"
+                class="inline-flex items-center justify-center px-3.5 py-2 rounded-full text-xs font-semibold border border-[#DCD6C9] text-[#141413] hover:border-[#CD0000] hover:bg-[#EFEDE6] transition-colors whitespace-nowrap shadow-xs"
               >
                 View Store
               </button>
@@ -111,7 +111,7 @@ export function createStoreCard(store, onBookSession, onViewStore, options = {})
             <button
               type="button"
               data-book-store
-              class="inline-flex items-center justify-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-xs whitespace-nowrap"
+              class="inline-flex items-center justify-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-xs whitespace-nowrap"
             >
               Book a Session
             </button>

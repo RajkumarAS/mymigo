@@ -128,7 +128,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
       <!-- Top Modal Header with Store Title and Close Button -->
       <div class="px-5 py-3.5 border-b border-[#27272A] flex items-center justify-between bg-[#141416]/90 backdrop-blur-md shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-lg bg-[#004643] text-white flex items-center justify-center text-xs font-bold shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-[#CD0000] text-white flex items-center justify-center text-xs font-bold shrink-0">
             M
           </span>
           <div class="min-w-0">
@@ -159,7 +159,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
         
         <!-- Confirmation Panel (Hidden until submission succeeds) -->
         <div id="modal-booking-confirmation" class="hidden bg-[#18181B] rounded-2xl border border-[#27272A] p-6 sm:p-10 text-center">
-          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mb-4">
+          <div class="w-14 h-14 mx-auto rounded-full bg-red-950/80 text-red-400 border border-red-500/30 flex items-center justify-center mb-4">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
@@ -170,7 +170,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
           </p>
 
           <div class="mt-5 p-4 rounded-xl bg-[#27272A]/70 border border-[#3F3F46] max-w-sm mx-auto text-left space-y-2 text-xs">
-            <div class="flex justify-between"><span class="text-[#A1A1AA]">Booking ID:</span><span id="modal-conf-id" class="font-mono font-bold text-emerald-400"></span></div>
+            <div class="flex justify-between"><span class="text-[#A1A1AA]">Booking ID:</span><span id="modal-conf-id" class="font-mono font-bold text-red-400"></span></div>
             <div class="flex justify-between"><span class="text-[#A1A1AA]">Customer:</span><span id="modal-conf-name" class="font-medium text-white"></span></div>
             <div class="flex justify-between"><span class="text-[#A1A1AA]">Store & City:</span><span id="modal-conf-store" class="font-medium text-white"></span></div>
             <div class="flex justify-between"><span class="text-[#A1A1AA]">Date & Time:</span><span id="modal-conf-time" class="font-medium text-white"></span></div>
@@ -179,7 +179,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
           <button
             id="modal-done-btn"
             type="button"
-            class="mt-6 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors"
+            class="mt-6 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors"
           >
             Done
           </button>
@@ -192,7 +192,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
           <div class="lg:col-span-4 p-5 sm:p-6 bg-[#141416] border-b lg:border-b-0 lg:border-r border-[#27272A] flex flex-col justify-between">
             <div>
               <p class="text-[11px] uppercase tracking-wider text-[#A1A1AA] font-semibold">
-                ${matchedStore ? escapeHtml(matchedStore.name) : 'MyMigo'}
+                ${matchedStore ? escapeHtml(matchedStore.name) : 'Shopmates'}
               </p>
               <h3 class="text-base sm:text-lg font-bold text-white mt-1">
                 Live Shopping Assistance
@@ -208,7 +208,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                   <span>60m session duration</span>
                 </div>
                 <div class="flex items-center gap-2 text-[#E4E4E7]">
-                  <div class="w-4 h-4 rounded bg-[#004643] flex items-center justify-center shrink-0">
+                  <div class="w-4 h-4 rounded bg-[#CD0000] flex items-center justify-center shrink-0">
                     <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                   </div>
                   <span>Live in-store video call</span>
@@ -224,7 +224,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
             <div class="mt-6 pt-4 border-t border-[#27272A]">
               <div class="p-3 rounded-xl bg-[#1C1C20] border border-[#27272A]">
                 <p class="text-xs font-semibold text-white">${escapeHtml(selectedDateFull)}</p>
-                <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#004643] text-[11px] font-semibold text-white">
+                <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#CD0000] text-[11px] font-semibold text-white">
                   ${escapeHtml(selectedTime)}
                 </span>
               </div>
@@ -235,7 +235,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                 <button
                   type="button"
                   id="modal-btn-confirm-slot"
-                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm"
+                  class="mt-3 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
                 >
                   Enter Details &rarr;
                 </button>
@@ -316,7 +316,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                             data-cal-day="${dayNum}"
                             class="h-8 rounded-lg flex items-center justify-center font-medium transition-colors ${
                               isSelected
-                                ? 'bg-[#004643] text-white font-bold ring-2 ring-[#004643]/30'
+                                ? 'bg-[#CD0000] text-white font-bold ring-2 ring-[#CD0000]/30'
                                 : 'text-[#E4E4E7] hover:bg-[#27272A]'
                             }"
                           >
@@ -334,7 +334,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                     <p class="text-xs font-bold text-white truncate">
                       ${selectedDateOrdinal}
                     </p>
-                    <span class="text-[10px] font-semibold text-emerald-400">12H</span>
+                    <span class="text-[10px] font-semibold text-red-400">12H</span>
                   </div>
 
                   <!-- Preset Slots vs Custom Time Toggle -->
@@ -344,7 +344,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                       id="modal-mode-preset"
                       class="py-1 px-2 rounded-lg text-center transition-all cursor-pointer ${
                         timeMode === 'preset'
-                          ? 'bg-[#004643] text-white shadow-xs'
+                          ? 'bg-[#CD0000] text-white shadow-xs'
                           : 'text-[#A1A1AA] hover:text-white'
                       }"
                     >
@@ -355,7 +355,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                       id="modal-mode-custom"
                       class="py-1 px-2 rounded-lg text-center transition-all cursor-pointer ${
                         timeMode === 'custom'
-                          ? 'bg-[#004643] text-white shadow-xs'
+                          ? 'bg-[#CD0000] text-white shadow-xs'
                           : 'text-[#A1A1AA] hover:text-white'
                       }"
                     >
@@ -375,7 +375,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                           data-time-slot="${escapeHtml(slot)}"
                           class="w-full py-2 px-3 rounded-lg text-xs font-semibold text-left transition-colors border cursor-pointer ${
                             selectedTime === slot
-                              ? 'bg-[#004643] text-white border-[#004643]'
+                              ? 'bg-[#CD0000] text-white border-[#CD0000]'
                               : 'bg-[#27272A]/50 text-[#D4D4D8] border-[#27272A] hover:bg-[#27272A]'
                           }"
                         >
@@ -395,7 +395,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                         </label>
                         <select
                           id="modal-custom-start"
-                          class="w-full px-2.5 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#004643] outline-none cursor-pointer"
+                          class="w-full px-2.5 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
                         >
                           ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customStart === t ? 'selected' : ''}>${t}</option>`).join('')}
                         </select>
@@ -407,7 +407,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                         </label>
                         <select
                           id="modal-custom-end"
-                          class="w-full px-2.5 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#004643] outline-none cursor-pointer"
+                          class="w-full px-2.5 py-1.5 rounded-lg bg-[#18181B] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none cursor-pointer"
                         >
                           ${TIME_OPTIONS.map((t) => `<option value="${t}" ${customEnd === t ? 'selected' : ''}>${t}</option>`).join('')}
                         </select>
@@ -415,7 +415,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
 
                       <div class="pt-1.5 border-t border-[#3F3F46]/60">
                         <p class="text-[11px] text-[#A1A1AA]">
-                          Selected: <strong class="text-emerald-400 font-bold">${escapeHtml(selectedTime)}</strong>
+                          Selected: <strong class="text-red-400 font-bold">${escapeHtml(selectedTime)}</strong>
                         </p>
                       </div>
                     </div>
@@ -429,7 +429,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
               <form id="modal-booking-form" novalidate class="space-y-4">
                 <div class="flex items-center justify-between border-b border-[#27272A] pb-2">
                   <h4 class="text-sm font-bold text-white">Customer Details</h4>
-                  <span class="text-xs text-emerald-400 font-mono">${escapeHtml(selectedDateIso)} • ${escapeHtml(selectedTime)}</span>
+                  <span class="text-xs text-red-400 font-mono">${escapeHtml(selectedDateIso)} • ${escapeHtml(selectedTime)}</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -440,7 +440,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                       id="modal-input-name"
                       required
                       placeholder="e.g. Raajkumar"
-                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#004643] outline-none"
+                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#CD0000] outline-none"
                     />
                   </div>
 
@@ -451,7 +451,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                       id="modal-input-whatsapp"
                       required
                       placeholder="e.g. +91 98765 43210"
-                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#004643] outline-none"
+                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#CD0000] outline-none"
                     />
                   </div>
                 </div>
@@ -461,7 +461,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                     <label class="block text-xs font-medium text-[#A1A1AA] mb-1">City *</label>
                     <select
                       id="modal-select-city"
-                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#004643] outline-none"
+                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none"
                     >
                       ${PUBLIC_CONFIG.cities
                         .map(
@@ -476,7 +476,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                     <label class="block text-xs font-medium text-[#A1A1AA] mb-1">Store *</label>
                     <select
                       id="modal-select-store"
-                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#004643] outline-none"
+                      class="w-full px-3 py-2 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white focus:border-[#CD0000] outline-none"
                     >
                       ${activeStores
                         .map(
@@ -504,7 +504,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                           data-chip="${item}"
                           class="px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors border ${
                             selectedTags.has(item)
-                              ? 'bg-[#004643] text-white border-[#004643]'
+                              ? 'bg-[#CD0000] text-white border-[#CD0000]'
                               : 'bg-[#27272A] text-[#D4D4D8] border-[#3F3F46] hover:bg-[#3F3F46]'
                           }"
                         >
@@ -528,7 +528,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                           data-chip="${item}"
                           class="px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors border ${
                             selectedTags.has(item)
-                              ? 'bg-[#004643] text-white border-[#004643]'
+                              ? 'bg-[#CD0000] text-white border-[#CD0000]'
                               : 'bg-[#27272A] text-[#D4D4D8] border-[#3F3F46] hover:bg-[#3F3F46]'
                           }"
                         >
@@ -553,7 +553,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                     id="modal-input-notes"
                     rows="2"
                     placeholder="Type any message, specific store requests, budget, or preferred fabrics..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#004643] focus:ring-1 focus:ring-[#004643] outline-none resize-none transition-colors"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-xs text-white placeholder-[#71717A] focus:border-[#CD0000] focus:ring-1 focus:ring-[#CD0000] outline-none resize-none transition-colors"
                   ></textarea>
                 </div>
 
@@ -562,7 +562,7 @@ export async function openBookingModal(initialStore = null, onSuccess = null) {
                 <button
                   type="submit"
                   id="modal-submit-btn"
-                  class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-[#004643] text-white hover:bg-[#003634] transition-colors shadow-sm"
+                  class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
                 >
                   Book Session Now
                 </button>

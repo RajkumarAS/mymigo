@@ -1,12 +1,12 @@
-// MyMigo MVP Public Frontend Configuration
+// Shopmates MVP Public Frontend Configuration
 // Note: NEVER place Google Sheets credentials, Spreadsheet IDs, or private API keys here.
 
 export const PUBLIC_CONFIG = {
-  brandName: 'MyMigo',
+  brandName: 'Shopmates',
   tagline: 'Someone is there. Shop from anywhere.',
-  officialInstagramUrl: 'https://www.instagram.com/mymigo.official/',
-  officialInstagramHandle: '@mymigo.official',
-  contactEmail: 'hello@mymigo.com',
+  officialInstagramUrl: 'https://www.instagram.com/shopmates.official/',
+  officialInstagramHandle: '@shopmates.official',
+  contactEmail: 'hello@shopmates.com',
   contactPhone: '+91 98765 43210',
   contactWhatsAppUrl: 'https://wa.me/919876543210',
   bookingApiEndpoint: '/api/bookings',

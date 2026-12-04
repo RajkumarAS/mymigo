@@ -38,8 +38,8 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#E7E3D9] gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Seller Directory</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#004643]/10 text-[#004643]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Seller Directory</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#CD0000]/10 text-[#CD0000]">
                 ${sellers.length} Stores
               </span>
             </div>
@@ -52,7 +52,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
           <button
             type="button"
             id="admin-add-seller-btn"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#004643] text-white hover:bg-[#003634] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -74,7 +74,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
               id="admin-seller-search-input"
               value="${escapeHtml(searchQuery)}"
               placeholder="Search by store name, owner, city, category, or contact..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-[#FDFBF7] focus:outline-none focus:border-[#004643]"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-[#EFEDE6] focus:outline-none focus:border-[#CD0000]"
             />
           </div>
           ${
@@ -83,7 +83,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
             <button
               type="button"
               id="admin-seller-search-clear"
-              class="px-3 py-2 rounded-xl text-xs font-semibold text-[#57534E] hover:text-[#141413] hover:bg-[#F0EDE5]"
+              class="px-3 py-2 rounded-xl text-xs font-semibold text-[#57534E] hover:text-[#141413] hover:bg-[#EFEDE6]"
             >
               Clear
             </button>
@@ -115,7 +115,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                   const badgeHtml = renderStoreBadge(seller.badge || '', seller.rating);
 
                   return `
-                  <div class="p-5 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col justify-between hover:shadow-xs transition-shadow">
+                  <div class="p-5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col justify-between hover:shadow-xs transition-shadow">
                     <div>
                       <!-- Store Header Info -->
                       <div class="flex items-start justify-between gap-3">
@@ -123,7 +123,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                           <div class="flex items-center gap-2">
                             <h3 class="text-base font-bold text-[#141413] leading-snug">${escapeHtml(seller.storeName)}</h3>
                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              seller.active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700'
+                              seller.active ? 'bg-red-100 text-[#CD0000]' : 'bg-stone-200 text-stone-700'
                             }">
                               ${seller.active ? 'Live Store' : 'Inactive'}
                             </span>
@@ -132,7 +132,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                             Owner: <span class="font-semibold text-[#141413]">${escapeHtml(seller.ownerName || 'Verified Partner')}</span>
                             &bull; ${escapeHtml(seller.city)} &bull; ${escapeHtml(seller.category)}
                           </p>
-                          <div class="flex items-center gap-3 text-xs text-[#004643] mt-1">
+                          <div class="flex items-center gap-3 text-xs text-[#CD0000] mt-1">
                             <span>${escapeHtml(seller.phone || 'No phone')}</span>
                             <span>&bull;</span>
                             <span class="text-[#57534E]">${escapeHtml(seller.email || 'No email')}</span>
@@ -146,7 +146,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                             href="${escapeHtml(seller.instagramUrl)}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#141413] hover:text-[#004643] hover:border-[#004643] flex items-center justify-center transition-colors shrink-0 shadow-2xs"
+                            class="w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#141413] hover:text-[#CD0000] hover:border-[#CD0000] flex items-center justify-center transition-colors shrink-0 shadow-2xs"
                             title="Open Instagram"
                           >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -221,7 +221,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                               : '<span class="text-xs text-[#78716C] italic">None (invisible)</span>'
                           }
                         </div>
-                        <span class="text-xs font-semibold text-[#004643]">${seller.category}</span>
+                        <span class="text-xs font-semibold text-[#CD0000]">${seller.category}</span>
                       </div>
                     </div>
 
@@ -230,7 +230,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                       <button
                         type="button"
                         data-seller-edit-id="${escapeHtml(seller.id)}"
-                        class="px-3.5 py-1.5 rounded-lg border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#F0EDE5] hover:border-[#004643] active:scale-95 transition-all shadow-2xs cursor-pointer"
+                        class="px-3.5 py-1.5 rounded-lg border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#EFEDE6] hover:border-[#CD0000] active:scale-95 transition-all shadow-2xs cursor-pointer"
                       >
                         Edit Store & Media
                       </button>
@@ -316,13 +316,13 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
         <button
           type="button"
           id="seller-modal-close"
-          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5] flex items-center justify-center transition-colors shadow-2xs"
+          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6] flex items-center justify-center transition-colors shadow-2xs"
         >
           &times;
         </button>
 
         <div class="pr-8 mb-5 pb-3 border-b border-[#E7E3D9]">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Backend Edit</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Backend Edit</span>
           <h2 class="text-xl font-bold text-[#141413]">${isEdit ? 'Edit Seller Profile & Store' : 'Create New Seller Profile'}</h2>
           <p class="text-xs text-[#57534E]">Manage store details, upload store cover image, and upload/link product videos.</p>
         </div>
@@ -338,7 +338,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 required
                 value="${escapeHtml(existingSeller?.storeName || '')}"
                 placeholder="e.g. Kalyani Cotton"
-                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
 
@@ -349,7 +349,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 id="seller-owner-name"
                 value="${escapeHtml(existingSeller?.ownerName || '')}"
                 placeholder="e.g. Meenakshi Sundaram"
-                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
           </div>
@@ -363,7 +363,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 id="seller-email"
                 value="${escapeHtml(existingSeller?.email || '')}"
                 placeholder="store@example.com"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
 
@@ -374,7 +374,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 id="seller-phone"
                 value="${escapeHtml(existingSeller?.phone || '')}"
                 placeholder="+91 94432 10987"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
           </div>
@@ -383,7 +383,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-[#141413] mb-1" for="seller-city">City</label>
-              <select id="seller-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]">
+              <select id="seller-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
                 ${['Coimbatore', 'Chennai', 'Bengaluru', 'Hyderabad', 'Madurai', 'Salem', 'Kochi', 'Mumbai', 'Delhi']
                   .map((c) => `<option value="${c}" ${existingSeller?.city === c ? 'selected' : ''}>${c}</option>`)
                   .join('')}
@@ -392,7 +392,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
 
             <div>
               <label class="block text-xs font-semibold text-[#141413] mb-1" for="seller-category">Category</label>
-              <select id="seller-category" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]">
+              <select id="seller-category" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
                 ${[
                   "Men's Fashion",
                   "Women's Fashion",
@@ -422,18 +422,18 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
               id="seller-description"
               rows="2"
               placeholder="Describe your handlooms, boutique collection, or fabrics..."
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
             >${escapeHtml(existingSeller?.description || '')}</textarea>
           </div>
 
           <!-- UPLOAD STORE IMAGE -->
-          <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9]">
-            <label class="block text-xs font-bold text-[#004643] mb-1.5">Store Cover Image (Upload or URL)</label>
+          <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
+            <label class="block text-xs font-bold text-[#CD0000] mb-1.5">Store Cover Image (Upload or URL)</label>
             <div class="flex items-center gap-4">
               <img id="seller-modal-image-preview" src="${escapeHtml(currentImage)}" alt="Preview" class="w-20 h-20 rounded-xl object-cover border border-[#DCD6C9] shrink-0" />
               <div class="flex-1 space-y-2">
-                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#F0EDE5] cursor-pointer shadow-2xs">
-                  <svg class="w-3.5 h-3.5 text-[#004643]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#EFEDE6] cursor-pointer shadow-2xs">
+                  <svg class="w-3.5 h-3.5 text-[#CD0000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                   <span>Upload Image File</span>
                   <input type="file" id="seller-image-file" accept="image/*" class="hidden" />
                 </label>
@@ -442,19 +442,19 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                   id="seller-image-url"
                   value="${escapeHtml(currentImage)}"
                   placeholder="Or enter image URL"
-                  class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                  class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                 />
               </div>
             </div>
           </div>
 
           <!-- UPLOAD STORE VIDEO -->
-          <div class="p-4 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9]">
-            <label class="block text-xs font-bold text-[#004643] mb-1.5">Store Video Reel (Upload MP4 or URL)</label>
+          <div class="p-4 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9]">
+            <label class="block text-xs font-bold text-[#CD0000] mb-1.5">Store Video Reel (Upload MP4 or URL)</label>
             <div class="space-y-2">
               <div class="flex items-center gap-3">
-                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#F0EDE5] cursor-pointer shadow-2xs">
-                  <svg class="w-3.5 h-3.5 text-[#004643]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#EFEDE6] cursor-pointer shadow-2xs">
+                  <svg class="w-3.5 h-3.5 text-[#CD0000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
                   <span>Upload Video (MP4 / WebM)</span>
                   <input type="file" id="seller-video-file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
                 </label>
@@ -465,7 +465,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 id="seller-video-url"
                 value="${escapeHtml(currentVideoUrl)}"
                 placeholder="Or enter video URL / Instagram reel URL"
-                class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
               <div id="seller-modal-video-preview" class="mt-2"></div>
             </div>
@@ -480,13 +480,13 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 id="seller-instagram-url"
                 value="${escapeHtml(existingSeller?.instagramUrl || '')}"
                 placeholder="https://www.instagram.com/yourstore/"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-[#141413] mb-1" for="seller-status">Store Directory Status</label>
-              <select id="seller-status" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]">
+              <select id="seller-status" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
                 <option value="true" ${existingSeller?.active !== false ? 'selected' : ''}>Active (Visible in Explore Stores)</option>
                 <option value="false" ${existingSeller?.active === false ? 'selected' : ''}>Inactive (Hidden from Directory)</option>
               </select>
@@ -503,7 +503,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 id="seller-badge"
                 value="${escapeHtml(existingSeller?.badge || 'Top Rated.')}"
                 placeholder="e.g. Top Rated. or Trending"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
               <p class="mt-1 text-[11px] text-[#78716C]">Leave blank to omit text</p>
             </div>
@@ -515,7 +515,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                 <button type="button" id="seller-rating-clear-btn" class="text-[11px] font-semibold text-[#78716C] hover:text-[#991B1B] underline">Clear</button>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" id="seller-rating-dec-btn" class="w-8 h-8 rounded-lg bg-white border border-[#DCD6C9] font-bold text-sm hover:bg-[#F0EDE5] active:scale-95">&minus;</button>
+                <button type="button" id="seller-rating-dec-btn" class="w-8 h-8 rounded-lg bg-white border border-[#DCD6C9] font-bold text-sm hover:bg-[#EFEDE6] active:scale-95">&minus;</button>
                 <input
                   type="number"
                   step="0.1"
@@ -523,9 +523,9 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
                   max="5"
                   id="seller-rating"
                   value="${escapeHtml(currentRating)}"
-                  class="w-20 text-center px-2 py-1.5 rounded-lg border border-[#DCD6C9] text-xs font-bold bg-white focus:outline-none focus:border-[#004643]"
+                  class="w-20 text-center px-2 py-1.5 rounded-lg border border-[#DCD6C9] text-xs font-bold bg-white focus:outline-none focus:border-[#CD0000]"
                 />
-                <button type="button" id="seller-rating-inc-btn" class="w-8 h-8 rounded-lg bg-white border border-[#DCD6C9] font-bold text-sm hover:bg-[#F0EDE5] active:scale-95">+</button>
+                <button type="button" id="seller-rating-inc-btn" class="w-8 h-8 rounded-lg bg-white border border-[#DCD6C9] font-bold text-sm hover:bg-[#EFEDE6] active:scale-95">+</button>
                 <span class="text-[11px] text-[#78716C] ml-1">&plusmn; 0.1</span>
               </div>
               <p class="mt-1 text-[11px] text-[#78716C]">Leave blank to omit star & rating</p>
@@ -537,14 +537,14 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
             <button
               type="button"
               id="seller-modal-cancel"
-              class="px-4 py-2 rounded-full border border-[#DCD6C9] text-xs font-semibold text-[#57534E] hover:bg-[#F0EDE5]"
+              class="px-4 py-2 rounded-full border border-[#DCD6C9] text-xs font-semibold text-[#57534E] hover:bg-[#EFEDE6]"
             >
               Cancel
             </button>
             <button
               type="submit"
               id="seller-modal-submit"
-              class="px-6 py-2 rounded-full bg-[#004643] text-white text-xs sm:text-sm font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-sm"
+              class="px-6 py-2 rounded-full bg-[#CD0000] text-white text-xs sm:text-sm font-bold hover:bg-[#A30000] active:scale-95 transition-all shadow-sm"
             >
               ${isEdit ? 'Save Changes' : 'Create Seller Store'}
             </button>
@@ -600,7 +600,7 @@ export function createAdminSellersTab(container, showToast, onCountUpdate) {
         `;
       } else {
         videoPreviewEl.innerHTML = `
-          <p class="text-[11px] text-[#004643] font-semibold">Video URL configured: <a href="${escapeHtml(v)}" target="_blank" class="underline">${escapeHtml(v)}</a></p>
+          <p class="text-[11px] text-[#CD0000] font-semibold">Video URL configured: <a href="${escapeHtml(v)}" target="_blank" class="underline">${escapeHtml(v)}</a></p>
         `;
       }
     };

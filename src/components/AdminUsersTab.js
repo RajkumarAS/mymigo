@@ -1,4 +1,4 @@
-// Admin Users Tab — Review and edit Shopper Profiles who created a profile on MyMigo
+// Admin Users Tab — Review and edit Shopper Profiles who created a profile on Shopmates
 
 import { fetchUsers, saveUser, deleteUser, uploadMediaFile } from '../services/profileService.js';
 import { escapeHtml } from '../utils/dom.js';
@@ -36,8 +36,8 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#E7E3D9] gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Registered Shoppers</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#004643]/10 text-[#004643]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Registered Shoppers</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#CD0000]/10 text-[#CD0000]">
                 ${users.length} Users
               </span>
             </div>
@@ -50,7 +50,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
           <button
             type="button"
             id="admin-add-user-btn"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#004643] text-white hover:bg-[#003634] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -72,7 +72,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
               id="admin-user-search-input"
               value="${escapeHtml(searchQuery)}"
               placeholder="Search by name, email, phone, city, or interests..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-[#FDFBF7] focus:outline-none focus:border-[#004643]"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-[#EFEDE6] focus:outline-none focus:border-[#CD0000]"
             />
           </div>
           ${
@@ -81,7 +81,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
             <button
               type="button"
               id="admin-user-search-clear"
-              class="px-3 py-2 rounded-xl text-xs font-semibold text-[#57534E] hover:text-[#141413] hover:bg-[#F0EDE5]"
+              class="px-3 py-2 rounded-xl text-xs font-semibold text-[#57534E] hover:text-[#141413] hover:bg-[#EFEDE6]"
             >
               Clear
             </button>
@@ -115,27 +115,27 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
                   const dateStr = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Active';
 
                   return `
-                  <div class="p-5 rounded-2xl bg-[#F8F6F0] border border-[#E7E3D9] flex flex-col justify-between hover:shadow-xs transition-shadow">
+                  <div class="p-5 rounded-2xl bg-[#EFEDE6] border border-[#E7E3D9] flex flex-col justify-between hover:shadow-xs transition-shadow">
                     <div>
                       <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                           ${
                             user.avatar
                               ? `<img src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}" class="w-12 h-12 rounded-full object-cover shrink-0 border border-[#DCD6C9]" />`
-                              : `<div class="w-12 h-12 rounded-full bg-[#004643] text-white flex items-center justify-center font-bold text-sm shrink-0">${escapeHtml(initials)}</div>`
+                              : `<div class="w-12 h-12 rounded-full bg-[#CD0000] text-white flex items-center justify-center font-bold text-sm shrink-0">${escapeHtml(initials)}</div>`
                           }
                           <div class="min-w-0">
                             <h3 class="text-sm font-bold text-[#141413] truncate flex items-center gap-1.5">
                               <span>${escapeHtml(user.name || 'Shopper')}</span>
-                              <span class="inline-block w-2 h-2 rounded-full ${user.status === 'inactive' ? 'bg-amber-400' : 'bg-emerald-500'}" title="${escapeHtml(user.status || 'active')}"></span>
+                              <span class="inline-block w-2 h-2 rounded-full ${user.status === 'inactive' ? 'bg-amber-400' : 'bg-[#CD0000]'}" title="${escapeHtml(user.status || 'active')}"></span>
                             </h3>
                             <p class="text-xs text-[#57534E] truncate">${escapeHtml(user.email || 'No email')}</p>
-                            <p class="text-[11px] font-medium text-[#004643] mt-0.5">${escapeHtml(user.phone || 'No phone')}</p>
+                            <p class="text-[11px] font-medium text-[#CD0000] mt-0.5">${escapeHtml(user.phone || 'No phone')}</p>
                           </div>
                         </div>
 
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                          user.status === 'inactive' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                          user.status === 'inactive' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-[#CD0000]'
                         }">
                           ${escapeHtml(user.status === 'inactive' ? 'Inactive' : 'Active')}
                         </span>
@@ -168,7 +168,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
                       <button
                         type="button"
                         data-user-edit-id="${escapeHtml(user.id)}"
-                        class="px-3.5 py-1.5 rounded-lg border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#F0EDE5] hover:border-[#004643] active:scale-95 transition-all shadow-2xs cursor-pointer"
+                        class="px-3.5 py-1.5 rounded-lg border border-[#DCD6C9] bg-white text-xs font-semibold text-[#141413] hover:bg-[#EFEDE6] hover:border-[#CD0000] active:scale-95 transition-all shadow-2xs cursor-pointer"
                       >
                         Edit Profile
                       </button>
@@ -253,13 +253,13 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
         <button
           type="button"
           id="user-modal-close"
-          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#F0EDE5] flex items-center justify-center transition-colors shadow-2xs"
+          class="absolute top-5 right-5 w-8 h-8 rounded-full border border-[#DCD6C9] bg-white text-[#78716C] hover:text-[#141413] hover:bg-[#EFEDE6] flex items-center justify-center transition-colors shadow-2xs"
         >
           &times;
         </button>
 
         <div class="pr-8 mb-5 pb-3 border-b border-[#E7E3D9]">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#004643]">Backend Edit</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#CD0000]">Backend Edit</span>
           <h2 class="text-xl font-bold text-[#141413]">${isEdit ? 'Edit User Profile' : 'Create New User Profile'}</h2>
           <p class="text-xs text-[#57534E]">Manage user shopper details and upload avatar.</p>
         </div>
@@ -269,9 +269,9 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
           <div>
             <label class="block text-xs font-semibold text-[#141413] mb-1.5">Profile Avatar</label>
             <div class="flex items-center gap-4">
-              <img id="user-modal-avatar-preview" src="${escapeHtml(currentAvatar)}" alt="Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-[#004643] shrink-0" />
+              <img id="user-modal-avatar-preview" src="${escapeHtml(currentAvatar)}" alt="Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-[#CD0000] shrink-0" />
               <div class="flex-1 space-y-1.5">
-                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-[#FDFBF7] text-xs font-semibold text-[#141413] hover:bg-[#F0EDE5] cursor-pointer">
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#DCD6C9] bg-[#EFEDE6] text-xs font-semibold text-[#141413] hover:bg-[#EFEDE6] cursor-pointer">
                   <span>Upload Image File</span>
                   <input type="file" id="user-avatar-file" accept="image/*" class="hidden" />
                 </label>
@@ -280,7 +280,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
                   id="user-avatar-url"
                   value="${escapeHtml(currentAvatar)}"
                   placeholder="Or enter image URL"
-                  class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                  class="w-full px-3 py-1.5 rounded-lg border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
                 />
               </div>
             </div>
@@ -295,7 +295,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
               required
               value="${escapeHtml(existingUser?.name || '')}"
               placeholder="e.g. Priya Sundaram"
-              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#004643]"
+              class="w-full px-3.5 py-2 rounded-xl border border-[#DCD6C9] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#CD0000]"
             />
           </div>
 
@@ -308,7 +308,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
                 id="user-email"
                 value="${escapeHtml(existingUser?.email || '')}"
                 placeholder="name@example.com"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
 
@@ -320,7 +320,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
                 id="user-phone"
                 value="${escapeHtml(existingUser?.phone || '')}"
                 placeholder="+91 98765 43210"
-                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+                class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
               />
             </div>
           </div>
@@ -329,7 +329,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
             <!-- City -->
             <div>
               <label class="block text-xs font-semibold text-[#141413] mb-1" for="user-city">City</label>
-              <select id="user-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]">
+              <select id="user-city" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
                 ${['Coimbatore', 'Chennai', 'Bengaluru', 'Hyderabad', 'Madurai', 'Salem', 'Kochi', 'Mumbai', 'Delhi']
                   .map((c) => `<option value="${c}" ${existingUser?.city === c ? 'selected' : ''}>${c}</option>`)
                   .join('')}
@@ -339,7 +339,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
             <!-- Status -->
             <div>
               <label class="block text-xs font-semibold text-[#141413] mb-1" for="user-status">Account Status</label>
-              <select id="user-status" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]">
+              <select id="user-status" class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
                 <option value="active" ${existingUser?.status !== 'inactive' ? 'selected' : ''}>Active</option>
                 <option value="inactive" ${existingUser?.status === 'inactive' ? 'selected' : ''}>Inactive / Blocked</option>
               </select>
@@ -353,7 +353,7 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
               id="user-preferences"
               rows="2"
               placeholder="e.g. Pure cotton sarees, handcrafted jewellery, linen wear..."
-              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#004643]"
+              class="w-full px-3 py-2 rounded-xl border border-[#DCD6C9] text-xs bg-white focus:outline-none focus:border-[#CD0000]"
             >${escapeHtml(existingUser?.preferences || '')}</textarea>
           </div>
 
@@ -362,14 +362,14 @@ export function createAdminUsersTab(container, showToast, onCountUpdate) {
             <button
               type="button"
               id="user-modal-cancel"
-              class="px-4 py-2 rounded-full border border-[#DCD6C9] text-xs font-semibold text-[#57534E] hover:bg-[#F0EDE5]"
+              class="px-4 py-2 rounded-full border border-[#DCD6C9] text-xs font-semibold text-[#57534E] hover:bg-[#EFEDE6]"
             >
               Cancel
             </button>
             <button
               type="submit"
               id="user-modal-submit"
-              class="px-6 py-2 rounded-full bg-[#004643] text-white text-xs sm:text-sm font-bold hover:bg-[#003634] active:scale-95 transition-all shadow-sm"
+              class="px-6 py-2 rounded-full bg-[#CD0000] text-white text-xs sm:text-sm font-bold hover:bg-[#A30000] active:scale-95 transition-all shadow-sm"
             >
               ${isEdit ? 'Save Changes' : 'Create Profile'}
             </button>

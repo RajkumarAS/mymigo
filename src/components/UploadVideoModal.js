@@ -49,7 +49,7 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-[#27272A] flex items-center justify-between bg-[#18181B] shrink-0">
         <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-[#004643] text-white flex items-center justify-center text-xs font-bold">
+          <span class="w-8 h-8 rounded-xl bg-[#CD0000] text-white flex items-center justify-center text-xs font-bold">
             🎬
           </span>
           <div>
@@ -76,7 +76,7 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
           </label>
           <select
             id="upload-store-select"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-white focus:border-[#004643] outline-none"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-white focus:border-[#CD0000] outline-none"
           >
             ${selectOptions.map(
               (s) => `<option value="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-city="${escapeHtml(s.city)}" data-handle="${escapeHtml(s.handle || '')}" data-avatar="${escapeHtml(s.avatar || '')}">${escapeHtml(s.label || s.name)}</option>`
@@ -93,14 +93,14 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
           <div class="p-3 rounded-2xl bg-[#1C1C20] border border-[#27272A] space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-semibold text-[#A1A1AA]">Choose upload method:</span>
-              <span class="text-[10px] text-emerald-400 font-medium">MP4 / WEBM (up to 30MB)</span>
+              <span class="text-[10px] text-red-400 font-medium">MP4 / WEBM (up to 30MB)</span>
             </div>
 
             <!-- Quick Template Video Button -->
             <button
               type="button"
               id="use-attached-video-btn"
-              class="w-full py-2 px-3 rounded-xl bg-[#004643]/20 hover:bg-[#004643]/35 border border-[#004643]/50 text-white font-medium flex items-center justify-between text-left transition-colors cursor-pointer"
+              class="w-full py-2 px-3 rounded-xl bg-[#CD0000]/20 hover:bg-[#CD0000]/35 border border-[#CD0000]/50 text-white font-medium flex items-center justify-between text-left transition-colors cursor-pointer"
             >
               <div class="flex items-center gap-2">
                 <span class="text-base">🎥</span>
@@ -109,7 +109,7 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
                   <p class="text-[10px] text-[#A1A1AA]">Pre-loaded Festive Kurti Sale Video</p>
                 </div>
               </div>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#004643] text-white font-semibold">Active</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#CD0000] text-white font-semibold">Active</span>
             </button>
 
             <!-- File Upload input -->
@@ -159,7 +159,7 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
             required
             maxlength="300"
             placeholder="Write an engaging caption, mention kurti prices (e.g. ₹1,200+), sizing, fabric, and styling tips..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-white placeholder-[#71717A] focus:border-[#004643] outline-none resize-none leading-relaxed"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#27272A] border border-[#3F3F46] text-white placeholder-[#71717A] focus:border-[#CD0000] outline-none resize-none leading-relaxed"
           >Diwali Kurti Special Sale! ✨ Pure breathable cotton and festive collections starting ₹1,200. S to 3XL available now!</textarea>
         </div>
 
@@ -168,7 +168,7 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
         <button
           type="submit"
           id="publish-video-btn"
-          class="w-full py-3 px-4 rounded-xl font-bold bg-[#004643] text-white hover:bg-[#003634] transition-all shadow-md text-sm cursor-pointer"
+          class="w-full py-3 px-4 rounded-xl font-bold bg-[#CD0000] text-white hover:bg-[#A30000] transition-all shadow-md text-sm cursor-pointer"
         >
           Publish Reel
         </button>
@@ -278,7 +278,7 @@ export function openUploadVideoModal(stores = [], onUploaded = null) {
         poster: posterUrl,
         videoUrl: finalVideoUrl,
         caption,
-        tags: ['BoutiqueReel', 'MyMigo'],
+        tags: ['BoutiqueReel', 'Shopmates'],
         likesCount: 1,
       };
 
