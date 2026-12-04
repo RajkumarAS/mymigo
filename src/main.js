@@ -1,17 +1,17 @@
 // MyMigo MVP Application Entry & Router
 
-import { renderNavbar } from './components/Navbar.js?v=20261204b';
-import { renderFooter } from './components/Footer.js?v=20261204b';
-import { renderHomePage } from './pages/HomePage.js?v=20261204b';
-import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261204b';
-import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261204b';
-import { renderInstagramPage } from './pages/InstagramPage.js?v=20261204b';
-import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261204b';
-import { renderSearchPage } from './pages/SearchPage.js?v=20261204b';
-import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261204b';
-import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261204b';
-import { renderProfilePage } from './pages/ProfilePage.js?v=20261204b';
-import { renderAdminPage } from './pages/AdminPage.js?v=20261204b';
+import { renderNavbar } from './components/Navbar.js?v=20261204c';
+import { renderFooter } from './components/Footer.js?v=20261204c';
+import { renderHomePage } from './pages/HomePage.js?v=20261204c';
+import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261204c';
+import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261204c';
+import { renderInstagramPage } from './pages/InstagramPage.js?v=20261204c';
+import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261204c';
+import { renderSearchPage } from './pages/SearchPage.js?v=20261204c';
+import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261204c';
+import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261204c';
+import { renderProfilePage } from './pages/ProfilePage.js?v=20261204c';
+import { renderAdminPage } from './pages/AdminPage.js?v=20261204c';
 import { mediaManager } from './utils/mediaManager.js';
 
 function parseHashRoute() {

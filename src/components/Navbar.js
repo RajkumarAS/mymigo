@@ -138,7 +138,7 @@ export function renderNavbar(container, currentRoute, navigate) {
 
   container.innerHTML = `
     <!-- Top Header: Left Book Icon, Centered Brand, Right Infinity, User Pill / Login, Book Session -->
-    <header class="sticky top-0 z-40 bg-[#F0EDE5]/95 backdrop-blur-md border-b border-[#DCD6C9] ${(currentRoute === '/finds' || currentRoute === '/instagram') ? 'hidden sm:block' : ''}">
+    <header class="sticky top-0 z-40 bg-[#F0EDE5]/95 backdrop-blur-md ${currentRoute === '/' ? '' : 'border-b border-[#DCD6C9]'} ${(currentRoute === '/finds' || currentRoute === '/instagram') ? 'hidden sm:block' : ''}">
       <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 sm:py-3.5 relative flex items-center justify-between">
         
         <!-- Left Side: Bare Book Icon Shortcut -->

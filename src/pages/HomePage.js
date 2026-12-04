@@ -26,9 +26,9 @@ export async function renderHomePage(container, navigate) {
 
   container.innerHTML = `
     <div class="animate-fade-up">
-      <!-- 1. Hero Section -->
-      <section class="max-w-6xl mx-auto px-4 sm:px-8 pt-4 sm:pt-8 pb-10 sm:pb-14">
-        <div class="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden min-h-[580px] sm:min-h-[640px] flex items-end bg-[#141413] shadow-[0_24px_60px_-24px_rgba(20,20,19,0.35)]">
+      <!-- 1. Hero Section (Full-bleed edge-to-edge without radius or outer padding) -->
+      <section class="w-full p-0 m-0">
+        <div class="relative w-full rounded-none overflow-hidden min-h-[640px] sm:min-h-[700px] flex items-end bg-[#141413]">
           <!-- Responsive Hero Banner: Dynamic Mobile & Desktop Images -->
           <picture class="absolute inset-0 w-full h-full">
             <source media="(max-width: 639px)" srcset="${escapeHtml(banner.imageMobile || './assets/hero-mobile.jpg')}" />
@@ -56,7 +56,7 @@ export async function renderHomePage(container, navigate) {
           <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-40% to-transparent pointer-events-none"></div>
 
           <!-- Bottom Text & CTA Buttons -->
-          <div class="relative z-10 w-full p-6 sm:p-12 md:p-14">
+          <div class="relative z-10 w-full max-w-6xl mx-auto px-5 py-8 sm:px-8 sm:py-12 md:py-14">
             
             <h1 class="text-5xl sm:text-6xl md:text-7xl font-serif text-white tracking-tight leading-[0.98]">
               ${escapeHtml(banner.headingLine1 || 'Someone is')}<br />
@@ -126,8 +126,8 @@ export async function renderHomePage(container, navigate) {
         </div>
       </section>
 
-      <!-- 2. Featured Stores Section (Clean full-bleed cards with overlay, no separate text section below) -->
-      <section class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-16 border-t border-[#DCD6C9]">
+      <!-- 2. Featured Stores Section (Clean full-bleed cards with overlay, no divider line above) -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-16">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
