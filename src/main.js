@@ -1,17 +1,17 @@
 // Shopmates MVP Application Entry & Router
 
-import { renderNavbar } from './components/Navbar.js?v=20261204k';
-import { renderFooter } from './components/Footer.js?v=20261204k';
-import { renderHomePage } from './pages/HomePage.js?v=20261204k';
-import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261204k';
-import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261204k';
-import { renderInstagramPage } from './pages/InstagramPage.js?v=20261204k';
-import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261204k';
-import { renderSearchPage } from './pages/SearchPage.js?v=20261204k';
-import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261204k';
-import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261204k';
-import { renderProfilePage } from './pages/ProfilePage.js?v=20261204k';
-import { renderAdminPage } from './pages/AdminPage.js?v=20261204k';
+import { renderNavbar } from './components/Navbar.js?v=20261225a';
+import { renderFooter } from './components/Footer.js?v=20261225a';
+import { renderHomePage } from './pages/HomePage.js?v=20261225a';
+import { renderExploreStoresPage } from './pages/ExploreStoresPage.js?v=20261225a';
+import { renderBookSessionPage } from './pages/BookSessionPage.js?v=20261225a';
+import { renderInstagramPage } from './pages/InstagramPage.js?v=20261225a';
+import { renderStoreProfilePage } from './pages/StoreProfilePage.js?v=20261225a';
+import { renderSearchPage } from './pages/SearchPage.js?v=20261225a';
+import { renderMigoConnectPage } from './pages/MigoConnectPage.js?v=20261225a';
+import { renderNotificationsPage } from './pages/NotificationsPage.js?v=20261225a';
+import { renderProfilePage } from './pages/ProfilePage.js?v=20261225a';
+import { renderAdminPage } from './pages/AdminPage.js?v=20261225a';
 import { mediaManager } from './utils/mediaManager.js';
 
 function parseHashRoute() {
@@ -76,7 +76,7 @@ function initApp() {
         await renderBookSessionPage(mainEl, navigate, query);
         break;
       case '/search':
-        await renderSearchPage(mainEl, navigate);
+        await renderSearchPage(mainEl, navigate, query);
         break;
       case '/connect':
         renderMigoConnectPage(mainEl, navigate);

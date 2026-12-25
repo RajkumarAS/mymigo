@@ -436,5 +436,55 @@ class StoreProfileTests(unittest.TestCase):
         self.assertIn('clearStoresCache', auth_content)
         self.assertIn('id="setup-seller-city"', auth_content)
 
+    def test_homepage_redesign_gender_tabs_budget_and_promo_cards(self):
+        home_path = os.path.join(self.base_dir, 'src', 'pages', 'HomePage.js')
+        with open(home_path, 'r', encoding='utf-8') as f:
+            home_content = f.read()
+
+        # 1. Centered Men/Women toggle at top of banner, CTA buttons removed from hero banner
+        self.assertIn('id="home-gender-toggle"', home_content)
+        self.assertIn('data-gender-toggle="men"', home_content)
+        self.assertIn('data-gender-toggle="women"', home_content)
+        self.assertNotIn('id="hero-btn-1"', home_content)
+        self.assertNotIn('id="hero-btn-2"', home_content)
+
+        # 2. Interactive Category Tabs & Panels (BY PRODUCT | BY OCCASION | BY BUDGET)
+        self.assertIn('id="tab-by-product"', home_content)
+        self.assertIn('id="tab-by-occasion"', home_content)
+        self.assertIn('id="tab-by-budget"', home_content)
+        self.assertIn('id="panel-by-product"', home_content)
+        self.assertIn('id="panel-by-occasion"', home_content)
+        self.assertIn('id="panel-by-budget"', home_content)
+
+        # 3. Book Live Session (#CD0000) & Explore Stores promo cards
+        self.assertIn('id="promo-card-book"', home_content)
+        self.assertIn('Shop Live. Shop Smarter.', home_content)
+        self.assertIn('id="promo-book-session-btn"', home_content)
+        self.assertIn('id="promo-card-stores"', home_content)
+        self.assertIn('Discover Your Favourite Stores.', home_content)
+        self.assertIn('id="promo-explore-stores-btn"', home_content)
+
+        # 4. Config & Budget Ranges + Admin Catalog Management
+        svc_path = os.path.join(self.base_dir, 'src', 'services', 'homepageService.js')
+        with open(svc_path, 'r', encoding='utf-8') as f:
+            svc_content = f.read()
+        for label in ('₹0–1,500', '₹1,500–2,000', '₹2,000–2,500', '₹2,500+'):
+            self.assertIn(label, svc_content)
+
+        search_path = os.path.join(self.base_dir, 'src', 'pages', 'SearchPage.js')
+        with open(search_path, 'r', encoding='utf-8') as f:
+            search_content = f.read()
+        self.assertIn('matchesStoreBudget', search_content)
+        self.assertIn('matchesStoreOccasion', search_content)
+        self.assertIn('matchesStoreGender', search_content)
+
+        admin_path = os.path.join(self.base_dir, 'src', 'pages', 'AdminPage.js')
+        with open(admin_path, 'r', encoding='utf-8') as f:
+            admin_content = f.read()
+        self.assertIn('id="admin-section-catalog"', admin_content)
+        self.assertIn('id="admin-categories-list"', admin_content)
+        self.assertIn('id="admin-occasions-list"', admin_content)
+        self.assertIn('id="admin-budgets-list"', admin_content)
+
 if __name__ == '__main__':
     unittest.main()

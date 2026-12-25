@@ -108,6 +108,23 @@ export async function renderAdminPage(container, navigate) {
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2A2A2A] text-[#D4D4D4]">4</span>
           </button>
 
+          <button
+            type="button"
+            data-home-filter="catalog"
+            id="admin-nav-catalog"
+            class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#B5B5B5] hover:text-white hover:bg-[#262626] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Categories &amp; Budgets</span>
+            </span>
+          </button>
+
           <div class="hidden lg:block my-2 border-t border-[#2A2A2A]"></div>
           <p class="hidden lg:block px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#7A7A7A]">Accounts &amp; Stores</p>
 
@@ -599,6 +616,68 @@ export async function renderAdminPage(container, navigate) {
                   `
                     )
                     .join('')}
+                </div>
+              </section>
+
+              <!-- SECTION 4: CATEGORIES, OCCASIONS, BUDGETS & GENDER CLASSIFICATION -->
+              <section id="admin-section-catalog" class="bg-white rounded-2xl border border-[#E3E3E3] p-5 sm:p-7 shadow-2xs space-y-6">
+                <div class="flex flex-wrap items-center justify-between pb-4 border-b border-[#EFEFEF] gap-2">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#CD0000]">Section 4</span>
+                    <h2 class="text-lg font-bold text-[#141413]">Categories, Occasions, Budget Ranges &amp; Men/Women Classification</h2>
+                  </div>
+                  <span class="text-xs text-[#616161]">Controls Homepage Interactive Tabs &amp; Gender Switching</span>
+                </div>
+
+                <!-- Men / Women Classification Defaults -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#F8F8F8] border border-[#E6E6E6]">
+                  <div>
+                    <label class="block text-xs font-semibold text-[#141413] mb-1" for="admin-default-gender">Default Active Gender</label>
+                    <select id="admin-default-gender" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]">
+                      <option value="women">Women (Default)</option>
+                      <option value="men">Men</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#141413] mb-1" for="admin-men-heading">Men Banner Heading</label>
+                    <input type="text" id="admin-men-heading" class="w-full px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]" placeholder="Crafted menswear," />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#141413] mb-1" for="admin-men-desktop-img">Men Hero Image URL (or Upload)</label>
+                    <div class="flex items-center gap-1.5">
+                      <input type="text" id="admin-men-desktop-img" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D4] text-xs bg-white focus:outline-none focus:border-[#CD0000]" />
+                      <button type="button" id="upload-men-hero-btn" class="px-2.5 py-2 rounded-xl bg-[#141413] text-white text-[11px] font-semibold hover:bg-[#CD0000] shrink-0 cursor-pointer">Upload</button>
+                      <input type="file" id="file-men-hero" accept="image/*" class="hidden" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Product Categories (BY PRODUCT) -->
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold text-[#141413]">By Product Categories</h3>
+                    <button type="button" id="admin-add-category-btn" class="px-3 py-1.5 rounded-xl bg-[#141413] text-white text-xs font-semibold hover:bg-[#CD0000] transition-colors cursor-pointer">
+                      + Add Category
+                    </button>
+                  </div>
+                  <div id="admin-categories-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Occasion Categories (BY OCCASION) -->
+                <div class="pt-4 border-t border-[#EFEFEF]">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold text-[#141413]">By Occasion Categories</h3>
+                    <button type="button" id="admin-add-occasion-btn" class="px-3 py-1.5 rounded-xl bg-[#141413] text-white text-xs font-semibold hover:bg-[#CD0000] transition-colors cursor-pointer">
+                      + Add Occasion
+                    </button>
+                  </div>
+                  <div id="admin-occasions-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Budget Ranges (BY BUDGET 2x2) -->
+                <div class="pt-4 border-t border-[#EFEFEF]">
+                  <h3 class="text-sm font-bold text-[#141413] mb-3">By Budget Ranges (2&times;2 Cards)</h3>
+                  <div id="admin-budgets-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                 </div>
               </section>
 
@@ -1207,6 +1286,161 @@ export async function renderAdminPage(container, navigate) {
 
   populateForm(config);
 
+  // Catalog Manager State & Renderers (Categories, Occasions, Budgets, Gender Config)
+  let editableCategories = structuredClone(config.categories || DEFAULT_HOMEPAGE_CONFIG.categories);
+  let editableOccasions = structuredClone(config.occasions || DEFAULT_HOMEPAGE_CONFIG.occasions);
+  let editableBudgets = structuredClone(config.budgets || DEFAULT_HOMEPAGE_CONFIG.budgets);
+
+  const defaultGenderSelect = container.querySelector('#admin-default-gender');
+  const menHeadingInput = container.querySelector('#admin-men-heading');
+  const menDesktopImgInput = container.querySelector('#admin-men-desktop-img');
+  const categoriesListEl = container.querySelector('#admin-categories-list');
+  const occasionsListEl = container.querySelector('#admin-occasions-list');
+  const budgetsListEl = container.querySelector('#admin-budgets-list');
+
+  if (defaultGenderSelect) defaultGenderSelect.value = config.genderConfig?.defaultGender || 'women';
+  if (menHeadingInput) menHeadingInput.value = config.genderConfig?.men?.headingLine1 || 'Crafted menswear,';
+  if (menDesktopImgInput) menDesktopImgInput.value = config.genderConfig?.men?.desktopImage || '';
+
+  wireCloudinaryUpload('#upload-men-hero-btn', '#file-men-hero', '#admin-men-desktop-img', 'Men hero image');
+
+  function renderCatalogItemsList(items, listEl, kindLabel, onRender) {
+    if (!listEl) return;
+    listEl.innerHTML = items
+      .map(
+        (item, idx) => `
+      <div class="p-3 rounded-xl bg-[#F8F8F8] border border-[#E6E6E6] flex items-start gap-3">
+        <img src="${escapeHtml(item.image || './assets/hero-mobile.jpg')}" alt="${escapeHtml(item.name)}" class="w-12 h-12 rounded-full object-cover border border-[#CD0000] shrink-0 bg-white" />
+        <div class="flex-1 min-w-0 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" data-${kindLabel}-name="${idx}" value="${escapeHtml(item.name)}" placeholder="Name" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white font-semibold" />
+            <select data-${kindLabel}-gender="${idx}" class="px-2 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white">
+              <option value="women" ${item.gender === 'women' ? 'selected' : ''}>Women</option>
+              <option value="men" ${item.gender === 'men' ? 'selected' : ''}>Men</option>
+              <option value="all" ${item.gender === 'all' ? 'selected' : ''}>Both (All)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input type="text" data-${kindLabel}-query="${idx}" value="${escapeHtml(item.query || item.name)}" placeholder="Filter Keyword" class="w-28 px-2.5 py-1.5 rounded-lg border border-[#D4D4D4] text-[11px] bg-white" />
+            <input type="text" id="${kindLabel}-img-${idx}" data-${kindLabel}-image="${idx}" value="${escapeHtml(item.image || '')}" placeholder="Image URL" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-[#D4D4D4] text-[11px] bg-white" />
+            <button type="button" data-${kindLabel}-del="${idx}" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-[#CD0000] hover:bg-[#CD0000]/10 cursor-pointer">Del</button>
+          </div>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    listEl.querySelectorAll(`[data-${kindLabel}-name]`).forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        const idx = parseInt(inp.getAttribute(`data-${kindLabel}-name`), 10);
+        items[idx].name = e.target.value;
+      });
+    });
+    listEl.querySelectorAll(`[data-${kindLabel}-gender]`).forEach((sel) => {
+      sel.addEventListener('change', (e) => {
+        const idx = parseInt(sel.getAttribute(`data-${kindLabel}-gender`), 10);
+        items[idx].gender = e.target.value;
+      });
+    });
+    listEl.querySelectorAll(`[data-${kindLabel}-query]`).forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        const idx = parseInt(inp.getAttribute(`data-${kindLabel}-query`), 10);
+        items[idx].query = e.target.value;
+      });
+    });
+    listEl.querySelectorAll(`[data-${kindLabel}-image]`).forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        const idx = parseInt(inp.getAttribute(`data-${kindLabel}-image`), 10);
+        items[idx].image = e.target.value;
+      });
+    });
+    listEl.querySelectorAll(`[data-${kindLabel}-del]`).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute(`data-${kindLabel}-del`), 10);
+        items.splice(idx, 1);
+        onRender();
+      });
+    });
+  }
+
+  function renderBudgetsList() {
+    if (!budgetsListEl) return;
+    budgetsListEl.innerHTML = editableBudgets
+      .map(
+        (b, idx) => `
+      <div class="p-3 rounded-xl bg-[#F8F8F8] border border-[#E6E6E6] space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" data-budget-label-idx="${idx}" value="${escapeHtml(b.label)}" placeholder="₹0–1,500" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white font-bold" />
+          <input type="text" data-budget-tag-idx="${idx}" value="${escapeHtml(b.tag)}" placeholder="Best Value" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="number" data-budget-min-idx="${idx}" value="${b.minPrice ?? ''}" placeholder="Min ₹" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white" />
+          <input type="number" data-budget-max-idx="${idx}" value="${b.maxPrice ?? ''}" placeholder="Max ₹ (blank=+)" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white" />
+          <select data-budget-gender-idx="${idx}" class="px-2 py-1.5 rounded-lg border border-[#D4D4D4] text-xs bg-white">
+            <option value="all" ${b.gender === 'all' ? 'selected' : ''}>Both (All)</option>
+            <option value="women" ${b.gender === 'women' ? 'selected' : ''}>Women</option>
+            <option value="men" ${b.gender === 'men' ? 'selected' : ''}>Men</option>
+          </select>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    budgetsListEl.querySelectorAll('[data-budget-label-idx]').forEach((inp) => {
+      inp.addEventListener('input', (e) => { editableBudgets[parseInt(inp.getAttribute('data-budget-label-idx'), 10)].label = e.target.value; });
+    });
+    budgetsListEl.querySelectorAll('[data-budget-tag-idx]').forEach((inp) => {
+      inp.addEventListener('input', (e) => { editableBudgets[parseInt(inp.getAttribute('data-budget-tag-idx'), 10)].tag = e.target.value; });
+    });
+    budgetsListEl.querySelectorAll('[data-budget-min-idx]').forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        editableBudgets[parseInt(inp.getAttribute('data-budget-min-idx'), 10)].minPrice = val === '' ? 0 : Number(val);
+      });
+    });
+    budgetsListEl.querySelectorAll('[data-budget-max-idx]').forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        editableBudgets[parseInt(inp.getAttribute('data-budget-max-idx'), 10)].maxPrice = val === '' ? null : Number(val);
+      });
+    });
+    budgetsListEl.querySelectorAll('[data-budget-gender-idx]').forEach((sel) => {
+      sel.addEventListener('change', (e) => { editableBudgets[parseInt(sel.getAttribute('data-budget-gender-idx'), 10)].gender = e.target.value; });
+    });
+  }
+
+  const renderAllCatalogSections = () => {
+    renderCatalogItemsList(editableCategories, categoriesListEl, 'cat', renderAllCatalogSections);
+    renderCatalogItemsList(editableOccasions, occasionsListEl, 'occ', renderAllCatalogSections);
+    renderBudgetsList();
+  };
+
+  renderAllCatalogSections();
+
+  container.querySelector('#admin-add-category-btn')?.addEventListener('click', () => {
+    editableCategories.push({
+      id: `cat-custom-${Date.now()}`,
+      name: 'New Category',
+      gender: 'women',
+      query: 'New',
+      image: './assets/hero-mobile.jpg',
+    });
+    renderAllCatalogSections();
+  });
+
+  container.querySelector('#admin-add-occasion-btn')?.addEventListener('click', () => {
+    editableOccasions.push({
+      id: `occ-custom-${Date.now()}`,
+      name: 'New Occasion',
+      gender: 'women',
+      query: 'Festive',
+      image: './assets/hero-mobile.jpg',
+    });
+    renderAllCatalogSections();
+  });
+
   function buildPayloadFromForm() {
     const s1Desktop = desktopImgInput?.value.trim() || './assets/hero-desktop.jpg';
     const s1Mobile = mobileImgInput?.value.trim() || './assets/hero-mobile.jpg';
@@ -1255,6 +1489,19 @@ export async function renderAdminPage(container, navigate) {
         const videoUrl = container.querySelector(`#video-slot-${slotNum}-url`)?.value.trim() || '';
         return { id, videoUrl };
       }),
+      genderConfig: {
+        ...(config.genderConfig || DEFAULT_HOMEPAGE_CONFIG.genderConfig),
+        defaultGender: defaultGenderSelect?.value === 'men' ? 'men' : 'women',
+        men: {
+          ...(config.genderConfig?.men || DEFAULT_HOMEPAGE_CONFIG.genderConfig.men),
+          headingLine1: menHeadingInput?.value.trim() || 'Crafted menswear,',
+          desktopImage: menDesktopImgInput?.value.trim() || DEFAULT_HOMEPAGE_CONFIG.genderConfig.men.desktopImage,
+          mobileImage: menDesktopImgInput?.value.trim() || DEFAULT_HOMEPAGE_CONFIG.genderConfig.men.mobileImage,
+        },
+      },
+      categories: editableCategories,
+      occasions: editableOccasions,
+      budgets: editableBudgets,
     };
   }
 
@@ -1335,6 +1582,7 @@ export async function renderAdminPage(container, navigate) {
   const sectionBanner = container.querySelector('#admin-section-banner');
   const sectionStores = container.querySelector('#admin-section-stores');
   const sectionVideos = container.querySelector('#admin-section-videos');
+  const sectionCatalog = container.querySelector('#admin-section-catalog');
 
   const usersBadge = container.querySelector('#admin-users-badge-count');
   const sellersBadge = container.querySelector('#admin-sellers-badge-count');
@@ -1372,21 +1620,31 @@ export async function renderAdminPage(container, navigate) {
       sectionBanner?.classList.remove('hidden');
       sectionStores?.classList.add('hidden');
       sectionVideos?.classList.add('hidden');
+      sectionCatalog?.classList.add('hidden');
       if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Hero Banner (2 Slides)';
     } else if (filterName === 'stores') {
       sectionBanner?.classList.add('hidden');
       sectionStores?.classList.remove('hidden');
       sectionVideos?.classList.add('hidden');
+      sectionCatalog?.classList.add('hidden');
       if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Featured Stores';
     } else if (filterName === 'videos') {
       sectionBanner?.classList.add('hidden');
       sectionStores?.classList.add('hidden');
       sectionVideos?.classList.remove('hidden');
+      sectionCatalog?.classList.add('hidden');
       if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Store Finds Videos';
+    } else if (filterName === 'catalog') {
+      sectionBanner?.classList.add('hidden');
+      sectionStores?.classList.add('hidden');
+      sectionVideos?.classList.add('hidden');
+      sectionCatalog?.classList.remove('hidden');
+      if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Categories, Occasions & Budgets';
     } else {
       sectionBanner?.classList.remove('hidden');
       sectionStores?.classList.remove('hidden');
       sectionVideos?.classList.remove('hidden');
+      sectionCatalog?.classList.remove('hidden');
       if (breadcrumbEl) breadcrumbEl.textContent = 'Storefront / Homepage All';
     }
 

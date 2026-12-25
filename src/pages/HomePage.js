@@ -1,9 +1,10 @@
-// Home Page — Hero Banner, Featured Stores (Full-bleed Cards matching user reference), Market Finds, Contact
+// Home Page — Men/Women Gender Banner, Interactive Category Section (BY PRODUCT | BY OCCASION | BY BUDGET),
+// Promo Cards (Shop Live + Explore Stores), Featured Stores & Store Finds
 
 import { PUBLIC_CONFIG } from '../config.js';
 import { INSTAGRAM_VIDEOS } from '../data/instagramVideos.js';
 import { fetchVideos } from '../services/videoService.js';
-import { fetchActiveStores } from '../services/storeService.js';
+import { fetchActiveStores, matchesStoreGender } from '../services/storeService.js';
 import { fetchHomepageConfig, DEFAULT_HOMEPAGE_CONFIG } from '../services/homepageService.js';
 import { openInstagramUrl } from '../services/instagramHelper.js';
 import { createFeaturedStoreCard } from '../components/StoreCard.js';
@@ -11,8 +12,9 @@ import { createInstagramCard } from '../components/InstagramCard.js';
 import { openBookingModal } from '../components/BookingModal.js';
 import { escapeHtml } from '../utils/dom.js';
 
+const GENDER_STORAGE_KEY = 'shopmates_selected_gender_v1';
+
 export async function renderHomePage(container, navigate) {
-  // Load dynamic homepage config
   let config = DEFAULT_HOMEPAGE_CONFIG;
   try {
     config = await fetchHomepageConfig();
@@ -20,541 +22,838 @@ export async function renderHomePage(container, navigate) {
     config = DEFAULT_HOMEPAGE_CONFIG;
   }
 
+  let savedGender = config.genderConfig?.defaultGender || 'women';
+  try {
+    const stored = sessionStorage.getItem(GENDER_STORAGE_KEY);
+    if (stored === 'men' || stored === 'women') savedGender = stored;
+  } catch {}
+
+  let activeGender = savedGender; // 'women' | 'men'
+  let activeCategoryTab = 'product'; // 'product' | 'occasion' | 'budget'
+  let activeCityFilter = 'all';
+
+  let allVideos = INSTAGRAM_VIDEOS;
+  let activeStoresList = [];
+  try {
+    const [fetchedStores, fetchedVideos] = await Promise.all([
+      fetchActiveStores().catch(() => []),
+      fetchVideos().catch(() => INSTAGRAM_VIDEOS),
+    ]);
+    activeStoresList = fetchedStores || [];
+    if (Array.isArray(fetchedVideos) && fetchedVideos.length > 0) {
+      allVideos = fetchedVideos;
+    }
+  } catch {}
+
   const banner = config.banner || DEFAULT_HOMEPAGE_CONFIG.banner;
-  const btn1 = banner.button1 || DEFAULT_HOMEPAGE_CONFIG.banner.button1;
-  const btn2 = banner.button2 || DEFAULT_HOMEPAGE_CONFIG.banner.button2;
-  const slides =
-    Array.isArray(banner.slides) && banner.slides.length >= 2
-      ? banner.slides.slice(0, 2)
-      : [
-          {
-            imageDesktop: banner.imageDesktop || './assets/hero-desktop.jpg',
-            imageMobile: banner.imageMobile || './assets/hero-mobile.jpg',
-          },
-          {
-            imageDesktop: banner.slide2ImageDesktop || banner.imageDesktop || './assets/hero-desktop.jpg',
-            imageMobile: banner.slide2ImageMobile || banner.imageMobile || './assets/hero-mobile.jpg',
-          },
-        ];
+  const categoriesList = Array.isArray(config.categories) && config.categories.length > 0
+    ? config.categories
+    : DEFAULT_HOMEPAGE_CONFIG.categories;
+  const occasionsList = Array.isArray(config.occasions) && config.occasions.length > 0
+    ? config.occasions
+    : DEFAULT_HOMEPAGE_CONFIG.occasions;
+  const budgetsList = Array.isArray(config.budgets) && config.budgets.length > 0
+    ? config.budgets
+    : DEFAULT_HOMEPAGE_CONFIG.budgets;
 
-  container.innerHTML = `
-    <div class="animate-fade-up">
-      <!-- 1. Hero Section (Full-bleed 2-Slide Scrollable Carousel without radius or outer padding) -->
-      <section class="w-full p-0 m-0">
-        <div class="relative w-full rounded-none overflow-hidden min-h-[640px] sm:min-h-[700px] flex items-end bg-[#141413] group">
-          <!-- Scrollable 2-Slide Hero Track (Mobile & Desktop Images per slide) -->
-          <div
-            id="hero-banner-track"
-            class="absolute inset-0 flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            aria-label="Hero banner slides"
-          >
-            ${slides
-              .map(
-                (slide, idx) => `
-              <picture class="min-w-full w-full h-full shrink-0 snap-center relative block">
-                <source media="(max-width: 639px)" srcset="${escapeHtml(slide.imageMobile || './assets/hero-mobile.jpg')}" />
-                <img
-                  src="${escapeHtml(slide.imageDesktop || './assets/hero-desktop.jpg')}"
-                  alt="Personal live shopping assistance slide ${idx + 1}"
-                  class="w-full h-full object-cover hero-bg-motion opacity-95 object-center select-none"
-                />
-              </picture>
-            `
-              )
-              .join('')}
-          </div>
+  const renderCircularTrack = (items, typeAttr) => `
+    <div class="relative group/cat mt-6">
+      <button
+        type="button"
+        data-carousel-prev="${typeAttr}"
+        aria-label="Scroll left"
+        class="hidden md:flex absolute -left-3 top-12 z-10 w-9 h-9 rounded-full bg-white border border-[#DCD6C9] text-[#141413] items-center justify-center hover:border-[#CD0000] hover:text-[#CD0000] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
 
-          <!-- Top-Right Pill Badge -->
-          <div class="absolute top-4 right-4 sm:top-7 sm:right-7 z-20 pointer-events-none">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white shadow-lg text-left pointer-events-auto">
-              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0 fill-current" viewBox="0 0 24 24">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
-              </svg>
-              <span class="text-[10px] sm:text-xs font-normal leading-tight text-white/95">
-                ${escapeHtml(banner.badgeTitle || 'Personal Shopping Assistance')}<br />
-                <span class="opacity-90">${escapeHtml(banner.badgeSubtitle || 'Across Indian Cities')}</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- Slide Prev / Next Arrows (Desktop & Tablet) -->
+      <div
+        id="cat-track-${typeAttr}"
+        class="flex items-start gap-5 sm:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center"
+      >
+        ${items
+          .map(
+            (item) => `
           <button
             type="button"
-            id="hero-slide-prev"
-            aria-label="Previous banner slide"
-            class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white items-center justify-center hover:bg-[#CD0000] transition-colors cursor-pointer"
+            data-cat-kind="${typeAttr}"
+            data-cat-query="${escapeHtml(item.query || item.name)}"
+            data-cat-name="${escapeHtml(item.name)}"
+            class="flex flex-col items-center shrink-0 snap-start w-24 sm:w-28 group/item cursor-pointer focus:outline-none"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button
-            type="button"
-            id="hero-slide-next"
-            aria-label="Next banner slide"
-            class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white items-center justify-center hover:bg-[#CD0000] transition-colors cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-
-          <!-- Slide Dots Indicator -->
-          <div class="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 flex items-center gap-2 pointer-events-auto">
-            ${slides
-              .map(
-                (_, idx) => `
-              <button
-                type="button"
-                data-hero-dot="${idx}"
-                aria-label="Go to slide ${idx + 1}"
-                class="h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-6 bg-[#CD0000]' : 'w-2 bg-white/60 hover:bg-white'}"
-              ></button>
-            `
-              )
-              .join('')}
-          </div>
-
-          <!-- Bottom Gradient Overlay -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-40% to-transparent pointer-events-none"></div>
-
-          <!-- Bottom Text & CTA Buttons -->
-          <div class="relative z-10 w-full max-w-6xl mx-auto px-5 py-8 sm:px-8 sm:py-12 md:py-14 pointer-events-none">
-            
-            <h1 class="text-5xl sm:text-6xl md:text-7xl font-serif text-white tracking-tight leading-[0.98]">
-              ${escapeHtml(banner.headingLine1 || 'Someone is')}<br />
-              <span class="italic font-normal">${escapeHtml(banner.headingLine2 || 'there.')}</span>
-            </h1>
-
-            <div class="mt-4 sm:mt-5 flex items-center gap-3">
-              <span class="w-8 sm:w-10 h-[1.5px] bg-white/60 shrink-0"></span>
-              <p class="text-base sm:text-lg font-normal text-white/95 tracking-wide">
-                ${escapeHtml(banner.subtitle || 'Shop from anywhere.')}
-              </p>
+            <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 border-2 border-[#CD0000] bg-white overflow-hidden transition-transform duration-200 group-hover/item:scale-105">
+              <img
+                src="${escapeHtml(item.image || './assets/hero-mobile.jpg')}"
+                alt="${escapeHtml(item.name)}"
+                loading="lazy"
+                class="w-full h-full object-cover rounded-full"
+              />
             </div>
+            <span class="mt-2.5 text-xs sm:text-sm font-medium text-[#141413] group-hover/item:text-[#CD0000] text-center leading-tight line-clamp-2 transition-colors">
+              ${escapeHtml(item.name)}
+            </span>
+          </button>
+        `
+          )
+          .join('')}
+      </div>
 
-            <div class="mt-6 sm:mt-8 flex flex-row items-center gap-2.5 sm:gap-3.5 max-w-md pointer-events-auto">
-              ${
-                btn1.enabled !== false
-                  ? `
-                <!-- Button 1 in Store Theme Color #CD0000 -->
-                <button
-                  type="button"
-                  id="hero-btn-1"
-                  data-action="${escapeHtml(btn1.action || 'book_session')}"
-                  data-link="${escapeHtml(btn1.link || '#/book')}"
-                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] active:scale-[0.98] transition-all shadow-lg whitespace-nowrap cursor-pointer"
-                >
-                  <svg class="w-4 h-4 shrink-0 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <span>${escapeHtml(btn1.text || 'Book a Session')}</span>
-                  <svg class="w-3.5 h-3.5 shrink-0 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
-              `
-                  : ''
-              }
-
-              ${
-                btn2.enabled !== false
-                  ? `
-                <!-- Button 2 (Translucent Outline Pill) -->
-                <button
-                  type="button"
-                  id="hero-btn-2"
-                  data-action="${escapeHtml(btn2.action || 'explore_stores')}"
-                  data-link="${escapeHtml(btn2.link || '#/stores')}"
-                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold border border-white/40 bg-black/30 backdrop-blur-md text-white hover:bg-white/10 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
-                >
-                  <svg class="w-4 h-4 shrink-0 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
-                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                  </svg>
-                  <span>${escapeHtml(btn2.text || 'Explore Stores')}</span>
-                  <svg class="w-3.5 h-3.5 shrink-0 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
-              `
-                  : ''
-              }
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Featured Stores Section (Clean full-bleed cards with overlay, no divider line above) -->
-      <section class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-16">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
-              Featured Stores.
-            </h2>
-            <p class="mt-1.5 text-sm sm:text-base text-[#57534E]">
-              Handpicked, and a call away.
-            </p>
-          </div>
-          <a
-            href="#/stores"
-            data-home-nav="/stores"
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141413] hover:text-[#CD0000] transition-colors self-start sm:self-auto"
-          >
-            <span>Explore all stores</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-
-        <!-- City Filter Pill Container matching user mockup -->
-        <div class="mt-6 sm:mt-8 flex items-center justify-center">
-          <div id="home-city-pills" class="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFEDE6] border border-[#DCD6C9] max-w-full overflow-x-auto shadow-inner">
-            <button
-              type="button"
-              data-city-filter="all"
-              class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#141413] shadow-xs transition-all whitespace-nowrap cursor-pointer"
-            >
-              All
-            </button>
-            <button
-              type="button"
-              data-city-filter="Coimbatore"
-              class="px-4 py-1.5 rounded-full text-xs font-medium text-[#57534E] hover:text-[#141413] transition-all whitespace-nowrap cursor-pointer"
-            >
-              Coimbatore
-            </button>
-            <button
-              type="button"
-              data-city-filter="Chennai"
-              class="px-4 py-1.5 rounded-full text-xs font-medium text-[#57534E] hover:text-[#141413] transition-all whitespace-nowrap cursor-pointer"
-            >
-              Chennai
-            </button>
-            <button
-              type="button"
-              data-city-filter="Bengaluru"
-              class="px-4 py-1.5 rounded-full text-xs font-medium text-[#57534E] hover:text-[#141413] transition-all whitespace-nowrap cursor-pointer"
-            >
-              Bengaluru
-            </button>
-          </div>
-        </div>
-
-        <!-- Featured Stores Cards (Swipeable Carousel on Mobile, 3-Col Grid on Desktop) -->
-        <div
-          id="home-featured-stores"
-          class="mt-8 flex md:grid md:grid-cols-3 gap-5 sm:gap-8 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
-        >
-          <div class="col-span-full py-12 text-center text-sm text-[#57534E]">Loading stores...</div>
-        </div>
-      </section>
-
-      <!-- 3. Finds Section (Ordered 1, 2, 3, 4 Videos) -->
-      <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-[#DCD6C9]">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-widest text-[#CD0000]">Store Finds</p>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
-              See What’s Happening in the Market
-            </h2>
-            <p class="mt-3 text-base text-[#57534E] leading-relaxed">
-              Discover stores, products and shopping moments through Shopmates Finds.
-            </p>
-          </div>
-
-          <a
-            href="#/finds"
-            data-home-nav="/finds"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors duration-200 shrink-0 shadow-sm"
-          >
-            Explore All Finds
-          </a>
-        </div>
-
-        <div id="home-instagram-grid" class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto"></div>
-      </section>
-
-      <!-- 4. Contact / Booking CTA -->
-      <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-8">
-        <div class="rounded-[2rem] bg-[#EFEDE6] border border-[#DCD6C9] p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div class="max-w-xl">
-            <p class="text-xs font-semibold uppercase tracking-widest text-[#CD0000]">Need Help Deciding?</p>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
-              Talk to the Shopmates team or book your session directly.
-            </h2>
-            <p class="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
-              Reach us at
-              <a href="mailto:${escapeHtml(PUBLIC_CONFIG.contactEmail)}" class="text-[#CD0000] font-semibold underline decoration-[#DCD6C9] underline-offset-4 hover:text-[#A30000]">
-                ${escapeHtml(PUBLIC_CONFIG.contactEmail)}
-              </a>
-              or on WhatsApp at
-              <a href="${escapeHtml(PUBLIC_CONFIG.contactWhatsAppUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#CD0000] font-semibold underline decoration-[#DCD6C9] underline-offset-4 hover:text-[#A30000]">
-                ${escapeHtml(PUBLIC_CONFIG.contactPhone)}
-              </a>.
-            </p>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a
-              href="#/book"
-              data-home-nav="/book"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors shadow-sm"
-            >
-              Book a Session
-            </a>
-            <a
-              href="${escapeHtml(PUBLIC_CONFIG.contactWhatsAppUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-semibold bg-white border border-[#DCD6C9] text-[#CD0000] hover:bg-[#EFEDE6] transition-colors"
-            >
-              Contact on WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
+      <button
+        type="button"
+        data-carousel-next="${typeAttr}"
+        aria-label="Scroll right"
+        class="hidden md:flex absolute -right-3 top-12 z-10 w-9 h-9 rounded-full bg-white border border-[#DCD6C9] text-[#141413] items-center justify-center hover:border-[#CD0000] hover:text-[#CD0000] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
     </div>
   `;
 
-  // Attach internal hash navigation links
-  container.querySelectorAll('[data-home-nav]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      navigate(el.getAttribute('data-home-nav'));
-    });
-  });
+  function buildGenderBannerData(gender) {
+    const gCfg = config.genderConfig?.[gender] || {};
+    const baseSlides =
+      Array.isArray(banner.slides) && banner.slides.length >= 2
+        ? banner.slides.slice(0, 2)
+        : [
+            {
+              imageDesktop: banner.imageDesktop || './assets/hero-desktop.jpg',
+              imageMobile: banner.imageMobile || './assets/hero-mobile.jpg',
+            },
+            {
+              imageDesktop: banner.slide2ImageDesktop || banner.imageDesktop || './assets/hero-desktop.jpg',
+              imageMobile: banner.slide2ImageMobile || banner.imageMobile || './assets/hero-mobile.jpg',
+            },
+          ];
 
-  // Hero 2-Slide Carousel Controls
-  const heroTrack = container.querySelector('#hero-banner-track');
-  const heroDots = Array.from(container.querySelectorAll('[data-hero-dot]'));
-  const heroPrevBtn = container.querySelector('#hero-slide-prev');
-  const heroNextBtn = container.querySelector('#hero-slide-next');
-  let activeSlideIdx = 0;
+    // If Men is active, show the Men-configured hero slide as Slide 1 and retain Slide 2
+    const slide1Desktop =
+      gender === 'men'
+        ? (gCfg.desktopImage || baseSlides[0].imageDesktop)
+        : (baseSlides[0].imageDesktop || gCfg.desktopImage);
+    const slide1Mobile =
+      gender === 'men'
+        ? (gCfg.mobileImage || baseSlides[0].imageMobile)
+        : (baseSlides[0].imageMobile || gCfg.mobileImage);
 
-  const updateHeroDots = (idx) => {
-    activeSlideIdx = idx;
-    heroDots.forEach((dot, dIdx) => {
-      dot.className = `h-2 rounded-full transition-all cursor-pointer ${
-        dIdx === idx ? 'w-6 bg-[#CD0000]' : 'w-2 bg-white/60 hover:bg-white'
-      }`;
-    });
-  };
-
-  const goToHeroSlide = (idx) => {
-    if (!heroTrack) return;
-    const bounded = Math.max(0, Math.min(slides.length - 1, idx));
-    heroTrack.scrollTo({ left: bounded * heroTrack.clientWidth, behavior: 'smooth' });
-    updateHeroDots(bounded);
-  };
-
-  heroDots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      goToHeroSlide(parseInt(dot.getAttribute('data-hero-dot'), 10) || 0);
-    });
-  });
-
-  heroPrevBtn?.addEventListener('click', () => {
-    goToHeroSlide((activeSlideIdx - 1 + slides.length) % slides.length);
-  });
-
-  heroNextBtn?.addEventListener('click', () => {
-    goToHeroSlide((activeSlideIdx + 1) % slides.length);
-  });
-
-  heroTrack?.addEventListener('scroll', () => {
-    if (!heroTrack.clientWidth) return;
-    const idx = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
-    if (idx !== activeSlideIdx && idx >= 0 && idx < slides.length) {
-      updateHeroDots(idx);
-    }
-  });
-
-  // Hero Button 1 Action
-  const heroBtn1 = container.querySelector('#hero-btn-1');
-  if (heroBtn1) {
-    heroBtn1.addEventListener('click', () => {
-      const action = heroBtn1.getAttribute('data-action');
-      const link = heroBtn1.getAttribute('data-link');
-      if (action === 'book_session') {
-        openBookingModal();
-      } else if (link) {
-        navigate(link.replace(/^#/, ''));
-      }
-    });
+    return {
+      slides: [
+        { imageDesktop: slide1Desktop, imageMobile: slide1Mobile },
+        baseSlides[1] || { imageDesktop: slide1Desktop, imageMobile: slide1Mobile },
+      ],
+      badgeTitle: gCfg.badgeTitle || banner.badgeTitle || 'Personal Shopping Assistance',
+      badgeSubtitle: gCfg.badgeSubtitle || banner.badgeSubtitle || 'Across Indian Cities',
+      headingLine1: gCfg.headingLine1 || banner.headingLine1 || 'Someone is',
+      headingLine2: gCfg.headingLine2 || banner.headingLine2 || 'there.',
+      subtitle: gCfg.subtitle || banner.subtitle || 'Shop from anywhere.',
+      gCfg,
+    };
   }
 
-  // Hero Button 2 Action
-  const heroBtn2 = container.querySelector('#hero-btn-2');
-  if (heroBtn2) {
-    heroBtn2.addEventListener('click', () => {
-      const action = heroBtn2.getAttribute('data-action');
-      const link = heroBtn2.getAttribute('data-link');
-      if (action === 'book_session') {
-        openBookingModal();
-      } else if (link) {
-        navigate(link.replace(/^#/, ''));
-      }
-    });
-  }
+  function renderPage() {
+    const heroData = buildGenderBannerData(activeGender);
+    const slides = heroData.slides;
 
-  // Render 4 Featured Videos in configured order 1, 2, 3, 4
-  const igGrid = container.querySelector('#home-instagram-grid');
-  if (igGrid) {
-    igGrid.innerHTML = '';
-    let allVideos = INSTAGRAM_VIDEOS;
-    try {
-      const fetched = await fetchVideos();
-      if (fetched && fetched.length > 0) allVideos = fetched;
-    } catch {}
+    const genderCategories = categoriesList.filter(
+      (c) => !c.gender || c.gender === 'all' || c.gender.toLowerCase() === activeGender
+    );
+    const genderOccasions = occasionsList.filter(
+      (o) => !o.gender || o.gender === 'all' || o.gender.toLowerCase() === activeGender
+    );
+    const genderBudgets = budgetsList
+      .filter((b) => !b.gender || b.gender === 'all' || b.gender.toLowerCase() === activeGender)
+      .slice(0, 4);
 
-    const configuredVideos = Array.isArray(config.featuredVideos) && config.featuredVideos.length === 4
-      ? config.featuredVideos
-      : DEFAULT_HOMEPAGE_CONFIG.featuredVideos;
+    container.innerHTML = `
+      <div class="animate-fade-up bg-[#FAF9F7] font-sans">
+        <!-- 1. Landing Banner (Full-bleed with Centered Top Men/Women Toggle Below Header, No CTA Buttons on Banner) -->
+        <section class="w-full p-0 m-0">
+          <div class="relative w-full rounded-none overflow-hidden min-h-[540px] sm:min-h-[640px] flex items-end bg-[#141413] group">
+            <!-- Centered Men / Women Toggle at Top of Banner Below Header -->
+            <div class="absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 z-30">
+              <div
+                id="home-gender-toggle"
+                role="tablist"
+                aria-label="Shop for Men or Women"
+                class="inline-flex items-center p-1 rounded-full bg-[#FAF9F7]/95 backdrop-blur-sm border border-[#DCD6C9]"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  data-gender-toggle="men"
+                  aria-selected="${activeGender === 'men'}"
+                  class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                    activeGender === 'men'
+                      ? 'bg-[#141413] text-white'
+                      : 'text-[#141413] hover:text-[#CD0000]'
+                  }"
+                >
+                  Men
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  data-gender-toggle="women"
+                  aria-selected="${activeGender === 'women'}"
+                  class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                    activeGender === 'women'
+                      ? 'bg-[#141413] text-white'
+                      : 'text-[#141413] hover:text-[#CD0000]'
+                  }"
+                >
+                  Women
+                </button>
+              </div>
+            </div>
 
-    let orderedVideos = configuredVideos
-      .map((entry, idx) => {
-        const vidId = typeof entry === 'string' ? entry : (entry?.id || '');
-        const customVideoUrl = typeof entry === 'object' && entry?.videoUrl ? String(entry.videoUrl).trim() : '';
-        const found = allVideos.find((v) => v.id === vidId) || allVideos[idx] || allVideos[0];
-        if (!found) return null;
-        return customVideoUrl ? { ...found, videoUrl: customVideoUrl } : found;
-      })
-      .filter(Boolean);
+            <!-- Scrollable 2-Slide Hero Track -->
+            <div
+              id="hero-banner-track"
+              class="absolute inset-0 flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              aria-label="Hero banner slides"
+            >
+              ${slides
+                .map(
+                  (slide, idx) => `
+                <picture class="min-w-full w-full h-full shrink-0 snap-center relative block">
+                  <source media="(max-width: 639px)" srcset="${escapeHtml(slide.imageMobile || './assets/hero-mobile.jpg')}" />
+                  <img
+                    src="${escapeHtml(slide.imageDesktop || './assets/hero-desktop.jpg')}"
+                    alt="${escapeHtml(activeGender === 'men' ? 'Men clothing boutique' : 'Women clothing boutique')} slide ${idx + 1}"
+                    class="w-full h-full object-cover opacity-95 object-center select-none"
+                  />
+                </picture>
+              `
+                )
+                .join('')}
+            </div>
 
-    // Fallback if any missing
-    if (orderedVideos.length < 4) {
-      allVideos.forEach((v) => {
-        if (!orderedVideos.some((ov) => ov.id === v.id) && orderedVideos.length < 4) {
-          orderedVideos.push(v);
+            <!-- Location Pill Badge (Desktop Top-Right, clear of centered toggle) -->
+            <div class="hidden sm:block absolute top-6 right-6 z-20 pointer-events-none">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-sm border border-white/25 text-white text-left pointer-events-auto">
+                <svg class="w-3.5 h-3.5 text-white shrink-0 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                </svg>
+                <span class="text-[11px] font-normal leading-tight text-white/95">
+                  ${escapeHtml(heroData.badgeTitle)}<br />
+                  <span class="opacity-85">${escapeHtml(heroData.badgeSubtitle)}</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Slide Prev / Next Arrows -->
+            <button
+              type="button"
+              id="hero-slide-prev"
+              aria-label="Previous banner slide"
+              class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 border border-white/25 text-white items-center justify-center hover:bg-[#CD0000] transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button
+              type="button"
+              id="hero-slide-next"
+              aria-label="Next banner slide"
+              class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 border border-white/25 text-white items-center justify-center hover:bg-[#CD0000] transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <!-- Slide Dots Indicator -->
+            <div class="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 flex items-center gap-2 pointer-events-auto">
+              ${slides
+                .map(
+                  (_, idx) => `
+                <button
+                  type="button"
+                  data-hero-dot="${idx}"
+                  aria-label="Go to slide ${idx + 1}"
+                  class="h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-6 bg-[#CD0000]' : 'w-2 bg-white/60 hover:bg-white'}"
+                ></button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <!-- Subtle Clean Contrast Scrim for Text Legibility -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 via-40% to-transparent pointer-events-none"></div>
+
+            <!-- Banner Editorial Heading & Subtitle (CTA Buttons Removed per spec) -->
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 py-8 sm:px-8 sm:py-12 pointer-events-none">
+              <h1 class="text-4xl sm:text-6xl md:text-7xl font-serif text-white tracking-tight leading-[1.02]">
+                ${escapeHtml(heroData.headingLine1)}<br />
+                <span class="italic font-normal">${escapeHtml(heroData.headingLine2)}</span>
+              </h1>
+
+              <div class="mt-3 sm:mt-4 flex items-center gap-3">
+                <span class="w-8 sm:w-10 h-[1.5px] bg-white/70 shrink-0"></span>
+                <p class="text-sm sm:text-lg font-normal text-white/95 tracking-wide">
+                  ${escapeHtml(heroData.subtitle)}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Interactive Category Section (BY PRODUCT | BY OCCASION | BY BUDGET) -->
+        <section id="home-category-section" class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
+          <!-- Three Horizontal Tabs -->
+          <div class="flex items-center justify-center">
+            <div
+              role="tablist"
+              aria-label="Browse categories"
+              class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="tab-by-product"
+                data-category-tab="product"
+                aria-selected="${activeCategoryTab === 'product'}"
+                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer ${
+                  activeCategoryTab === 'product'
+                    ? 'border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
+                    : 'border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
+                }"
+              >
+                BY PRODUCT
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-by-occasion"
+                data-category-tab="occasion"
+                aria-selected="${activeCategoryTab === 'occasion'}"
+                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer ${
+                  activeCategoryTab === 'occasion'
+                    ? 'border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
+                    : 'border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
+                }"
+              >
+                BY OCCASION
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-by-budget"
+                data-category-tab="budget"
+                aria-selected="${activeCategoryTab === 'budget'}"
+                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer ${
+                  activeCategoryTab === 'budget'
+                    ? 'border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
+                    : 'border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
+                }"
+              >
+                BY BUDGET
+              </button>
+            </div>
+          </div>
+
+          <!-- Single Active Tab Content Panel -->
+          <div id="category-tab-panels">
+            <!-- Panel 1: BY PRODUCT -->
+            <div id="panel-by-product" class="${activeCategoryTab === 'product' ? 'block' : 'hidden'}">
+              ${renderCircularTrack(genderCategories, 'product')}
+            </div>
+
+            <!-- Panel 2: BY OCCASION -->
+            <div id="panel-by-occasion" class="${activeCategoryTab === 'occasion' ? 'block' : 'hidden'}">
+              ${renderCircularTrack(genderOccasions, 'occasion')}
+            </div>
+
+            <!-- Panel 3: BY BUDGET (2x2 Grid) -->
+            <div id="panel-by-budget" class="${activeCategoryTab === 'budget' ? 'block' : 'hidden'} mt-7">
+              <div class="grid grid-cols-2 gap-3.5 sm:gap-5 max-w-2xl mx-auto">
+                ${genderBudgets
+                  .map(
+                    (b) => `
+                  <button
+                    type="button"
+                    data-budget-min="${b.minPrice ?? 0}"
+                    data-budget-max="${b.maxPrice ?? ''}"
+                    data-budget-label="${escapeHtml(b.label)}"
+                    class="rounded-xl border border-[#CFCAC0] bg-[#FAF9F7] hover:border-[#CD0000] py-6 sm:py-8 px-4 text-center transition-colors cursor-pointer group/budget"
+                  >
+                    <p class="text-lg sm:text-2xl font-bold tracking-tight text-[#141413] group-hover/budget:text-[#CD0000] transition-colors">
+                      ${escapeHtml(b.label)}
+                    </p>
+                    <p class="mt-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#57534E]">
+                      ${escapeHtml(b.tag)}
+                    </p>
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Promotional Cards Section: Book a Live Session + Explore Stores -->
+        <section id="home-promo-cards" class="max-w-6xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <!-- Card 1: Book a Live Session (Cherry Red #CD0000) -->
+            <article
+              id="promo-card-book"
+              class="rounded-2xl bg-[#CD0000] text-white overflow-hidden flex flex-col justify-between border border-[#B30000]"
+            >
+              <div class="aspect-[16/9] w-full overflow-hidden bg-[#A30000]">
+                <img
+                  src="./assets/hero-desktop.jpg"
+                  alt="Live personal shopping video call session"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+                <div>
+                  <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                    Shop Live. Shop Smarter.
+                  </h2>
+                  <p class="mt-2.5 text-sm sm:text-base text-white/90 leading-relaxed">
+                    Connect with a shopping assistant and explore products in real time.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <button
+                    type="button"
+                    id="promo-book-session-btn"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-[#CD0000] hover:bg-[#FAF9F7] transition-colors cursor-pointer"
+                  >
+                    <span>Book Session</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Explore Stores (Premium Off-White) -->
+            <article
+              id="promo-card-stores"
+              class="rounded-2xl bg-[#FAF9F7] border border-[#DCD6C9] text-[#141413] overflow-hidden flex flex-col justify-between"
+            >
+              <div class="aspect-[16/9] w-full overflow-hidden bg-[#EFEDE6]">
+                <img
+                  src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+                  alt="Curated boutique interior collection"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+                <div>
+                  <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+                    Discover Your Favourite Stores.
+                  </h2>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#57534E] leading-relaxed">
+                    Explore curated stores and discover unique collections.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <a
+                    href="#/stores"
+                    id="promo-explore-stores-btn"
+                    data-home-nav="/stores"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors cursor-pointer"
+                  >
+                    <span>Explore Stores</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. Featured Stores Section (Dynamically Filtered by Active Gender + City Pills) -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-14 border-t border-[#E6E1D8]">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+                Featured Stores${activeGender === 'men' ? ' for Men.' : ' for Women.'}
+              </h2>
+              <p class="mt-1.5 text-sm sm:text-base text-[#57534E]">
+                Handpicked, and a call away.
+              </p>
+            </div>
+            <a
+              href="#/stores"
+              data-home-nav="/stores"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141413] hover:text-[#CD0000] transition-colors self-start sm:self-auto"
+            >
+              <span>Explore all stores</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- City Filter Pills -->
+          <div class="mt-6 flex items-center justify-center">
+            <div id="home-city-pills" class="inline-flex items-center gap-1 p-1 rounded-full bg-[#F2EFE9] border border-[#DCD6C9] max-w-full overflow-x-auto">
+              ${['all', 'Coimbatore', 'Chennai', 'Bengaluru']
+                .map(
+                  (cityVal) => `
+                <button
+                  type="button"
+                  data-city-filter="${cityVal}"
+                  class="px-4 py-1.5 rounded-full text-xs transition-colors whitespace-nowrap cursor-pointer ${
+                    activeCityFilter === cityVal
+                      ? 'bg-white text-[#141413] font-semibold border border-[#E5E0D8]'
+                      : 'text-[#57534E] font-medium hover:text-[#141413]'
+                  }"
+                >
+                  ${cityVal === 'all' ? 'All' : cityVal}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Featured Stores Cards -->
+          <div
+            id="home-featured-stores"
+            class="mt-8 flex md:grid md:grid-cols-3 gap-5 sm:gap-8 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+          ></div>
+        </section>
+
+        <!-- 5. Store Finds Section (Ordered Videos) -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 border-t border-[#E6E1D8]">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <p class="text-xs font-semibold uppercase tracking-widest text-[#CD0000]">Store Finds</p>
+              <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+                See What’s Happening in the Market
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-[#57534E] leading-relaxed">
+                Explore authentic boutique finds and reels curated directly from local Indian stores.
+              </p>
+            </div>
+            <a
+              href="#/finds"
+              data-home-nav="/finds"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141413] hover:text-[#CD0000] transition-colors shrink-0"
+            >
+              <span>View all Store Finds</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div
+            id="home-instagram-grid"
+            class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center"
+          ></div>
+        </section>
+
+        <!-- 6. Contact Us Section -->
+        <section id="contact-section" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 border-t border-[#E6E1D8]">
+          <div class="bg-white rounded-2xl border border-[#DCD6C9] p-7 sm:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#CD0000]">Get In Touch</p>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+                  Contact Us
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-base text-[#57534E] leading-relaxed">
+                  Have questions about stores or upcoming shopping assistance sessions? Reach out directly.
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="mailto:hello@shopmates.com"
+                  class="inline-flex items-center justify-center px-5 py-3 rounded-full text-xs sm:text-sm font-semibold border border-[#DCD6C9] bg-[#FAF9F7] text-[#141413] hover:border-[#CD0000] hover:text-[#CD0000] transition-colors"
+                >
+                  hello@shopmates.com
+                </a>
+                <button
+                  type="button"
+                  id="contact-book-btn"
+                  class="inline-flex items-center justify-center px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#CD0000] text-white hover:bg-[#A30000] transition-colors cursor-pointer"
+                >
+                  Book a Live Session
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+
+    // Wire Gender Toggle
+    container.querySelectorAll('[data-gender-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextGender = btn.getAttribute('data-gender-toggle');
+        if (nextGender === 'men' || nextGender === 'women') {
+          activeGender = nextGender;
+          try {
+            sessionStorage.setItem(GENDER_STORAGE_KEY, activeGender);
+          } catch {}
+          renderPage();
         }
       });
-    }
-
-    orderedVideos.forEach((video) => {
-      igGrid.appendChild(
-        createInstagramCard(video, (selectedVideo) => {
-          navigate(`/store/${encodeURIComponent(selectedVideo.storeId)}`);
-        })
-      );
     });
-  }
 
-  // Load and Render Featured Stores
-  const storesGrid = container.querySelector('#home-featured-stores');
-  let activeStoresList = [];
+    // Wire Category Section Tabs (BY PRODUCT | BY OCCASION | BY BUDGET)
+    container.querySelectorAll('[data-category-tab]').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const nextTab = tabBtn.getAttribute('data-category-tab');
+        if (!nextTab) return;
+        activeCategoryTab = nextTab;
 
-  try {
-    activeStoresList = await fetchActiveStores();
-  } catch {
-    activeStoresList = [];
-  }
+        container.querySelectorAll('[data-category-tab]').forEach((btn) => {
+          const isSelected = btn.getAttribute('data-category-tab') === activeCategoryTab;
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.className = isSelected
+            ? 'px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
+            : 'px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]';
+        });
 
-  function renderStoresForCity(filterCity = 'all') {
-    if (!storesGrid) return;
-    storesGrid.innerHTML = '';
+        container.querySelector('#panel-by-product')?.classList.toggle('hidden', activeCategoryTab !== 'product');
+        container.querySelector('#panel-by-occasion')?.classList.toggle('hidden', activeCategoryTab !== 'occasion');
+        container.querySelector('#panel-by-budget')?.classList.toggle('hidden', activeCategoryTab !== 'budget');
+      });
+    });
 
-    let displayedStores = [];
+    // Desktop Carousel Prev / Next Arrows for By Product & By Occasion
+    ['product', 'occasion'].forEach((trackKey) => {
+      const trackEl = container.querySelector(`#cat-track-${trackKey}`);
+      const prevBtn = container.querySelector(`[data-carousel-prev="${trackKey}"]`);
+      const nextBtn = container.querySelector(`[data-carousel-next="${trackKey}"]`);
+      prevBtn?.addEventListener('click', () => {
+        trackEl?.scrollBy({ left: -280, behavior: 'smooth' });
+      });
+      nextBtn?.addEventListener('click', () => {
+        trackEl?.scrollBy({ left: 280, behavior: 'smooth' });
+      });
+    });
 
-    if (filterCity === 'all') {
-      // Use exact configured order and custom badges/ratings from admin
-      const configuredStores = Array.isArray(config.featuredStores) && config.featuredStores.length === 3
-        ? config.featuredStores
-        : DEFAULT_HOMEPAGE_CONFIG.featuredStores;
+    // Click Handlers for Product & Occasion Circular Items
+    container.querySelectorAll('[data-cat-kind]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.getAttribute('data-cat-kind');
+        const qVal = btn.getAttribute('data-cat-query') || btn.getAttribute('data-cat-name') || '';
+        const params = new URLSearchParams();
+        params.set('gender', activeGender);
+        if (kind === 'occasion') {
+          params.set('occasion', qVal);
+        } else {
+          params.set('category', qVal);
+        }
+        navigate(`/search?${params.toString()}`);
+      });
+    });
 
-      displayedStores = configuredStores
-        .map((entry) => {
-          const storeId = typeof entry === 'string' ? entry : entry.id;
-          const store = activeStoresList.find((s) => s.id === storeId);
-          if (!store) return null;
-          const customImage = typeof entry === 'object' && entry.image ? String(entry.image).trim() : '';
-          const effectiveStore = customImage ? { ...store, image: customImage } : store;
-          return {
-            store: effectiveStore,
-            badge: typeof entry === 'object' && entry.badge !== undefined ? entry.badge : (store.badge || ''),
-            rating: typeof entry === 'object' && entry.rating !== undefined ? entry.rating : store.rating,
-            storeUrl: typeof entry === 'object' && entry.storeUrl ? String(entry.storeUrl).trim() : '',
-          };
+    // Click Handlers for Budget 2x2 Cards
+    container.querySelectorAll('[data-budget-label]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const minPrice = btn.getAttribute('data-budget-min') || '0';
+        const maxPrice = btn.getAttribute('data-budget-max') || '';
+        const label = btn.getAttribute('data-budget-label') || '';
+        const params = new URLSearchParams();
+        params.set('gender', activeGender);
+        params.set('minPrice', minPrice);
+        if (maxPrice) params.set('maxPrice', maxPrice);
+        if (label) params.set('budget', label);
+        navigate(`/search?${params.toString()}`);
+      });
+    });
+
+    // Promo CTA Handlers
+    container.querySelector('#promo-book-session-btn')?.addEventListener('click', () => {
+      openBookingModal();
+    });
+    container.querySelector('#contact-book-btn')?.addEventListener('click', () => {
+      openBookingModal();
+    });
+
+    // Hash Navigation Links
+    container.querySelectorAll('[data-home-nav]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigate(el.getAttribute('data-home-nav'));
+      });
+    });
+
+    // Hero 2-Slide Carousel Controls
+    const heroTrack = container.querySelector('#hero-banner-track');
+    const heroDots = Array.from(container.querySelectorAll('[data-hero-dot]'));
+    const heroPrevBtn = container.querySelector('#hero-slide-prev');
+    const heroNextBtn = container.querySelector('#hero-slide-next');
+    let activeSlideIdx = 0;
+
+    const updateHeroDots = (idx) => {
+      activeSlideIdx = idx;
+      heroDots.forEach((dot, dIdx) => {
+        dot.className = `h-2 rounded-full transition-all cursor-pointer ${
+          dIdx === idx ? 'w-6 bg-[#CD0000]' : 'w-2 bg-white/60 hover:bg-white'
+        }`;
+      });
+    };
+
+    const goToHeroSlide = (idx) => {
+      if (!heroTrack) return;
+      const bounded = Math.max(0, Math.min(slides.length - 1, idx));
+      heroTrack.scrollTo({ left: bounded * heroTrack.clientWidth, behavior: 'smooth' });
+      updateHeroDots(bounded);
+    };
+
+    heroDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goToHeroSlide(parseInt(dot.getAttribute('data-hero-dot'), 10) || 0);
+      });
+    });
+    heroPrevBtn?.addEventListener('click', () => {
+      goToHeroSlide((activeSlideIdx - 1 + slides.length) % slides.length);
+    });
+    heroNextBtn?.addEventListener('click', () => {
+      goToHeroSlide((activeSlideIdx + 1) % slides.length);
+    });
+    heroTrack?.addEventListener('scroll', () => {
+      if (!heroTrack.clientWidth) return;
+      const idx = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+      if (idx !== activeSlideIdx && idx >= 0 && idx < slides.length) {
+        updateHeroDots(idx);
+      }
+    });
+
+    // Render Featured Stores (filtered dynamically by activeGender & city pill)
+    const storesGrid = container.querySelector('#home-featured-stores');
+    const renderFeaturedStores = () => {
+      if (!storesGrid) return;
+      storesGrid.innerHTML = '';
+      let displayedStores = [];
+
+      if (activeCityFilter === 'all') {
+        const gStores = heroData.gCfg?.featuredStores;
+        const baseConfigured = Array.isArray(config.featuredStores) && config.featuredStores.length === 3
+          ? config.featuredStores
+          : DEFAULT_HOMEPAGE_CONFIG.featuredStores;
+
+        const targetEntries =
+          activeGender === 'men' && Array.isArray(gStores) && gStores.length > 0
+            ? gStores
+            : baseConfigured;
+
+        displayedStores = targetEntries
+          .map((entry) => {
+            const storeId = typeof entry === 'string' ? entry : entry.id;
+            const store = activeStoresList.find((s) => s.id === storeId);
+            if (!store) return null;
+            const customImage = typeof entry === 'object' && entry.image ? String(entry.image).trim() : '';
+            return {
+              store: customImage ? { ...store, image: customImage } : store,
+              badge: typeof entry === 'object' && entry.badge !== undefined ? entry.badge : (store.badge || ''),
+              rating: typeof entry === 'object' && entry.rating !== undefined ? entry.rating : store.rating,
+              storeUrl: typeof entry === 'object' && entry.storeUrl ? String(entry.storeUrl).trim() : '',
+            };
+          })
+          .filter(Boolean);
+
+        if (displayedStores.length < 3) {
+          activeStoresList
+            .filter((st) => matchesStoreGender(st, activeGender))
+            .forEach((st) => {
+              if (!displayedStores.some((d) => d.store.id === st.id) && displayedStores.length < 3) {
+                displayedStores.push({ store: st, badge: st.badge || '', rating: st.rating, storeUrl: '' });
+              }
+            });
+        }
+      } else {
+        const matched = activeStoresList.filter(
+          (st) => st.city.toLowerCase() === activeCityFilter.toLowerCase() && matchesStoreGender(st, activeGender)
+        );
+        const cityPool = matched.length > 0
+          ? matched
+          : activeStoresList.filter((st) => st.city.toLowerCase() === activeCityFilter.toLowerCase());
+        displayedStores = cityPool.map((st) => ({
+          store: st,
+          badge: st.badge || '',
+          rating: st.rating,
+          storeUrl: '',
+        }));
+      }
+
+      if (displayedStores.length === 0) {
+        storesGrid.innerHTML =
+          '<p class="col-span-full py-10 text-center text-sm text-[#57534E]">No active stores available for this filter.</p>';
+        return;
+      }
+
+      displayedStores.forEach(({ store, badge, rating, storeUrl }) => {
+        storesGrid.appendChild(
+          createFeaturedStoreCard(
+            store,
+            (selected) => openBookingModal(selected),
+            (selected) => {
+              if (storeUrl) {
+                if (/^https?:\/\//i.test(storeUrl)) {
+                  window.open(storeUrl, '_blank', 'noopener,noreferrer');
+                  return;
+                }
+                navigate(storeUrl.replace(/^#/, ''));
+                return;
+              }
+              navigate(`/store/${encodeURIComponent(selected.id)}`);
+            },
+            { isCarousel: true, badge, rating }
+          )
+        );
+      });
+    };
+
+    renderFeaturedStores();
+
+    container.querySelectorAll('[data-city-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCityFilter = btn.getAttribute('data-city-filter') || 'all';
+        container.querySelectorAll('[data-city-filter]').forEach((b) => {
+          const isSel = b.getAttribute('data-city-filter') === activeCityFilter;
+          b.className = isSel
+            ? 'px-4 py-1.5 rounded-full text-xs transition-colors whitespace-nowrap cursor-pointer bg-white text-[#141413] font-semibold border border-[#E5E0D8]'
+            : 'px-4 py-1.5 rounded-full text-xs transition-colors whitespace-nowrap cursor-pointer text-[#57534E] font-medium hover:text-[#141413]';
+        });
+        renderFeaturedStores();
+      });
+    });
+
+    // Render 4 Store Finds Videos (dynamically preferring activeGender when configured)
+    const igGrid = container.querySelector('#home-instagram-grid');
+    if (igGrid) {
+      igGrid.innerHTML = '';
+      const genderVideos = heroData.gCfg?.featuredVideos;
+      const baseVideos = Array.isArray(config.featuredVideos) && config.featuredVideos.length === 4
+        ? config.featuredVideos
+        : DEFAULT_HOMEPAGE_CONFIG.featuredVideos;
+
+      const targetVideos =
+        activeGender === 'men' && Array.isArray(genderVideos) && genderVideos.length === 4
+          ? genderVideos
+          : baseVideos;
+
+      let orderedVideos = targetVideos
+        .map((entry, idx) => {
+          const vidId = typeof entry === 'string' ? entry : (entry?.id || '');
+          const customVideoUrl = typeof entry === 'object' && entry?.videoUrl ? String(entry.videoUrl).trim() : '';
+          const found = allVideos.find((v) => v.id === vidId) || allVideos[idx] || allVideos[0];
+          if (!found) return null;
+          return customVideoUrl ? { ...found, videoUrl: customVideoUrl } : found;
         })
         .filter(Boolean);
 
-      // Fallback if needed
-      if (displayedStores.length < 3) {
-        activeStoresList.forEach((st) => {
-          if (!displayedStores.some((d) => d.store.id === st.id) && displayedStores.length < 3) {
-            displayedStores.push({ store: st, badge: st.badge || '', rating: st.rating, storeUrl: '' });
+      if (orderedVideos.length < 4) {
+        allVideos.forEach((v) => {
+          if (!orderedVideos.some((ov) => ov.id === v.id) && orderedVideos.length < 4) {
+            orderedVideos.push(v);
           }
         });
       }
-    } else {
-      // Filter by city
-      const matched = activeStoresList.filter(
-        (st) => st.city.toLowerCase() === filterCity.toLowerCase()
-      );
-      if (matched.length === 0) {
-        storesGrid.innerHTML = `
-          <div class="col-span-full py-12 text-center text-sm text-[#57534E]">
-            No verified stores found in ${escapeHtml(filterCity)} right now.
-          </div>
-        `;
-        return;
-      }
-      displayedStores = matched.map((st) => ({
-        store: st,
-        badge: st.badge || '',
-        rating: st.rating,
-        storeUrl: '',
-      }));
-    }
 
-    if (displayedStores.length === 0) {
-      storesGrid.innerHTML =
-        '<p class="col-span-full py-12 text-center text-sm text-[#57534E]">No active stores available right now.</p>';
-      return;
+      orderedVideos.forEach((video) => {
+        igGrid.appendChild(
+          createInstagramCard(video, (selectedVideo) => {
+            navigate(`/store/${encodeURIComponent(selectedVideo.storeId)}`);
+          })
+        );
+      });
     }
-
-    displayedStores.forEach(({ store, badge, rating, storeUrl }) => {
-      storesGrid.appendChild(
-        createFeaturedStoreCard(
-          store,
-          (selected) => {
-            // When clicking white '+' button -> open booking session modal popup
-            openBookingModal(selected);
-          },
-          (selected) => {
-            if (storeUrl) {
-              if (/^https?:\/\//i.test(storeUrl)) {
-                window.open(storeUrl, '_blank', 'noopener,noreferrer');
-                return;
-              }
-              navigate(storeUrl.replace(/^#/, ''));
-              return;
-            }
-            navigate(`/store/${encodeURIComponent(selected.id)}`);
-          },
-          { isCarousel: true, badge, rating }
-        )
-      );
-    });
   }
 
-  // Initial render with 'all'
-  renderStoresForCity('all');
-
-  // Wire up city filter pills
-  const pillBtns = container.querySelectorAll('[data-city-filter]');
-  pillBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const city = btn.getAttribute('data-city-filter');
-
-      // Update active pill styling
-      pillBtns.forEach((b) => {
-        b.classList.remove('bg-white', 'text-[#141413]', 'shadow-xs', 'font-semibold');
-        b.classList.add('text-[#57534E]', 'font-medium');
-      });
-      btn.classList.add('bg-white', 'text-[#141413]', 'shadow-xs', 'font-semibold');
-      btn.classList.remove('text-[#57534E]', 'font-medium');
-
-      renderStoresForCity(city);
-    });
-  });
+  renderPage();
 }
