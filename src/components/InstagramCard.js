@@ -7,10 +7,11 @@ import { openCommentsDrawer } from './CommentsDrawer.js';
 import { openShareModal } from './ShareModal.js';
 import { escapeHtml } from '../utils/dom.js';
 
-export function createInstagramCard(video, onViewStore) {
+export function createInstagramCard(video, onViewStore, options = {}) {
+  const radiusClass = options.radiusClass || 'rounded-xl';
   const card = document.createElement('article');
   card.className =
-    'w-full max-w-[420px] mx-auto bg-white rounded-3xl border border-[#DCD6C9] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_20px_45px_-15px_rgba(0,70,67,0.18)]';
+    `w-full max-w-[420px] mx-auto bg-white ${radiusClass} border border-[#DCD6C9] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_20px_45px_-15px_rgba(0,70,67,0.18)]`;
 
   const videoSrc = video.videoUrl || './uploads/diwali_sale_kurtis.mp4';
   const posterSrc = video.poster || video.posterImage || video.avatar || '';

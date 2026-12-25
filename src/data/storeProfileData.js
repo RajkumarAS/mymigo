@@ -449,9 +449,9 @@ export function getStoreProfileData(store) {
     ? [...savedData.posts, ...posts.filter((dp) => !savedData.posts.some((sp) => sp.id === dp.id))]
     : posts;
 
-  // Merge videos: seller-uploaded reels come first, followed by default videos
+  // When seller has uploaded videos for their store, show only their uploaded videos (no unrelated fallback demos)
   const finalVideos = Array.isArray(savedData?.videos) && savedData.videos.length > 0
-    ? [...savedData.videos, ...videos.filter((dv) => !savedData.videos.some((sv) => sv.id === dv.id))]
+    ? [...savedData.videos]
     : videos;
 
   return {

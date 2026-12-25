@@ -57,19 +57,19 @@ export async function renderHomePage(container, navigate) {
     : DEFAULT_HOMEPAGE_CONFIG.budgets;
 
   const renderCircularTrack = (items, typeAttr) => `
-    <div class="relative group/cat mt-6">
+    <div class="relative group/cat mt-4 sm:mt-5">
       <button
         type="button"
         data-carousel-prev="${typeAttr}"
         aria-label="Scroll left"
-        class="hidden md:flex absolute -left-3 top-12 z-10 w-9 h-9 rounded-full bg-white border border-[#DCD6C9] text-[#141413] items-center justify-center hover:border-[#CD0000] hover:text-[#CD0000] transition-colors cursor-pointer"
+        class="hidden md:flex absolute -left-3 top-9 z-10 w-8 h-8 rounded-full bg-white border border-[#DCD6C9] text-[#141413] items-center justify-center hover:border-[#CD0000] hover:text-[#CD0000] transition-colors cursor-pointer"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
 
       <div
         id="cat-track-${typeAttr}"
-        class="flex items-start gap-5 sm:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center"
+        class="flex items-start gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth px-1 sm:px-2 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center"
       >
         ${items
           .map(
@@ -79,9 +79,9 @@ export async function renderHomePage(container, navigate) {
             data-cat-kind="${typeAttr}"
             data-cat-query="${escapeHtml(item.query || item.name)}"
             data-cat-name="${escapeHtml(item.name)}"
-            class="flex flex-col items-center shrink-0 snap-start w-24 sm:w-28 group/item cursor-pointer focus:outline-none"
+            class="flex flex-col items-center shrink-0 snap-start w-[74px] sm:w-24 group/item cursor-pointer focus:outline-none"
           >
-            <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 border-2 border-[#CD0000] bg-white overflow-hidden transition-transform duration-200 group-hover/item:scale-105">
+            <div class="w-[70px] h-[70px] sm:w-24 sm:h-24 rounded-full p-[2px] border-2 border-[#CD0000] bg-white overflow-hidden transition-transform duration-200 group-hover/item:scale-105">
               <img
                 src="${escapeHtml(item.image || './assets/hero-mobile.jpg')}"
                 alt="${escapeHtml(item.name)}"
@@ -89,7 +89,7 @@ export async function renderHomePage(container, navigate) {
                 class="w-full h-full object-cover rounded-full"
               />
             </div>
-            <span class="mt-2.5 text-xs sm:text-sm font-medium text-[#141413] group-hover/item:text-[#CD0000] text-center leading-tight line-clamp-2 transition-colors">
+            <span class="mt-2 text-[11px] sm:text-xs font-bold text-[#CD0000] text-center leading-tight line-clamp-2 transition-colors">
               ${escapeHtml(item.name)}
             </span>
           </button>
@@ -102,7 +102,7 @@ export async function renderHomePage(container, navigate) {
         type="button"
         data-carousel-next="${typeAttr}"
         aria-label="Scroll right"
-        class="hidden md:flex absolute -right-3 top-12 z-10 w-9 h-9 rounded-full bg-white border border-[#DCD6C9] text-[#141413] items-center justify-center hover:border-[#CD0000] hover:text-[#CD0000] transition-colors cursor-pointer"
+        class="hidden md:flex absolute -right-3 top-9 z-10 w-8 h-8 rounded-full bg-white border border-[#DCD6C9] text-[#141413] items-center justify-center hover:border-[#CD0000] hover:text-[#CD0000] transition-colors cursor-pointer"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
@@ -295,13 +295,13 @@ export async function renderHomePage(container, navigate) {
         </section>
 
         <!-- 2. Interactive Category Section (BY PRODUCT | BY OCCASION | BY BUDGET) -->
-        <section id="home-category-section" class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
+        <section id="home-category-section" class="max-w-6xl mx-auto px-3 sm:px-8 py-5 sm:py-8">
           <!-- Three Horizontal Tabs -->
           <div class="flex items-center justify-center">
             <div
               role="tablist"
               aria-label="Browse categories"
-              class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+              class="inline-flex flex-nowrap items-center justify-center gap-2 sm:gap-3"
             >
               <button
                 type="button"
@@ -309,10 +309,10 @@ export async function renderHomePage(container, navigate) {
                 id="tab-by-product"
                 data-category-tab="product"
                 aria-selected="${activeCategoryTab === 'product'}"
-                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer ${
+                class="px-3.5 sm:px-5 py-2 rounded-xl text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap transition-all cursor-pointer ${
                   activeCategoryTab === 'product'
-                    ? 'border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
-                    : 'border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
+                    ? 'border border-[#CD0000] ring-2 ring-[#CD0000]/20 ring-offset-2 ring-offset-[#FAF9F7] bg-white text-[#CD0000] font-bold'
+                    : 'border border-[#E5E0D8] bg-[#F3EFE6] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
                 }"
               >
                 BY PRODUCT
@@ -323,10 +323,10 @@ export async function renderHomePage(container, navigate) {
                 id="tab-by-occasion"
                 data-category-tab="occasion"
                 aria-selected="${activeCategoryTab === 'occasion'}"
-                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer ${
+                class="px-3.5 sm:px-5 py-2 rounded-xl text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap transition-all cursor-pointer ${
                   activeCategoryTab === 'occasion'
-                    ? 'border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
-                    : 'border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
+                    ? 'border border-[#CD0000] ring-2 ring-[#CD0000]/20 ring-offset-2 ring-offset-[#FAF9F7] bg-white text-[#CD0000] font-bold'
+                    : 'border border-[#E5E0D8] bg-[#F3EFE6] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
                 }"
               >
                 BY OCCASION
@@ -337,10 +337,10 @@ export async function renderHomePage(container, navigate) {
                 id="tab-by-budget"
                 data-category-tab="budget"
                 aria-selected="${activeCategoryTab === 'budget'}"
-                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer ${
+                class="px-3.5 sm:px-5 py-2 rounded-xl text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap transition-all cursor-pointer ${
                   activeCategoryTab === 'budget'
-                    ? 'border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
-                    : 'border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
+                    ? 'border border-[#CD0000] ring-2 ring-[#CD0000]/20 ring-offset-2 ring-offset-[#FAF9F7] bg-white text-[#CD0000] font-bold'
+                    : 'border border-[#E5E0D8] bg-[#F3EFE6] text-[#3F3F3D] font-semibold hover:border-[#CD0000]'
                 }"
               >
                 BY BUDGET
@@ -361,7 +361,7 @@ export async function renderHomePage(container, navigate) {
             </div>
 
             <!-- Panel 3: BY BUDGET (2x2 Grid) -->
-            <div id="panel-by-budget" class="${activeCategoryTab === 'budget' ? 'block' : 'hidden'} mt-7">
+            <div id="panel-by-budget" class="${activeCategoryTab === 'budget' ? 'block' : 'hidden'} mt-5 sm:mt-6">
               <div class="grid grid-cols-2 gap-3.5 sm:gap-5 max-w-2xl mx-auto">
                 ${genderBudgets
                   .map(
@@ -601,8 +601,8 @@ export async function renderHomePage(container, navigate) {
           const isSelected = btn.getAttribute('data-category-tab') === activeCategoryTab;
           btn.setAttribute('aria-selected', String(isSelected));
           btn.className = isSelected
-            ? 'px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer border-2 border-[#CD0000] bg-white text-[#CD0000] font-bold'
-            : 'px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer border border-[#E5E0D8] bg-[#F3F0EA] text-[#3F3F3D] font-semibold hover:border-[#CD0000]';
+            ? 'px-3.5 sm:px-5 py-2 rounded-xl text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap transition-all cursor-pointer border border-[#CD0000] ring-2 ring-[#CD0000]/20 ring-offset-2 ring-offset-[#FAF9F7] bg-white text-[#CD0000] font-bold'
+            : 'px-3.5 sm:px-5 py-2 rounded-xl text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap transition-all cursor-pointer border border-[#E5E0D8] bg-[#F3EFE6] text-[#3F3F3D] font-semibold hover:border-[#CD0000]';
         });
 
         container.querySelector('#panel-by-product')?.classList.toggle('hidden', activeCategoryTab !== 'product');
@@ -847,9 +847,13 @@ export async function renderHomePage(container, navigate) {
 
       orderedVideos.forEach((video) => {
         igGrid.appendChild(
-          createInstagramCard(video, (selectedVideo) => {
-            navigate(`/store/${encodeURIComponent(selectedVideo.storeId)}`);
-          })
+          createInstagramCard(
+            video,
+            (selectedVideo) => {
+              navigate(`/store/${encodeURIComponent(selectedVideo.storeId)}`);
+            },
+            { radiusClass: 'rounded-xl' }
+          )
         );
       });
     }

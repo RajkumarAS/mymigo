@@ -486,5 +486,42 @@ class StoreProfileTests(unittest.TestCase):
         self.assertIn('id="admin-occasions-list"', admin_content)
         self.assertIn('id="admin-budgets-list"', admin_content)
 
+    def test_category_spacing_card_radii_and_instore_videos(self):
+        # 1. Featured store cards have zero border-radius
+        store_card_path = os.path.join(self.base_dir, 'src', 'components', 'StoreCard.js')
+        with open(store_card_path, 'r', encoding='utf-8') as f:
+            store_card_content = f.read()
+        self.assertIn('rounded-none', store_card_content)
+
+        # 2. Store Finds Instagram cards use subtle rounded-xl instead of heavy rounded-3xl
+        ig_card_path = os.path.join(self.base_dir, 'src', 'components', 'InstagramCard.js')
+        with open(ig_card_path, 'r', encoding='utf-8') as f:
+            ig_card_content = f.read()
+        self.assertIn('rounded-xl', ig_card_content)
+        self.assertNotIn('rounded-3xl border border-[#DCD6C9]', ig_card_content)
+
+        # 3. Tight category spacing & active pill ring outline on HomePage
+        home_path = os.path.join(self.base_dir, 'src', 'pages', 'HomePage.js')
+        with open(home_path, 'r', encoding='utf-8') as f:
+            home_content = f.read()
+        self.assertIn('gap-3 sm:gap-5', home_content)
+        self.assertIn('w-[70px] h-[70px] sm:w-24 sm:h-24', home_content)
+        self.assertIn('ring-2 ring-[#CD0000]/20 ring-offset-2 ring-offset-[#FAF9F7]', home_content)
+
+        # 4. StoreProfilePage plays store videos in-place without redirecting to /finds?video=
+        sp_path = os.path.join(self.base_dir, 'src', 'pages', 'StoreProfilePage.js')
+        with open(sp_path, 'r', encoding='utf-8') as f:
+            sp_content = f.read()
+        self.assertIn('openStoreVideoLightbox', sp_content)
+        self.assertIn("modal.id = 'store-video-player-modal'", sp_content)
+        self.assertIn('v.storeId === store.id', sp_content)
+        self.assertNotIn("navigate(`/finds?video=", sp_content)
+
+        # 5. storeProfileData does not append demo fallback videos over seller-uploaded videos
+        spd_path = os.path.join(self.base_dir, 'src', 'data', 'storeProfileData.js')
+        with open(spd_path, 'r', encoding='utf-8') as f:
+            spd_content = f.read()
+        self.assertIn('? [...savedData.videos]', spd_content)
+
 if __name__ == '__main__':
     unittest.main()

@@ -8,12 +8,14 @@
 // 6. Persistent state stored in localStorage so changes stay live across hosting and reloads.
 
 import { fetchActiveStores } from '../services/storeService.js';
+import { fetchVideos } from '../services/videoService.js';
 import { openBookingModal } from '../components/BookingModal.js';
 import { openQuickBuyModal } from '../components/QuickBuyModal.js';
 import { openImageGalleryModal } from '../components/ImageGalleryModal.js';
 import { openShareModal } from '../components/ShareModal.js';
 import {
   getStoreProfileData,
+  getStoreCustomData,
   updateStoreProfile,
   addHighlightToStore,
   addProductToStore,
@@ -28,10 +30,15 @@ import { escapeHtml } from '../utils/dom.js';
 
 export async function renderStoreProfilePage(container, storeId, navigate) {
   let activeStores = [];
+  let backendVideos = [];
   try {
-    activeStores = await fetchActiveStores();
+    [activeStores, backendVideos] = await Promise.all([
+      fetchActiveStores().catch(() => []),
+      fetchVideos().catch(() => []),
+    ]);
   } catch {
     activeStores = [];
+    backendVideos = [];
   }
 
   // Support both "kalyani-cotton" and "store-kalyani-cotton" and handle formats
@@ -135,6 +142,40 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
     // Reload latest profile data including any added products, highlights, posts, videos
     const profileData = getStoreProfileData(store);
     const isLoved = isStoreLoved(store.id);
+
+    // Scope Store Videos strictly to this store's uploaded/backend reels so only its own videos show & play here
+    const getStoreSpecificVideos = () => {
+      const customData = getStoreCustomData(store.id);
+      const localUploaded = Array.isArray(customData?.videos) ? customData.videos : [];
+      const backendUploaded = (Array.isArray(backendVideos) ? backendVideos : [])
+        .filter((v) => v && v.storeId === store.id && v.type !== 'photo')
+        .map((v) => ({
+          id: v.id,
+          title: v.caption || v.title || `${profileData.name} Reel`,
+          views: String(v.views || v.likes || '1'),
+          duration: v.duration || '0:30',
+          poster:
+            v.poster ||
+            v.avatar ||
+            profileData.avatar ||
+            'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+          videoUrl: v.videoUrl || '',
+        }));
+
+      const combined = [...localUploaded];
+      backendUploaded.forEach((bv) => {
+        if (!combined.some((lv) => lv.id === bv.id || (lv.videoUrl && bv.videoUrl && lv.videoUrl === bv.videoUrl))) {
+          combined.push(bv);
+        }
+      });
+      if (combined.length > 0) return combined;
+
+      if (store.isCustom || (store.id && /^store-\d+$/.test(store.id))) {
+        return [];
+      }
+      return profileData.videos || [];
+    };
+    const displayedVideos = getStoreSpecificVideos();
 
     const storeInfo = {
       id: store.id,
@@ -678,7 +719,7 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
             <!-- Header bar with Seller-only "Upload Video" option -->
             <div class="flex items-center justify-between bg-white rounded-2xl border border-[#DCD6C9] p-3 shadow-2xs">
               <span class="text-xs font-bold text-[#141413]">
-                Reels & Videos (${profileData.videos.length})
+                Reels & Videos (${displayedVideos.length})
               </span>
 
               ${
@@ -700,59 +741,72 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
               }
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
-              ${profileData.videos
-                .map(
-                  (vid) => `
-                <div
-                  class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-[#DCD6C9] group cursor-pointer shadow-xs hover:shadow-md transition-all"
-                  data-open-store-reel="${escapeHtml(vid.id)}"
-                  title="${escapeHtml(vid.title)}"
-                >
-                  <img
-                    src="${escapeHtml(vid.poster)}"
-                    alt="${escapeHtml(vid.title)}"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+            ${
+              displayedVideos.length === 0
+                ? `
+              <div class="bg-white rounded-2xl border border-[#DCD6C9] py-12 px-5 text-center space-y-2">
+                <p class="text-sm font-bold text-[#141413]">No videos uploaded yet</p>
+                <p class="text-xs text-[#78716C] max-w-xs mx-auto">
+                  ${escapeHtml(profileData.name)} hasn't uploaded store reels yet. Uploaded store videos will appear and play right here.
+                </p>
+              </div>
+            `
+                : `
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+                ${displayedVideos
+                  .map(
+                    (vid) => `
+                  <div
+                    class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-[#DCD6C9] group cursor-pointer shadow-xs hover:shadow-md transition-all"
+                    data-open-store-reel="${escapeHtml(vid.id)}"
+                    title="${escapeHtml(vid.title)}"
+                  >
+                    <img
+                      src="${escapeHtml(vid.poster)}"
+                      alt="${escapeHtml(vid.title)}"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
 
-                  <!-- Dark Gradient Overlay -->
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30 pointer-events-none"></div>
+                    <!-- Dark Gradient Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30 pointer-events-none"></div>
 
-                  <!-- Top Stats: Duration & Reel Icon -->
-                  <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between text-white text-[11px] font-bold">
-                    <span class="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs flex items-center gap-1">
-                      🎬 Reel
-                    </span>
-                    <span class="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs font-mono">
-                      ${escapeHtml(vid.duration)}
-                    </span>
-                  </div>
-
-                  <!-- Play Center Icon on Hover -->
-                  <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div class="w-12 h-12 rounded-full bg-white/90 text-[#CD0000] flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
-                      <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                      </svg>
+                    <!-- Top Stats: Duration & Reel Icon -->
+                    <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between text-white text-[11px] font-bold">
+                      <span class="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs flex items-center gap-1">
+                        🎬 Reel
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs font-mono">
+                        ${escapeHtml(vid.duration)}
+                      </span>
                     </div>
-                  </div>
 
-                  <!-- Bottom Title & View Count -->
-                  <div class="absolute bottom-2.5 inset-x-2.5 text-white">
-                    <p class="text-xs font-bold leading-snug line-clamp-2 drop-shadow-sm mb-1">
-                      ${escapeHtml(vid.title)}
-                    </p>
-                    <div class="flex items-center gap-1 text-[11px] font-semibold text-red-300">
-                      <span>▶</span>
-                      <span>${escapeHtml(vid.views)} views</span>
+                    <!-- Play Center Icon on Hover -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div class="w-12 h-12 rounded-full bg-white/90 text-[#CD0000] flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
                     </div>
-                  </div>
 
-                </div>
-              `
-                )
-                .join('')}
-            </div>
+                    <!-- Bottom Title & View Count -->
+                    <div class="absolute bottom-2.5 inset-x-2.5 text-white">
+                      <p class="text-xs font-bold leading-snug line-clamp-2 drop-shadow-sm mb-1">
+                        ${escapeHtml(vid.title)}
+                      </p>
+                      <div class="flex items-center gap-1 text-[11px] font-semibold text-red-300">
+                        <span>▶</span>
+                        <span>${escapeHtml(vid.views)} views</span>
+                      </div>
+                    </div>
+
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            `
+            }
           </div>
         `
             : ''
@@ -1012,11 +1066,14 @@ export async function renderStoreProfilePage(container, storeId, navigate) {
       });
     });
 
-    // Video / Reel Click (Opens in video finds feed with specific video selected)
+    // Video / Reel Click (Plays only this store's videos inside the Store Profile page)
     container.querySelectorAll('[data-open-store-reel]').forEach((reelEl) => {
       reelEl.addEventListener('click', () => {
         const vidId = reelEl.getAttribute('data-open-store-reel');
-        navigate(`/finds?video=${encodeURIComponent(vidId)}`);
+        const vidIdx = displayedVideos.findIndex((v) => v.id === vidId);
+        if (vidIdx !== -1) {
+          openStoreVideoLightbox(vidIdx, displayedVideos, storeInfo);
+        }
       });
     });
 
@@ -2249,6 +2306,165 @@ function openPhotoLightbox(initialIndex, posts, storeInfo) {
   };
 
   modal.querySelector('#photo-lightbox-close-btn')?.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+}
+
+/**
+ * In-Store Video Player Lightbox
+ * Plays only this store's uploaded/backend videos inside StoreProfilePage (no redirect to global /finds).
+ */
+function openStoreVideoLightbox(initialIndex, storeVideos, storeInfo) {
+  if (!Array.isArray(storeVideos) || storeVideos.length === 0) return;
+
+  const existing = document.getElementById('store-video-player-modal');
+  if (existing) existing.remove();
+
+  let currentIndex = Math.max(0, Math.min(storeVideos.length - 1, initialIndex));
+  const currentVid = storeVideos[currentIndex];
+
+  const modal = document.createElement('div');
+  modal.id = 'store-video-player-modal';
+  modal.className =
+    'fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-black/90 backdrop-blur-md animate-fade-in select-none';
+
+  modal.innerHTML = `
+    <div class="relative w-full max-w-md bg-[#141413] text-white rounded-2xl overflow-hidden shadow-2xl border border-white/15 flex flex-col max-h-[92vh]">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="${escapeHtml(storeInfo.avatar)}"
+            alt="${escapeHtml(storeInfo.storeName)}"
+            class="w-8 h-8 rounded-full object-cover border border-white/20 shrink-0"
+          />
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(storeInfo.storeName)}</p>
+            <p class="text-[11px] text-white/60 truncate">@${escapeHtml(storeInfo.handle)}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="store-video-counter-text" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-mono font-bold text-white">
+            ${currentIndex + 1} / ${storeVideos.length}
+          </span>
+          <button
+            type="button"
+            id="store-video-close-btn"
+            aria-label="Close video player"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold transition-colors cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Viewport -->
+      <div class="relative bg-black aspect-[9/16] max-h-[70vh] w-full flex items-center justify-center overflow-hidden">
+        <video
+          id="store-video-player-el"
+          src="${escapeHtml(currentVid.videoUrl || './uploads/diwali_sale_kurtis.mp4')}"
+          poster="${escapeHtml(currentVid.poster || storeInfo.avatar)}"
+          controls
+          autoplay
+          playsinline
+          loop
+          class="w-full h-full object-contain bg-black"
+        ></video>
+
+        ${
+          storeVideos.length > 1
+            ? `
+          <button
+            type="button"
+            id="store-video-prev-btn"
+            aria-label="Previous store video"
+            class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 cursor-pointer transition-all active:scale-95 z-10"
+          >
+            <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="store-video-next-btn"
+            aria-label="Next store video"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 cursor-pointer transition-all active:scale-95 z-10"
+          >
+            <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        `
+            : ''
+        }
+      </div>
+
+      <!-- Footer Caption -->
+      <div class="px-4 py-3 border-t border-white/10 shrink-0">
+        <p id="store-video-title-text" class="text-xs sm:text-sm font-semibold text-white line-clamp-2">
+          ${escapeHtml(currentVid.title || `${storeInfo.storeName} Reel`)}
+        </p>
+        <p id="store-video-views-text" class="mt-1 text-[11px] font-medium text-red-300">
+          ▶ ${escapeHtml(currentVid.views || '1')} views
+        </p>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const videoEl = modal.querySelector('#store-video-player-el');
+  const counterEl = modal.querySelector('#store-video-counter-text');
+  const titleEl = modal.querySelector('#store-video-title-text');
+  const viewsEl = modal.querySelector('#store-video-views-text');
+
+  const updateVideoView = (nextIdx) => {
+    currentIndex = (nextIdx + storeVideos.length) % storeVideos.length;
+    const vid = storeVideos[currentIndex];
+    if (videoEl) {
+      videoEl.pause();
+      videoEl.poster = vid.poster || storeInfo.avatar || '';
+      videoEl.src = vid.videoUrl || './uploads/diwali_sale_kurtis.mp4';
+      videoEl.play().catch(() => {});
+    }
+    if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${storeVideos.length}`;
+    if (titleEl) titleEl.textContent = vid.title || `${storeInfo.storeName} Reel`;
+    if (viewsEl) viewsEl.textContent = `▶ ${vid.views || '1'} views`;
+  };
+
+  modal.querySelector('#store-video-prev-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateVideoView(currentIndex - 1);
+  });
+  modal.querySelector('#store-video-next-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateVideoView(currentIndex + 1);
+  });
+
+  const handleKeydown = (e) => {
+    if (e.key === 'ArrowLeft' && storeVideos.length > 1) {
+      updateVideoView(currentIndex - 1);
+    } else if (e.key === 'ArrowRight' && storeVideos.length > 1) {
+      updateVideoView(currentIndex + 1);
+    } else if (e.key === 'Escape') {
+      closeModal();
+    }
+  };
+  window.addEventListener('keydown', handleKeydown);
+
+  const closeModal = () => {
+    window.removeEventListener('keydown', handleKeydown);
+    if (videoEl) {
+      try {
+        videoEl.pause();
+        videoEl.src = '';
+      } catch {}
+    }
+    modal.remove();
+  };
+
+  modal.querySelector('#store-video-close-btn')?.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });

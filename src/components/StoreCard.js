@@ -215,7 +215,7 @@ export function createFeaturedStoreCard(store, onBookSession, onViewStore, optio
   const badgeHtml = renderStoreBadge(effectiveBadge, effectiveRating);
 
   const card = document.createElement('article');
-  card.className = `group relative rounded-[2rem] sm:rounded-[2.25rem] overflow-hidden min-h-[460px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-7 bg-[#141413] shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 cursor-pointer select-none ${
+  card.className = `group relative rounded-none overflow-hidden min-h-[460px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-7 bg-[#141413] shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 cursor-pointer select-none ${
     isCarousel ? 'w-[82vw] sm:w-[340px] md:w-auto shrink-0 snap-center' : 'w-full'
   }`;
 
